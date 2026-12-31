@@ -1,0 +1,14 @@
+[
+  {"domain": "Macroeconomics", "code": "NY.GDP.MKTP.CD", "name": "GDP (current US$)", "unit": "USD"},
+  {"domain": "Macroeconomics", "code": "NY.GDP.MKTP.KD.ZG", "name": "GDP Growth (annual %)", "unit": "%"},
+  {"domain": "Macroeconomics", "code": "FP.CPI.TOTL.ZG", "name": "Inflation, Consumer Prices (annual %)", "unit": "%"},
+  {"domain": "Microeconomics & Labor", "code": "SL.UEM.TOTL.ZS", "name": "Unemployment (% of total labor force)", "unit": "%"},
+  {"domain": "Microeconomics & Labor", "code": "SL.TLF.CACT.ZS", "name": "Labor Force Participation Rate (%)", "unit": "%"},
+  {"domain": "International Trade", "code": "NE.EXP.GNFS.ZS", "name": "Exports of Goods & Services (% of GDP)", "unit": "% of GDP"},
+  {"domain": "International Trade", "code": "NE.IMP.GNFS.ZS", "name": "Imports of Goods & Services (% of GDP)", "unit": "% of GDP"},
+  {"domain": "Development & Value Creation", "code": "NV.IND.MANF.ZS", "name": "Manufacturing Value Added (% of GDP)", "unit": "% of GDP"},
+  {"domain": "Development & Value Creation", "code": "BX.KLT.DINV.WD.GD.ZS", "name": "Foreign Direct Investment, Net Inflows (% of GDP)", "unit": "% of GDP"},
+  {"domain": "Agriculture", "code": "NV.AGR.TOTL.ZS", "name": "Agriculture, Forestry & Fishing Value Added (% of GDP)", "unit": "% of GDP"},
+  {"domain": "Digital Economy", "code": "IT.NET.USER.ZS", "name": "Individuals Using the Internet (% of population)", "unit": "%"},
+  {"domain": "Digital Economy", "code": "BX.GSR.CCIS.ZS", "name": "ICT Service Exports (% of service exports)", "unit": "%"}
+]

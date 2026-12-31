@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "executive_pulse": [
+    "Global output remains concentrated in major economies, with the United States leading at 30,769,700,000,000.00 USD and China at 19,498,039,388,042.60 USD in 2025, alongside a global median GDP of 42,451,085,899.51 USD.",
+    "Severe macroeconomic divergences persist, highlighted by extreme inflation spikes reaching 252.04 % in Venezuela, RB in 2025 and 219.88 % in Argentina in 2024 against a global median of 3.19 %.",
+    "Digital connectivity shows stark disparities, featuring universal internet penetration at 100.00 % in the United Arab Emirates, Bahrain, and Kuwait in 2024-2025, contrasting with deeply depressed rates down to 6.67 % in South Sudan in 2019."
+  ],
+  "domains": {
+    "Macroeconomics": "Global economic output is anchored by the United States with a GDP of 30,769,700,000,000.00 USD and China at 19,498,039,388,042.60 USD in 2025, framing a global median GDP of 42,451,085,899.51 USD. Real economic expansion varies widely, led by Guyana's robust annual GDP growth of 19.31 % in 2025, while extreme price instability is evident in Venezuela, RB with consumer price inflation hitting 252.04 % in 2025 compared to a global median of 3.19 %.",
+    "Microeconomics & Labor": "Labor markets display significant geographic dispersion around a global median labor force participation rate of 61.50 %, peaking notably in Qatar at 87.01 % in 2025. Unemployment rates exhibit severe structural strains at the high end, led by Eswatini at 34.20 % and South Africa at 32.39 % in 2025, contrasting sharply with tight labor markets like Qatar at 0.13 % against a global median of 5.16 %.",
+    "International Trade": "Cross-border trade openness remains high among specialized hubs, with Hong Kong SAR, China recording exports at 199.93 % of GDP and imports at 197.01 % of GDP in 2025. Conversely, insulated or distressed economies show minimal trade integration, as seen with Sudan registering exports at just 1.10 % of GDP and imports at 1.28 % of GDP in 2025, relative to global medians of 36.85 % and 43.42 % respectively.",
+    "Development & Value Creation": "Structural value creation strategies diverge heavily, with manufacturing value added reaching 43.97 % of GDP in Puerto Rico (US) in 2025 against a global median of 9.96 %. Foreign direct investment flows also exhibit extreme outliers, driven by the Cayman Islands recording net inflows of 440.86 % of GDP in 2025 compared to a global median of 2.02 %.",
+    "Agriculture": "The contribution of agriculture, forestry, and fishing to national output heavily weights developing nations, led by Niger at 45.91 % of GDP in 2025 and the Syrian Arab Republic at 41.70 % of GDP in 2022. This contrasts with advanced or micro-economies where the sector plays a negligible role, such as San Marino at 0.02 % of GDP in 2023 and Singapore at 0.02 % of GDP in 2025, framing a global median of 6.01 % of GDP.",
+    "Digital Economy": "Digital readiness demonstrates advanced technological adoption in select Middle Eastern states, where the United Arab Emirates, Bahrain, and Kuwait all reached 100.00 % internet penetration between 2024 and 2025, well above the global median of 81.96 %. In the realm of digital trade, Israel leads ICT service exports at 64.63 % of total service exports in 2025, vastly exceeding the global median of 6.17 %."
+  },
+  "generated_utc": "2026-12-31 12:37:28 UTC",
+  "source": "World Bank (WDI) \u2014 Verified Automated Pipeline"
+}

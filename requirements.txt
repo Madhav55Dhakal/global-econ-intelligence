@@ -1,0 +1,8 @@
+pandas
+pyarrow
+requests
+dbnomics
+streamlit
+plotly
+google-genai>=3.0.0
+python-dotenv
