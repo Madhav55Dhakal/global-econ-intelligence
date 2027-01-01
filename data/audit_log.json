@@ -1,10 +1,10 @@
 {
-  "run_utc": "2027-01-01 08:57:38 UTC",
-  "indicators_processed": 39,
+  "run_utc": "2027-01-01 09:20:47 UTC",
+  "indicators_processed": 31,
   "errors": [],
-  "total_verified_rows": 72962,
+  "total_verified_rows": 57434,
   "total_countries": 217,
-  "total_indicators": 39,
+  "total_indicators": 31,
   "sources": [
     "World Bank (WDI)"
   ]
