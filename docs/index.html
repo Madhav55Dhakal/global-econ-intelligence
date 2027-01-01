@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Economic & Digital Value Creation Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0B1120; color: #F1F5F9; }
+    .card { background-color: #162032; border: 1px solid #1E293B; }
+    .pill-active { background-color: #10B981; color: #0B1120; font-weight: 700; }
+    .pill-idle { background-color: #1E293B; color: #CBD5E1; }
+    .pill-idle:hover { background-color: #334155; color: #FFFFFF; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-[#0B1120]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-extrabold text-lg">GE</span>
+        <div>
+          <div class="font-bold text-slate-100 leading-tight">Global Economic Intelligence</div>
+          <div class="text-xs text-slate-400">Macroeconomics • AI Economics • Digital Value Creation</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="syncBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> Automated 24/7 Pipeline
+        </span>
+        <a href="https://global-econ-intelligence-5zrctgeipuw6ntggyslbti.streamlit.app/" target="_blank"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+          Launch Hybrid AI Economist ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- HERO SEARCH & PLATFORM STATS -->
+    <section class="rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#162032] via-[#111827] to-[#0B1120] border border-slate-800 shadow-xl">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-3">
+          Verified Official Sovereign Intelligence Portal
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Global Economic &amp; Digital Transformation Data Hub
+        </h1>
+        <p class="mt-3 text-slate-300 text-base">
+          Explore official macroeconomic, trade, labor, agriculture, AI innovation, and digital value creation indicators across 217 sovereign economies—updated automatically every day.
+        </p>
+      </div>
+
+      <!-- INSTANT HERO SEARCH BAR -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-7 relative">
+          <input id="globalSearch" type="text"
+                 placeholder="Search any economy, region, economic branch, or full indicator name (e.g., Nepal, Inflation, R&D, ICT)..."
+                 class="w-full rounded-xl bg-[#0B1120] border border-slate-700 px-4 py-3.5 text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+        </div>
+        <div class="md:col-span-5">
+          <select id="indicatorSelect"
+                  class="w-full rounded-xl bg-[#0B1120] border border-slate-700 px-4 py-3.5 text-slate-100 focus:outline-none focus:border-emerald-500">
+          </select>
+        </div>
+      </div>
+
+      <!-- KPI STRIP -->
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-[#0B1120]/80 border border-slate-800 p-4">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Verified Data Points</div>
+          <div id="kpiRecords" class="mt-1 text-2xl font-bold text-white">—</div>
+        </div>
+        <div class="rounded-xl bg-[#0B1120]/80 border border-slate-800 p-4">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Sovereign Economies</div>
+          <div id="kpiCountries" class="mt-1 text-2xl font-bold text-white">—</div>
+        </div>
+        <div class="rounded-xl bg-[#0B1120]/80 border border-slate-800 p-4">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Official Indicators</div>
+          <div id="kpiIndicators" class="mt-1 text-2xl font-bold text-white">—</div>
+        </div>
+        <div class="rounded-xl bg-[#0B1120]/80 border border-slate-800 p-4">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Last Automated Sync</div>
+          <div id="kpiSync" class="mt-1 text-sm font-semibold text-emerald-400 leading-snug">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL-LABEL ECONOMIC DOMAIN FILTER PILLS -->
+    <section>
+      <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Filter by Economic Branch &amp; Domain</div>
+      <div id="domainPills" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- DAILY AI EXECUTIVE BRIEFING -->
+    <section id="briefingSection" class="card rounded-2xl p-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Daily Automated Intelligence Briefing</span>
+          <h2 id="briefingHeadline" class="text-xl font-bold text-white mt-1"></h2>
+        </div>
+        <div id="briefingMeta" class="text-xs text-slate-400"></div>
+      </div>
+      <p id="briefingSummary" class="mt-4 text-slate-300 leading-relaxed"></p>
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-xl bg-[#0B1120]/70 border border-slate-800 p-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-2">Key Global Signals</h3>
+          <ul id="briefingHighlights" class="space-y-2 text-sm text-slate-300 list-disc pl-5"></ul>
+        </div>
+        <div class="rounded-xl bg-[#0B1120]/70 border border-slate-800 p-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-2">Risks &amp; Policy Watch</h3>
+          <ul id="briefingRisks" class="space-y-2 text-sm text-slate-300 list-disc pl-5"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE GLOBAL CHOROPLETH MAP -->
+    <section class="card rounded-2xl p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <span id="activeDomainBadge" class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"></span>
+          <h2 id="activeIndicatorTitle" class="text-xl font-bold text-white mt-1">Loading Indicator...</h2>
+          <p id="activeIndicatorMeta" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <button id="exportCsvBtn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-medium border border-slate-700 transition">
+          Download Full Matrix (CSV)
+        </button>
+      </div>
+      <div id="worldMap" class="w-full h-[420px]"></div>
+    </section>
+
+    <!-- FULL-LABEL TRADINGECONOMICS-STYLE GLOBAL MATRIX -->
+    <section class="card rounded-2xl overflow-hidden">
+      <div class="p-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">Sovereign Economy Data Matrix</h2>
+          <p class="text-xs text-slate-400">Click any economy row to inspect its multi-year trajectory chart.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <select id="regionFilter" class="rounded-lg bg-[#0B1120] border border-slate-700 px-3 py-2 text-sm text-slate-200">
+            <option value="ALL">All Geographic Regions</option>
+          </select>
+          <select id="sortSelect" class="rounded-lg bg-[#0B1120] border border-slate-700 px-3 py-2 text-sm text-slate-200">
+            <option value="val_desc">Sort: Highest Latest Value</option>
+            <option value="val_asc">Sort: Lowest Latest Value</option>
+            <option value="yoy_desc">Sort: Largest YoY Increase</option>
+            <option value="name_asc">Sort: Country Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#0B1120]/80 text-xs font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+              <th class="py-3.5 px-5">Sovereign Economy</th>
+              <th class="py-3.5 px-4">Geographic Region</th>
+              <th class="py-3.5 px-4">Income Classification</th>
+              <th class="py-3.5 px-4 text-right">Latest Value</th>
+              <th class="py-3.5 px-4 text-right">Previous Year</th>
+              <th class="py-3.5 px-4 text-right">Year-over-Year Change</th>
+              <th class="py-3.5 px-4 text-center">Latest Year</th>
+              <th class="py-3.5 px-4 text-right">Historical Trend</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody" class="divide-y divide-slate-800/70 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- COUNTRY TRAJECTORY MODAL -->
+  <div id="trendModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="card rounded-2xl max-w-3xl w-full p-6 relative shadow-2xl">
+      <button id="closeModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      <div id="modalCountry" class="text-xs font-bold uppercase tracking-wider text-emerald-400"></div>
+      <h3 id="modalTitle" class="text-xl font-bold text-white mt-1"></h3>
+      <p id="modalSub" class="text-xs text-slate-400 mt-0.5"></p>
+      <div id="trendChart" class="w-full h-[340px] mt-4"></div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800 mt-12 py-6 text-center text-xs text-slate-500">
+    Global Economic &amp; Digital Value Creation Intelligence Platform • Powered by World Bank WDI, Automated GitHub Pipelines &amp; Gemini AI
+  </footer>
+
+  <script>
+    let DATA = null;
+    let activeDomain = "All Domains";
+    let activeIndicatorCode = null;
+    let currentRows = [];
+
+    function fmtNum(v, unit) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "—";
+      if (unit === "USD" && Math.abs(v) >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+      if (unit === "USD" && Math.abs(v) >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
+      if (Math.abs(v) >= 1e6) return (v / 1e6).toFixed(2) + "M";
+      if (Math.abs(v) >= 1e3) return v.toLocaleString(undefined, { maximumFractionDigits: 1 });
+      return v.toFixed(2);
+    }
+
+    async function init() {
+      const res = await fetch("data/portal_data.json");
+      DATA = await res.json();
+
+      // KPIs
+      document.getElementById("kpiRecords").textContent = DATA.meta.total_records.toLocaleString();
+      document.getElementById("kpiCountries").textContent = DATA.meta.total_countries;
+      document.getElementById("kpiIndicators").textContent = DATA.meta.total_indicators;
+      document.getElementById("kpiSync").textContent = DATA.meta.last_updated_utc;
+
+      // Briefing
+      if (DATA.briefing && DATA.briefing.headline) {
+        document.getElementById("briefingSection").classList.remove("hidden");
+        document.getElementById("briefingHeadline").textContent = DATA.briefing.headline;
+        document.getElementById("briefingMeta").textContent = `${DATA.briefing.generated_utc || ""} • ${DATA.briefing.source || ""}`;
+        document.getElementById("briefingSummary").textContent = DATA.briefing.executive_summary || "";
+        document.getElementById("briefingHighlights").innerHTML = (DATA.briefing.key_highlights || []).map(x => `<li>${x}</li>`).join("");
+        document.getElementById("briefingRisks").innerHTML = (DATA.briefing.risks_to_watch || []).map(x => `<li>${x}</li>`).join("");
+      }
+
+      // Regions
+      const regions = [...new Set(Object.values(DATA.countries).map(c => c.region))].sort();
+      const regSel = document.getElementById("regionFilter");
+      regions.forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r; opt.textContent = r;
+        regSel.appendChild(opt);
+      });
+
+      renderDomainPills();
+      populateIndicatorSelect();
+      renderView();
+
+      document.getElementById("globalSearch").addEventListener("input", onSearchInput);
+      document.getElementById("indicatorSelect").addEventListener("change", (e) => {
+        activeIndicatorCode = e.target.value;
+        renderView();
+      });
+      document.getElementById("regionFilter").addEventListener("change", renderMatrix);
+      document.getElementById("sortSelect").addEventListener("change", renderMatrix);
+      document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+      document.getElementById("closeModal").addEventListener("click", () => {
+        document.getElementById("trendModal").classList.add("hidden");
+        document.getElementById("trendModal").classList.remove("flex");
+      });
+    }
+
+    function renderDomainPills() {
+      const domains = ["All Domains", ...new Set(DATA.indicators.map(i => i.domain))];
+      const wrap = document.getElementById("domainPills");
+      wrap.innerHTML = "";
+      domains.forEach(d => {
+        const btn = document.createElement("button");
+        btn.textContent = d;
+        btn.className = `px-3.5 py-2 rounded-full text-xs transition ${d === activeDomain ? "pill-active" : "pill-idle"}`;
+        btn.onclick = () => {
+          activeDomain = d;
+          renderDomainPills();
+          populateIndicatorSelect();
+          renderView();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function populateIndicatorSelect() {
+      const sel = document.getElementById("indicatorSelect");
+      const list = activeDomain === "All Domains"
+        ? DATA.indicators
+        : DATA.indicators.filter(i => i.domain === activeDomain);
+
+      sel.innerHTML = "";
+      list.forEach(i => {
+        const opt = document.createElement("option");
+        opt.value = i.code;
+        opt.textContent = `[${i.domain}] ${i.name}`;
+        sel.appendChild(opt);
+      });
+
+      if (!list.some(i => i.code === activeIndicatorCode) && list.length > 0) {
+        activeIndicatorCode = list[0].code;
+      }
+      sel.value = activeIndicatorCode;
+    }
+
+    function onSearchInput() {
+      const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+      // If user types an indicator keyword, jump to matching indicator if no country matches
+      if (q.length >= 3) {
+        const indMatch = DATA.indicators.find(i =>
+          i.name.toLowerCase().includes(q) || i.domain.toLowerCase().includes(q)
+        );
+        const countryMatch = Object.values(DATA.countries).some(c => c.name.toLowerCase().includes(q));
+        if (indMatch && !countryMatch && indMatch.code !== activeIndicatorCode) {
+          activeDomain = "All Domains";
+          renderDomainPills();
+          populateIndicatorSelect();
+          activeIndicatorCode = indMatch.code;
+          document.getElementById("indicatorSelect").value = activeIndicatorCode;
+          renderView();
+          return;
+        }
+      }
+      renderMatrix();
+    }
+
+    function renderView() {
+      const ind = DATA.indicators.find(i => i.code === activeIndicatorCode);
+      if (!ind) return;
+
+      document.getElementById("activeDomainBadge").textContent = ind.domain;
+      document.getElementById("activeIndicatorTitle").textContent = ind.name;
+      document.getElementById("activeIndicatorMeta").textContent = `Unit: ${ind.unit} • Official Source: ${ind.source} • Indicator Code: ${ind.code}`;
+
+      renderMap(ind);
+      renderMatrix();
+    }
+
+    function renderMap(ind) {
+      const s = DATA.series[ind.code] || {};
+      const locs = [], vals = [], texts = [];
+      for (const [iso3, rec] of Object.entries(s)) {
+        const c = DATA.countries[iso3];
+        if (!c) continue;
+        locs.push(iso3);
+        vals.push(rec.lv);
+        texts.push(`${c.name}<br>${ind.name}: <b>${fmtNum(rec.lv, ind.unit)} ${ind.unit}</b> (${rec.ly})`);
+      }
+
+      Plotly.newPlot("worldMap", [{
+        type: "choropleth",
+        locations: locs,
+        z: vals,
+        text: texts,
+        hoverinfo: "text",
+        colorscale: [[0, "#0F172A"], [0.3, "#065F46"], [0.65, "#10B981"], [1, "#6EE7B7"]],
+        marker: { line: { color: "#1E293B", width: 0.5 } },
+        colorbar: { title: { text: ind.unit, font: { color: "#94A3B8", size: 11 } }, tickfont: { color: "#94A3B8" } }
+      }], {
+        margin: { l: 0, r: 0, t: 10, b: 0 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        geo: {
+          bgcolor: "rgba(0,0,0,0)",
+          showframe: false,
+          showcoastlines: true,
+          coastlinecolor: "#334155",
+          landcolor: "#1E293B",
+          projection: { type: "natural earth" }
+        }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    function renderMatrix() {
+      const ind = DATA.indicators.find(i => i.code === activeIndicatorCode);
+      if (!ind) return;
+      const s = DATA.series[ind.code] || {};
+      const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+      const reg = document.getElementById("regionFilter").value;
+      const sort = document.getElementById("sortSelect").value;
+
+      let rows = [];
+      for (const [iso3, rec] of Object.entries(s)) {
+        const c = DATA.countries[iso3];
+        if (!c) continue;
+        if (reg !== "ALL" && c.region !== reg) continue;
+        const yoy = rec.pv !== null ? (rec.lv - rec.pv) : null;
+        rows.push({ iso3, name: c.name, region: c.region, income: c.income, ly: rec.ly, lv: rec.lv, pv: rec.pv, yoy, hist: rec.hist });
+      }
+
+      // Filter by country/region if search matches countries
+      if (q) {
+        const filtered = rows.filter(r =>
+          r.name.toLowerCase().includes(q) ||
+          r.region.toLowerCase().includes(q) ||
+          r.income.toLowerCase().includes(q)
+        );
+        if (filtered.length > 0) rows = filtered;
+      }
+
+      if (sort === "val_desc") rows.sort((a, b) => b.lv - a.lv);
+      if (sort === "val_asc") rows.sort((a, b) => a.lv - b.lv);
+      if (sort === "yoy_desc") rows.sort((a, b) => (b.yoy ?? -1e18) - (a.yoy ?? -1e18));
+      if (sort === "name_asc") rows.sort((a, b) => a.name.localeCompare(b.name));
+
+      currentRows = rows;
+      const tbody = document.getElementById("matrixBody");
+      tbody.innerHTML = rows.map(r => {
+        const yoyStr = r.yoy === null ? "—" : (r.yoy >= 0 ? `+${fmtNum(r.yoy, ind.unit)}` : fmtNum(r.yoy, ind.unit));
+        const yoyCls = r.yoy === null ? "text-slate-400" : (r.yoy >= 0 ? "text-emerald-400 bg-emerald-500/10" : "text-rose-400 bg-rose-500/10");
+        return `
+          <tr class="hover:bg-slate-800/60 cursor-pointer transition" onclick="openTrend('${r.iso3}')">
+            <td class="py-3.5 px-5 font-semibold text-white">${r.name}</td>
+            <td class="py-3.5 px-4 text-slate-300">${r.region}</td>
+            <td class="py-3.5 px-4 text-slate-400 text-xs">${r.income}</td>
+            <td class="py-3.5 px-4 text-right font-bold text-slate-100">${fmtNum(r.lv, ind.unit)} <span class="text-xs font-normal text-slate-400">${ind.unit}</span></td>
+            <td class="py-3.5 px-4 text-right text-slate-400">${fmtNum(r.pv, ind.unit)}</td>
+            <td class="py-3.5 px-4 text-right"><span class="inline-block px-2 py-0.5 rounded font-semibold text-xs ${yoyCls}">${yoyStr}</span></td>
+            <td class="py-3.5 px-4 text-center text-slate-300">${r.ly}</td>
+            <td class="py-3.5 px-4 text-right"><span class="text-xs font-semibold text-emerald-400 hover:underline">View Chart →</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openTrend(iso3) {
+      const ind = DATA.indicators.find(i => i.code === activeIndicatorCode);
+      const c = DATA.countries[iso3];
+      const rec = DATA.series[ind.code][iso3];
+      if (!rec) return;
+
+      document.getElementById("modalCountry").textContent = `${c.name} • ${c.region} • ${c.income}`;
+      document.getElementById("modalTitle").textContent = ind.name;
+      document.getElementById("modalSub").textContent = `Official Source: ${ind.source} • Unit: ${ind.unit}`;
+
+      const modal = document.getElementById("trendModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      Plotly.newPlot("trendChart", [{
+        x: rec.hist.map(p => p[0]),
+        y: rec.hist.map(p => p[1]),
+        type: "scatter",
+        mode: "lines+markers",
+        line: { color: "#10B981", width: 3 },
+        marker: { size: 7, color: "#34D399" },
+        fill: "tozeroy",
+        fillcolor: "rgba(16, 185, 129, 0.12)"
+      }], {
+        margin: { l: 55, r: 20, t: 20, b: 40 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)",
+        xaxis: { title: "Year", color: "#94A3B8", gridcolor: "#1E293B" },
+        yaxis: { title: ind.unit, color: "#94A3B8", gridcolor: "#1E293B" }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    function exportCsv() {
+      const ind = DATA.indicators.find(i => i.code === activeIndicatorCode);
+      const header = ["Country", "ISO3", "Region", "Income Level", "Indicator", "Latest Year", "Latest Value", "Previous Value", "YoY Change", "Unit", "Source"];
+      const lines = [header.join(",")];
+      currentRows.forEach(r => {
+        lines.push([
+          `"${r.name}"`, r.iso3, `"${r.region}"`, `"${r.income}"`, `"${ind.name}"`,
+          r.ly, r.lv, r.pv ?? "", r.yoy ?? "", `"${ind.unit}"`, `"${ind.source}"`
+        ].join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${ind.code}_global_matrix.csv`;
+      a.click();
+    }
+
+    init();
+  </script>
+</body>
+</html>

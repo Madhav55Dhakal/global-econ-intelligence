@@ -32,10 +32,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/generate_briefing.py
 
+      - name: Export interactive web portal data
+        run: python scripts/export_web_data.py
+
       - name: Commit and push updated data
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Econ-Bot"
-          git add data/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update daily economic data"
+          git add data/ docs/data/
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update daily economic data and web portal"
           git push origin main
