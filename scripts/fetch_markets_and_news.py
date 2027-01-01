@@ -1,4 +1,4 @@
-"""Fetch daily market snapshots (1Y history), news wire, and provider register with atomic writes."""
+"""Fetch daily market snapshots across Equities, Commodities, Forex, Bonds, Crypto, and AI/Quantum/Cyber tickers."""
 import json
 import math
 import os
@@ -12,12 +12,29 @@ OUT_PROVIDERS = "docs/data/provider_register.json"
 NPT = timezone(timedelta(hours=5, minutes=45))
 
 COMMODITIES = [
-    {"symbol": "GC=F", "name": "Gold Futures", "unit": "$/oz"},
-    {"symbol": "SI=F", "name": "Silver Futures", "unit": "$/oz"},
-    {"symbol": "CL=F", "name": "WTI Crude Oil Futures", "unit": "$/bbl"},
-    {"symbol": "BZ=F", "name": "Brent Crude Oil Futures", "unit": "$/bbl"},
-    {"symbol": "RB=F", "name": "RBOB Gasoline Futures", "unit": "$/gal"},
-    {"symbol": "HO=F", "name": "Heating Oil Futures", "unit": "$/gal"}
+    {"symbol": "GC=F", "name": "Gold Futures", "unit": "$/oz", "cat": "Metals"},
+    {"symbol": "SI=F", "name": "Silver Futures", "unit": "$/oz", "cat": "Metals"},
+    {"symbol": "HG=F", "name": "Copper Futures", "unit": "$/lb", "cat": "Metals"},
+    {"symbol": "CL=F", "name": "WTI Crude Oil", "unit": "$/bbl", "cat": "Energy"},
+    {"symbol": "BZ=F", "name": "Brent Crude Oil", "unit": "$/bbl", "cat": "Energy"},
+    {"symbol": "NG=F", "name": "Natural Gas", "unit": "$/MMBtu", "cat": "Energy"},
+    {"symbol": "RB=F", "name": "RBOB Gasoline Futures", "unit": "$/gal", "cat": "Energy"},
+    {"symbol": "HO=F", "name": "Heating Oil Futures", "unit": "$/gal", "cat": "Energy"},
+    {"symbol": "ZW=F", "name": "Wheat Futures", "unit": "¢/bu", "cat": "Agriculture"},
+    {"symbol": "ZC=F", "name": "Corn Futures", "unit": "¢/bu", "cat": "Agriculture"},
+    {"symbol": "ZS=F", "name": "Soybeans Futures", "unit": "¢/bu", "cat": "Agriculture"},
+    {"symbol": "KC=F", "name": "Coffee Futures", "unit": "¢/lb", "cat": "Agriculture"}
+]
+
+FOREX_BONDS = [
+    {"symbol": "DX-Y.NYB", "name": "US Dollar Index (DXY)", "unit": "Index"},
+    {"symbol": "EURUSD=X", "name": "EUR / USD", "unit": "Rate"},
+    {"symbol": "GBPUSD=X", "name": "GBP / USD", "unit": "Rate"},
+    {"symbol": "JPY=X", "name": "USD / JPY", "unit": "Rate"},
+    {"symbol": "INR=X", "name": "USD / INR", "unit": "Rate"},
+    {"symbol": "CNY=X", "name": "USD / CNY", "unit": "Rate"},
+    {"symbol": "^TNX", "name": "US 10-Year Treasury Yield", "unit": "%"},
+    {"symbol": "^TYX", "name": "US 30-Year Treasury Yield", "unit": "%"}
 ]
 
 CRYPTO = [
@@ -28,6 +45,17 @@ CRYPTO = [
     {"symbol": "XRP-USD", "name": "XRP", "unit": "$"}
 ]
 
+FRONTIER_TECH = [
+    {"symbol": "NVDA", "name": "NVIDIA (AI Compute)", "unit": "$"},
+    {"symbol": "TSM", "name": "TSMC (Foundry)", "unit": "$"},
+    {"symbol": "ASML", "name": "ASML (Lithography)", "unit": "$"},
+    {"symbol": "IONQ", "name": "IonQ (Quantum)", "unit": "$"},
+    {"symbol": "RGTI", "name": "Rigetti (Quantum)", "unit": "$"},
+    {"symbol": "QBTS", "name": "D-Wave (Quantum)", "unit": "$"},
+    {"symbol": "PANW", "name": "Palo Alto Networks (Cyber)", "unit": "$"},
+    {"symbol": "CRWD", "name": "CrowdStrike (Cyber)", "unit": "$"}
+]
+
 INDICES = [
     {"symbol": "^NSEI", "name": "NIFTY 50", "country": "India"},
     {"symbol": "^BSESN", "name": "BSE SENSEX", "country": "India"},
@@ -36,27 +64,29 @@ INDICES = [
     {"symbol": "^DJI", "name": "Dow Jones", "country": "United States"},
     {"symbol": "^FTSE", "name": "FTSE 100", "country": "United Kingdom"},
     {"symbol": "^GDAXI", "name": "DAX", "country": "Germany"},
+    {"symbol": "^FCHI", "name": "CAC 40", "country": "France"},
     {"symbol": "^N225", "name": "Nikkei 225", "country": "Japan"},
     {"symbol": "^HSI", "name": "Hang Seng", "country": "Hong Kong"},
     {"symbol": "000001.SS", "name": "Shanghai Composite", "country": "China"},
     {"symbol": "^KS11", "name": "KOSPI", "country": "South Korea"},
-    {"symbol": "^AXJO", "name": "ASX 200", "country": "Australia"}
+    {"symbol": "^AXJO", "name": "ASX 200", "country": "Australia"},
+    {"symbol": "^BVSP", "name": "Bovespa", "country": "Brazil"}
 ]
 
 NEWS_FEEDS = {
     "Global Economy": "https://news.google.com/rss/search?q=global+economy+IMF+central+bank+debt+inflation&hl=en-US&gl=US&ceid=US:en",
     "AI & Digital Value": "https://news.google.com/rss/search?q=AI+digital+transformation+economic+value+productivity&hl=en-US&gl=US&ceid=US:en",
     "Digital Agriculture": "https://news.google.com/rss/search?q=AI+digital+agriculture+AgTech+precision+farming&hl=en-US&gl=US&ceid=US:en",
-    "Geopolitics & Trade": "https://news.google.com/rss/search?q=geopolitics+global+trade+tariffs+energy&hl=en-US&gl=US&ceid=US:en",
-    "Chips & Quantum": "https://news.google.com/rss/search?q=semiconductor+AI+chips+quantum+computing&hl=en-US&gl=US&ceid=US:en"
+    "Quantum & Cyber PQC": "https://news.google.com/rss/search?q=quantum+computing+post-quantum+cryptography+NIST+cybersecurity&hl=en-US&gl=US&ceid=US:en",
+    "Geopolitics & Chips": "https://news.google.com/rss/search?q=semiconductor+AI+chips+geopolitics+trade+tariffs&hl=en-US&gl=US&ceid=US:en"
 }
 
 PROVIDER_REGISTER = [
     {"provider": "World Bank Group", "dataset": "World Development Indicators (WDI & WLD)", "license": "CC BY 4.0", "status": "Integrated and verified", "frequency": "Annual", "url": "https://data.worldbank.org/"},
-    {"provider": "Yahoo Finance (yfinance)", "dataset": "Global Equities, Futures & Crypto", "license": "Non-commercial / Research Prototype", "status": "Integrated with delayed daily snapshots", "frequency": "6-hour sync", "url": "https://finance.yahoo.com/"},
+    {"provider": "Yahoo Finance (yfinance)", "dataset": "Equities, Futures, Forex, Yields, Crypto & Frontier Tech", "license": "Non-commercial / Research Prototype", "status": "Integrated (delayed daily snapshots)", "frequency": "6-hour sync", "url": "https://finance.yahoo.com/"},
     {"provider": "Nepal Stock Exchange (NEPSE)", "dataset": "NEPSE Benchmark Index", "license": "Official Exchange Reference", "status": "Reference-only link (no fabricated quote)", "frequency": "Daily", "url": "https://www.nepalstock.com/"},
-    {"provider": "IMF Data / SDMX", "dataset": "World Economic Outlook (WEO)", "license": "IMF Open Data", "status": "Reference-only (legacy DataMapper HTTP 403)", "frequency": "Semi-annual", "url": "https://data.imf.org/"},
-    {"provider": "Google News RSS", "dataset": "Global Economics & Frontier-Tech Wire", "license": "Headline links to original publishers", "status": "Integrated and verified", "frequency": "6-hour sync", "url": "https://news.google.com/"}
+    {"provider": "IMF / OECD / BIS / FAOSTAT", "dataset": "Forecasts, Policy Rates & Food Price Index", "license": "Official Institutional Portals", "status": "Directory linked (SDMX API expansion planned)", "frequency": "Periodic", "url": "https://data.imf.org/"},
+    {"provider": "Google News RSS", "dataset": "Global Economics, AI, AgTech & Quantum Wire", "license": "Headline links to original publishers", "status": "Integrated and verified", "frequency": "6-hour sync", "url": "https://news.google.com/"}
 ]
 
 def fetch_quote(item):
@@ -98,10 +128,11 @@ def main():
     previous = json.loads(open(OUT_MARKETS).read()) if os.path.exists(OUT_MARKETS) else {}
     payload = {
         "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "updated_npt": datetime.now(NPT).strftime("%Y-%m-%d %H:%M NPT"),
-        "central_banks": []
+        "updated_npt": datetime.now(NPT).strftime("%Y-%m-%d %H:%M NPT")
     }
-    for key, items in [("commodities", COMMODITIES), ("indices", INDICES), ("crypto", CRYPTO)]:
+    groups = [("commodities", COMMODITIES), ("indices", INDICES), ("forex_bonds", FOREX_BONDS),
+              ("crypto", CRYPTO), ("frontier_tech", FRONTIER_TECH)]
+    for key, items in groups:
         old = {q["symbol"]: q for q in previous.get(key, [])}
         payload[key] = []
         for item in items:
@@ -124,7 +155,7 @@ def main():
     with open(OUT_PROVIDERS + ".tmp", "w") as f:
         json.dump({"updated_utc": payload["updated_utc"], "providers": PROVIDER_REGISTER}, f, indent=2)
     os.replace(OUT_PROVIDERS + ".tmp", OUT_PROVIDERS)
-    print(f"SUCCESS: Saved {len(payload['commodities'])} commodities, {len(payload['crypto'])} cryptos, {len(payload['indices'])} indices, and {len(news)} news alerts.")
+    print(f"SUCCESS: Saved {len(payload['commodities'])} commodities, {len(payload['indices'])} indices, {len(payload['forex_bonds'])} FX/bonds, {len(payload['crypto'])} cryptos, {len(payload['frontier_tech'])} frontier tech, and {len(news)} news.")
 
 if __name__ == "__main__":
     main()

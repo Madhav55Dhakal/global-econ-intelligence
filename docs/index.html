@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.plot.ly/plotly-2.35.2.min.js; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.plot.ly; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.plot.ly/plotly-2.35.2.min.js; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.plot.ly https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data: blob:">
 <title>Global Economic Intelligence · Madhav Dhakal</title>
 <link rel="stylesheet" href="ge.css">
 <script defer src="ge.js"></script>
@@ -12,32 +12,58 @@
 <body>
 <header>
   <strong><b>GE</b> Global Economic Intelligence</strong>
-  <nav><a href="#explore">Economies</a><a href="#markets">Markets</a><a href="#policy">Policy</a><a href="#wire">News</a><a href="#learn">Reference</a><a href="#transparency">Sources</a></nav>
   <button class="primary" id="launch">Launch AI Economist</button>
 </header>
+
 <main>
+  <div id="tape"></div>
   <small>Economic Data • Financial Markets • Monetary Policy • Digital Transformation • Agriculture • AI &amp; Frontier Technologies</small>
   <h1>Global Economy, Markets &amp; Digital Value Creation</h1>
   <p>Explore worldwide economic indicators, financial markets, central bank policies, digital transformation, agriculture, emerging technologies and evidence-based economic analysis in one integrated platform.</p>
-  <div id="world" class="grid"></div>
-  <p id="status" role="status">Checking published data…</p>
-  <noscript>Enable JavaScript to use the interactive explorer.</noscript>
-  <input id="search" type="search" aria-label="Global search" placeholder="Search economies (Nepal, India, USA), indicators (GDP, Debt, Literacy), markets, news, and concepts">
+
+  <input id="search" type="search" aria-label="Global search" placeholder="Search any country (Nepal, India, USA), indicator (Per Capita Income, GDP Growth, Debt), Gold, Oil, Bitcoin, Quantum, or Economics concept...">
   <div id="matches"></div>
 
-  <section id="explore">
-    <small>Economy Explorer</small>
-    <h2 id="heading">Indicators and trends</h2>
+  <!-- CLEAR SECTION-BY-SECTION NAVIGATION TABS -->
+  <nav class="tabs" id="mainTabs" aria-label="Platform sections">
+    <button class="tab-btn active" data-tab="page-overview">1. Global Overview</button>
+    <button class="tab-btn" data-tab="page-economies">2. Economies &amp; Indicators</button>
+    <button class="tab-btn" data-tab="page-markets">3. Markets, Gold, Oil &amp; Crypto</button>
+    <button class="tab-btn" data-tab="page-policy">4. Central Banks &amp; Agencies</button>
+    <button class="tab-btn" data-tab="page-frontier">5. Digital Value, AI, Quantum &amp; 2050</button>
+    <button class="tab-btn" data-tab="page-encyclopedia">6. Economics Encyclopedia</button>
+    <button class="tab-btn" data-tab="page-news">7. News &amp; Transparency</button>
+  </nav>
+
+  <!-- PAGE 1: GLOBAL OVERVIEW -->
+  <section id="page-overview" class="page active">
+    <small>Official World Bank WLD Aggregates</small>
+    <h2>World Macroeconomic Snapshot</h2>
+    <div id="world" class="grid"></div>
+    <p id="status" role="status">Loading verified global datasets…</p>
+
+    <h3>Quick-Jump Sovereign Indicators (Click to Open World Map &amp; Country Rankings)</h3>
+    <div id="quickIndicators" class="grid"></div>
+
+    <h3>Four Digital Value Creation Pillars (Madhav Dhakal Research Framework)</h3>
+    <div id="pillars" class="grid"></div>
+  </section>
+
+  <!-- PAGE 2: ECONOMIES & INDICATORS -->
+  <section id="page-economies" class="page">
+    <small>217 Economies • 50 Verified Indicators</small>
+    <h2 id="heading">Sovereign Economy Explorer</h2>
+    <div class="pill-bar" id="topIndPills"></div>
     <div class="row">
       <select id="domain" aria-label="Domain"></select>
       <select id="indicator" aria-label="Indicator"></select>
       <select id="year" aria-label="Observation year"></select>
-      <button id="compare">Compare 2–5 economies</button>
+      <button class="primary" id="compare">Compare 2–5 Economies</button>
     </div>
     <p id="source"></p>
     <div id="map"></div>
     <div class="row">
-      <input type="search" id="country" placeholder="Filter economy or ISO3 code" aria-label="Economy">
+      <input type="search" id="country" placeholder="Filter country or ISO3 (e.g., Nepal, IND, USA)" aria-label="Economy">
       <select id="region" aria-label="Region"></select>
       <select id="income" aria-label="Income"></select>
       <select id="sort" aria-label="Sort">
@@ -45,57 +71,73 @@
         <option>Largest YoY increase</option><option>Largest YoY decrease</option>
         <option>Name A–Z</option><option>Name Z–A</option><option>Most recent</option>
       </select>
-      <button id="csv">Export CSV</button>
+      <button id="csv">Export Filtered CSV</button>
     </div>
     <p id="count"></p>
-    <div class="scroll"><table><thead><tr><th>Economy</th><th>Region</th><th>Income</th><th>Year</th><th>Value</th><th>Prior year</th><th>YoY difference</th></tr></thead><tbody id="matrix"></tbody></table></div>
+    <div class="scroll">
+      <table><thead><tr><th>Economy</th><th>Region</th><th>Income</th><th>Year</th><th>Value</th><th>Prior year</th><th>YoY diff</th></tr></thead><tbody id="matrix"></tbody></table>
+    </div>
   </section>
 
-  <section>
-    <small>Research Framework · Madhav Dhakal</small>
-    <h2>Digital value creation pillars</h2>
-    <p>Explore four empirical pillars linking connectivity, human capital, innovation, and digital exports. Correlation does not imply causation.</p>
-    <div class="grid" id="pillars"></div>
-  </section>
-
-  <section id="markets">
-    <small>Market Snapshots</small>
-    <h2>Equities, commodity futures &amp; digital assets</h2>
-    <div id="tape"></div>
+  <!-- PAGE 3: DEDICATED MARKETS, GOLD, SILVER, OIL, CRYPTO & FRONTIER TECH -->
+  <section id="page-markets" class="page">
+    <small>Global Financial Markets</small>
+    <h2>Equities, Gold, Silver, Crude Oil, Forex, Bonds &amp; Crypto</h2>
     <p id="marketDate"></p>
-    <div id="assets" class="grid"></div>
+    <h3>Precious Metals, Energy &amp; Agricultural Commodities (Click Any Card for 1W/1M/3M/1Y Chart)</h3>
+    <div id="commoditiesGrid" class="grid"></div>
+    <h3>Global, Indian &amp; Nepali Stock Markets</h3>
+    <div id="indicesGrid" class="grid"></div>
+    <h3>Cryptocurrencies &amp; Digital Assets</h3>
+    <div id="cryptoGrid" class="grid"></div>
+    <h3>Forex Currencies &amp; Sovereign Bond Yields</h3>
+    <div id="fxGrid" class="grid"></div>
+    <h3>Frontier Tech: AI Compute, Quantum &amp; Cybersecurity Stocks</h3>
+    <div id="techGrid" class="grid"></div>
   </section>
 
-  <section id="policy">
-    <small>Official Sources</small>
-    <h2>Central banks &amp; institutional data directory</h2>
-    <p>Open the official monetary authority or statistical agency for current policy rates, statements, and meeting calendars.</p>
+  <!-- PAGE 4: CENTRAL BANKS & INTERNATIONAL AGENCIES -->
+  <section id="page-policy" class="page">
+    <small>Monetary Authorities &amp; Global Statistical Agencies</small>
+    <h2>Central Banks &amp; Institutional Data Hub</h2>
+    <p>Direct official portals for live policy rates, repo/reverse repo decisions, inflation targets, and primary statistical releases.</p>
     <div id="banks" class="grid"></div>
   </section>
 
-  <section id="wire">
-    <small>News &amp; Research</small>
-    <h2>Global intelligence wire</h2>
-    <select id="topic" aria-label="News topic"></select>
-    <div id="news"></div>
-    <div id="brief"></div>
+  <!-- PAGE 5: DIGITAL VALUE, AI, QUANTUM, PQC & 2050 ECONOMY -->
+  <section id="page-frontier" class="page">
+    <small>Frontier Economics, Quantum &amp; Cybersecurity</small>
+    <h2>AI Spectrum, Quantum Tech, NIST PQC, Digital Value Creation &amp; 2050 Economy</h2>
+    <div class="pill-bar" id="frontierSubTabs"></div>
+    <div id="frontierContent"></div>
   </section>
 
-  <section id="learn">
-    <small>Knowledge Atlas</small>
-    <h2>Economics encyclopedia, Digital/AI, AgTech &amp; institutions</h2>
-    <select id="category" aria-label="Reference category"></select>
+  <!-- PAGE 6: COMPLETE ECONOMICS ENCYCLOPEDIA -->
+  <section id="page-encyclopedia" class="page">
+    <small>Complete Academic &amp; Policy Reference</small>
+    <h2>All Branches of Economics, Systems, Schools, Concepts &amp; Indicators</h2>
+    <div class="row">
+      <select id="category" aria-label="Encyclopedia category"></select>
+      <input id="atlasFilter" type="search" placeholder="Filter concepts (e.g., Microeconomics, CPI, Gini, PQC, 2050)...">
+    </div>
     <div id="atlas"></div>
   </section>
 
-  <section id="transparency">
-    <small>Methodology &amp; Licensing</small>
-    <h2>Data provider &amp; licensing register</h2>
-    <div class="scroll"><table><thead><tr><th>Provider</th><th>Dataset</th><th>License</th><th>Status</th><th>Frequency</th></tr></thead><tbody id="providers"></tbody></table></div>
+  <!-- PAGE 7: NEWS WIRE & DATA TRANSPARENCY -->
+  <section id="page-news" class="page">
+    <small>Global Intelligence Wire &amp; Provenance</small>
+    <h2>Economy, AI Value, Digital Agriculture, Quantum &amp; Geopolitics News</h2>
+    <select id="topic" aria-label="News topic"></select>
+    <div id="news"></div>
+    <h3>Data Provider &amp; Licensing Register</h3>
+    <div class="scroll">
+      <table><thead><tr><th>Provider</th><th>Dataset</th><th>License</th><th>Status</th><th>Frequency</th></tr></thead><tbody id="providers"></tbody></table>
+    </div>
   </section>
 
   <footer>Global Economic Intelligence · Created by Madhav Dhakal · Timezone: Asia/Kathmandu (NPT) · Observation years vary by source.</footer>
 </main>
-<dialog id="panel" aria-label="Details"><button id="close">Close ×</button><article id="content"></article></dialog>
+
+<dialog id="panel" aria-label="Analytical Workspace"><button id="close">Close ×</button><article id="content"></article></dialog>
 </body>
 </html>

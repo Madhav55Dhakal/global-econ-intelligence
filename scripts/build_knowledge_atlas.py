@@ -1,357 +1,235 @@
+"""Build the complete structured Economics, Digital/AI, Quantum/PQC, Value Creation & 2050 Encyclopedia."""
 import json
-import os
+from pathlib import Path
 
-OUT_PATH = "docs/data/knowledge_atlas.json"
+OUT_PATH = Path("docs/data/knowledge_atlas.json")
 
 ATLAS = {
   "tabs": [
     {
-      "id": "economics_branches",
-      "label": "All Branches of Economics",
-      "accent": "emerald",
+      "id": "branches",
+      "label": "Branches of Economics",
       "groups": [
         {
-          "title": "1. Core & Methodological Branches",
+          "title": "1. The Two Core Branches",
           "items": [
-            {"name": "Microeconomics", "desc": "Individual consumers, firms, and specific market pricing."},
-            {"name": "Macroeconomics", "desc": "National economies, GDP, inflation, and aggregate growth."},
-            {"name": "Econometrics", "desc": "Statistical and mathematical modeling of economic data."},
-            {"name": "Mathematical Economics", "desc": "Application of pure mathematical proofs to economic theory."},
-            {"name": "Experimental Economics", "desc": "Controlled laboratory and field experiments testing economic behavior."},
-            {"name": "Computational Economics", "desc": "Computer simulations and agent-based modeling of complex economies."},
-            {"name": "Positive Economics", "desc": "Objective, fact-based economic analysis."},
-            {"name": "Normative Economics", "desc": "Value-based economic policy prescriptions."}
+            {"name": "Microeconomics", "formula": "MR = MC (Profit Maximization); MUx/Px = MUy/Py", "desc": "Studies the choices and interactions of individual consumers, households, and firms, focusing on specific markets, pricing, elasticity, and resource allocation.", "app": "Used in antitrust regulation, dynamic pricing, auction design, and corporate strategy."},
+            {"name": "Macroeconomics", "formula": "Y = C + I + G + (X - M)", "desc": "Examines the economy as a whole using aggregate indicators such as national output (GDP), inflation, unemployment, business cycles, and long-term economic growth.", "app": "Guides central bank monetary policy, national fiscal budgets, and sovereign debt management."}
           ]
         },
         {
-          "title": "2. Behavioral, Institutional & Historical Branches",
+          "title": "2. Quantitative & Theoretical Methods",
           "items": [
-            {"name": "Behavioral Economics", "desc": "Psychological and cognitive effects on decision-making."},
-            {"name": "Neuroeconomics", "desc": "Brain activity and biological mechanisms behind economic choices."},
-            {"name": "Institutional Economics", "desc": "Role of social norms, rules, and organizations in shaping economies."},
-            {"name": "New Institutional Economics", "desc": "Transaction costs, property rights, and contract theory."},
-            {"name": "Evolutionary Economics", "desc": "How economies transform over time through innovation and adaptation."},
-            {"name": "Economic History", "desc": "Historical analysis of past economies, crises, and industrialization."},
-            {"name": "History of Economic Thought", "desc": "Evolution of economic ideas, schools, and theorists over centuries."},
-            {"name": "Comparative Economic Systems", "desc": "Capitalism, socialism, mixed economies, and transition economies."}
+            {"name": "Econometrics", "formula": "Y = β0 + β1X + ε", "desc": "Applies statistical methods, regression models, and empirical data to test economic theories, establish causal inference, and forecast macroeconomic outcomes.", "app": "Policy impact evaluation (RCTs, DiD), inflation forecasting, and financial risk modeling."},
+            {"name": "Mathematical Economics", "desc": "Uses calculus, linear algebra, optimization, and formal mathematical proofs to represent economic relationships rigorously.", "app": "General equilibrium modeling and optimal taxation theory."},
+            {"name": "Game Theory", "desc": "Analyzes strategic decision-making where one party's optimal choice depends on the actions of others (Nash equilibrium, auctions, oligopolies, bargaining).", "app": "Spectrum auctions, central bank credibility, trade negotiations, and platform competition."},
+            {"name": "Information Economics", "desc": "Examines how asymmetric information, signaling, and screening affect markets, leading to adverse selection or moral hazard.", "app": "Insurance pricing, credit scoring, labor credentialing, and digital platform trust systems."}
           ]
         },
         {
-          "title": "3. Markets, Business & Finance",
+          "title": "3. Policy, Public Sector & Global Fields",
           "items": [
-            {"name": "Financial Economics", "desc": "Asset pricing, capital markets, and risk management."},
-            {"name": "Monetary Economics", "desc": "Money supply, central banking, interest rates, and inflation."},
-            {"name": "Industrial Organization", "desc": "Market structures, monopolies, oligopolies, and antitrust policy."},
-            {"name": "Managerial Economics", "desc": "Application of economic theory to business management decisions."},
-            {"name": "Business Economics", "desc": "Corporate strategy, forecasting, and industry dynamics."},
-            {"name": "Information Economics", "desc": "How asymmetric information, signaling, and screening affect markets."},
-            {"name": "Game Theory", "desc": "Strategic interaction and decision-making among rational agents."},
-            {"name": "Auction Theory", "desc": "Design and bidding behavior in various auction formats."},
-            {"name": "Market Design", "desc": "Engineering rules and platforms to improve market efficiency."}
+            {"name": "Public Economics & Public Finance", "desc": "Studies government taxation, public spending, budget deficits, public goods, and how policy balances efficiency and equity.", "app": "Tax reform, social safety nets, and sovereign debt sustainability."},
+            {"name": "Monetary & Financial Economics", "desc": "Focuses on money supply, banking systems, interest rates, central banks, asset pricing, and systemic financial stability.", "app": "Inflation targeting, interest rate policy, and macroprudential bank regulation."},
+            {"name": "International Economics", "desc": "Covers cross-border trade, tariffs, comparative advantage, exchange rates, balance of payments, and global capital flows.", "app": "Trade agreements, FX reserve adequacy, and supply-chain resilience."},
+            {"name": "Development Economics", "desc": "Investigates poverty reduction, living standards, healthcare, education, institutions, and structural transformation in developing nations.", "app": "Digital public infrastructure, remittance mobilization, and rural growth programs."},
+            {"name": "Welfare Economics", "desc": "Evaluates how resource allocation affects overall social well-being, Pareto efficiency, and income distribution.", "app": "Cost-benefit analysis of public infrastructure and redistribution policies."}
           ]
         },
         {
-          "title": "4. Public Policy, Law & Welfare",
+          "title": "4. Sector & Applied Fields",
           "items": [
-            {"name": "Public Economics (Public Finance)", "desc": "Taxation, government budgets, and public goods."},
-            {"name": "Welfare Economics", "desc": "Social well-being, income distribution, and resource allocation efficiency."},
-            {"name": "Law and Economics", "desc": "Economic analysis of legal rules, property, torts, and crime."},
-            {"name": "Political Economy", "desc": "Interaction between politics, government institutions, and economic outcomes."},
-            {"name": "Public Choice Theory", "desc": "Application of economic principles to political voting and bureaucracy."},
-            {"name": "Defense & Peace Economics", "desc": "Military spending, conflict costs, and security policy."}
-          ]
-        },
-        {
-          "title": "5. Human Capital, Labor & Social Branches",
-          "items": [
-            {"name": "Labor Economics", "desc": "Wages, employment, labor unions, and workforce supply/demand."},
-            {"name": "Demographic Economics", "desc": "Population growth, aging, migration, and fertility impacts."},
-            {"name": "Health Economics", "desc": "Healthcare systems, insurance markets, and medical resource allocation."},
-            {"name": "Education Economics", "desc": "Returns on schooling, education funding, and human capital investment."},
-            {"name": "Family / Household Economics", "desc": "Marriage, fertility, intra-household allocation, and unpaid labor."},
-            {"name": "Cultural Economics", "desc": "Arts, heritage, media industries, and cultural impact on economic behavior."},
-            {"name": "Sports Economics", "desc": "Labor markets, pricing, and competitive balance in professional sports."}
-          ]
-        },
-        {
-          "title": "6. Global, Spatial & Sector-Specific Branches",
-          "items": [
-            {"name": "International Economics", "desc": "Cross-border trade and global financial flows."},
-            {"name": "International Trade", "desc": "Tariffs, trade agreements, comparative advantage, and supply chains."},
-            {"name": "International Finance", "desc": "Exchange rates, balance of payments, and global currency crises."},
-            {"name": "Development Economics", "desc": "Economic growth, poverty reduction, and structural change in developing nations."},
-            {"name": "Urban Economics", "desc": "Cities, housing markets, commuting, and urban sprawl."},
-            {"name": "Regional Economics", "desc": "Spatial distribution of economic activity across geographic regions."},
-            {"name": "Real Estate Economics", "desc": "Property valuation, housing cycles, and land-use regulation."},
-            {"name": "Environmental Economics", "desc": "Pollution control, carbon pricing, and environmental policy impacts."},
-            {"name": "Ecological Economics", "desc": "Economy as a subsystem of Earth's finite ecosystem and sustainability."},
-            {"name": "Natural Resource Economics", "desc": "Extraction and management of energy, fisheries, forests, and minerals."},
-            {"name": "Energy Economics", "desc": "Oil, gas, electricity markets, and renewable energy transitions."},
-            {"name": "Agricultural Economics", "desc": "Farming, food supply chains, commodity markets, and rural policy."},
-            {"name": "Transport Economics", "desc": "Infrastructure, transit pricing, logistics, and congestion management."},
-            {"name": "Tourism Economics", "desc": "Travel demand, hospitality industries, and destination economic impacts."}
-          ]
-        },
-        {
-          "title": "7. Heterodox & Alternative Schools of Thought",
-          "items": [
-            {"name": "Marxian Economics", "desc": "Labor theory of value, class struggle, and critiques of capitalism."},
-            {"name": "Austrian Economics", "desc": "Methodological individualism, spontaneous order, and business cycle theory."},
-            {"name": "Post-Keynesian Economics", "desc": "Effective demand, fundamental uncertainty, and endogenous money."},
-            {"name": "Feminist Economics", "desc": "Gender inequality, care work, and critiques of traditional GDP metrics."},
-            {"name": "Complexity Economics", "desc": "Non-equilibrium dynamics, networks, and emergent economic phenomena."}
+            {"name": "Behavioral Economics", "desc": "Integrates psychology to study cognitive biases, bounded rationality, and how framing ('nudges') influences real-world economic choices.", "app": "Auto-enrollment in retirement savings and simplified public benefit forms."},
+            {"name": "Labor Economics", "desc": "Analyzes wage determination, employment dynamics, human capital, unions, migration, and AI occupational exposure.", "app": "Minimum wage policy, workforce reskilling, and labor market mobility."},
+            {"name": "Industrial Organization", "desc": "Studies firm behavior, market structures, competition, monopolies, oligopolies, and digital platform antitrust regulation.", "app": "Merger review, cloud/compute competition, and anti-monopoly enforcement."},
+            {"name": "Environmental & Resource Economics", "desc": "Examines natural resource extraction, carbon pricing, negative externalities, biodiversity, and climate sustainability.", "app": "Emissions trading systems (EU ETS), carbon taxes, and green bonds."},
+            {"name": "Health Economics", "desc": "Evaluates healthcare spending, insurance markets, medical innovation, preventive ROI, and patient/provider incentives.", "app": "Universal health coverage design and AI-assisted early diagnostics."},
+            {"name": "Urban, Regional & Real Estate Economics", "desc": "Studies spatial economics, housing cycles, city transit, zoning, agglomeration, and regional growth.", "app": "Affordable housing policy, transit-oriented development, and smart cities."},
+            {"name": "Agricultural & Rural Economics", "desc": "Focuses on food production, commodity markets, farm profitability, precision AgTech, and food security.", "app": "Crop insurance, fertilizer subsidy reform, and digital farm marketplaces."},
+            {"name": "Institutional & Law Economics", "desc": "Analyzes how legal rules, property rights, transaction costs, social norms, and governance institutions shape incentives.", "app": "Contract enforcement, intellectual property law, and anti-corruption reforms."},
+            {"name": "Managerial Economics", "desc": "Applies microeconomic tools, pricing analytics, and demand forecasting directly to corporate strategy.", "app": "Capital budgeting, subscription pricing, and unit-economics optimization."},
+            {"name": "Economic History & Demographic Economics", "desc": "Tracks historical crises, industrialization, and how aging, migration, and fertility reshape long-run growth.", "app": "Pension sustainability and youth demographic dividend planning."}
           ]
         }
       ]
     },
     {
-      "id": "digital_ai",
-      "label": "Digital & AI Economics",
-      "accent": "cyan",
+      "id": "systems_concepts",
+      "label": "Systems, Schools & Concepts",
       "groups": [
         {
-          "title": "1. Core Digital & AI Economics",
+          "title": "1. Major Economic Systems",
           "items": [
-            {"name": "Digital Economics", "desc": "How digitization reduces search, replication, transportation, tracking, and verification costs to near-zero."},
-            {"name": "AI Economics", "desc": "Impact of machine learning and generative AI on productivity, automation, GDP growth, and labor markets."},
-            {"name": "Algorithmic Economics", "desc": "How automated pricing, recommendation engines, and autonomous trading algorithms shape market competition."},
-            {"name": "Data Economics", "desc": "Valuation, ownership, privacy, monetization, and market exchange of big data as an economic asset."},
-            {"name": "Platform Economics", "desc": "Multi-sided markets (app stores, ride-sharing, marketplaces), network effects, and winner-take-all dynamics."},
-            {"name": "Attention Economics", "desc": "Treating human attention as a scarce commodity monetized by digital media, social networks, and ad tech."},
-            {"name": "Computational Economics", "desc": "Using high-power computing, machine learning, and agent-based simulations to model complex economic systems."}
+            {"name": "Market Economy", "desc": "Private individuals and firms own resources; allocation is driven by supply, demand, and price signals."},
+            {"name": "Command Economy", "desc": "The state owns major assets and allocates output through centralized government planning and quotas."},
+            {"name": "Mixed Economy", "desc": "Combines private enterprise and market pricing with public regulation, social safety nets, and state intervention."},
+            {"name": "Traditional Economy", "desc": "Guided by custom, heritage, and community roles—typically centered on subsistence agriculture and barter."}
           ]
         },
         {
-          "title": "2. Digital Transformation & Technology Adoption",
+          "title": "2. Major Schools of Economic Thought",
           "items": [
-            {"name": "Economics of Digital Transformation", "desc": "Cost-benefit analysis, organizational restructuring, and ROI of upgrading legacy business models to cloud/digital workflows."},
-            {"name": "Technology Adoption & Diffusion Economics", "desc": "How, why, and at what speed individuals, firms, and countries adopt new technologies (S-curves, early adopters vs. laggards)."},
-            {"name": "AI Adoption Economics", "desc": "Barriers, capital investment, workforce upskilling, and productivity lag ('productivity J-curve') when integrating AI."},
-            {"name": "Economics of Innovation & R&D", "desc": "Patent systems, intellectual property, venture capital, and technological spillovers."},
-            {"name": "Digital Divide Economics", "desc": "Economic inequality caused by uneven access to high-speed internet, computing devices, and digital literacy."}
+            {"name": "Classical Economics", "desc": "Holds that free markets self-regulate via price signals and the 'invisible hand' with minimal state interference (Adam Smith, David Ricardo)."},
+            {"name": "Neoclassical Economics", "desc": "Focuses on marginal utility, supply-and-demand equilibrium, and rational optimization by consumers and firms."},
+            {"name": "Keynesian Economics", "desc": "Argues that aggregate demand drives short-run output and that counter-cyclical fiscal/monetary policy stabilizes recessions (John Maynard Keynes)."},
+            {"name": "Monetarism", "desc": "Emphasizes that controlling the growth of the money supply is the primary lever for managing inflation and stability (Milton Friedman)."},
+            {"name": "Austrian Economics", "desc": "Stresses subjective individual value, entrepreneurship, spontaneous order, and how artificial credit expansion distorts prices (Menger, Mises, Hayek)."},
+            {"name": "Marxian Economics", "desc": "Critiques capitalism through class conflict, labor theory of value, and systemic inequality, advocating collective ownership (Karl Marx)."}
           ]
         },
         {
-          "title": "3. Digital Finance, Crypto & Web3",
+          "title": "3. Foundational, Micro & Macro Concepts",
           "items": [
-            {"name": "FinTech Economics", "desc": "Disruption of traditional banking through mobile payments, robo-advisors, peer-to-peer lending, and neobanks."},
-            {"name": "Cryptoeconomics", "desc": "Designing decentralized incentive mechanisms using cryptography and game theory to secure blockchain networks."},
-            {"name": "Tokenomics", "desc": "Supply, demand, distribution, utility, and governance models of digital tokens and cryptocurrencies."},
-            {"name": "DeFi (Decentralized Finance) Economics", "desc": "Automated market makers (AMMs), liquidity pools, yield farming, and lending without intermediaries."},
-            {"name": "CBDC (Central Bank Digital Currency) Economics", "desc": "Monetary policy, banking stability, and privacy implications of state-backed digital currencies."}
-          ]
-        },
-        {
-          "title": "4. Sector-Specific Digital Economies",
-          "items": [
-            {"name": "Digital Agriculture (AgTech Economics)", "desc": "Precision farming, IoT soil sensors, drone monitoring, AI crop yield forecasting, and smart supply chains."},
-            {"name": "E-Commerce & Digital Retail Economics", "desc": "Online marketplaces, dynamic pricing, last-mile logistics, and direct-to-consumer (D2C) models."},
-            {"name": "Digital Health Economics", "desc": "Telemedicine, wearable health data, AI diagnostics, and electronic health record efficiency."},
-            {"name": "EdTech & Digital Education Economics", "desc": "MOOCs, AI tutoring, and cost scalability in remote learning."},
-            {"name": "Smart City & Digital Urban Economics", "desc": "IoT traffic management, smart grids, digital twins of cities, and urban data infrastructure."},
-            {"name": "Digital Energy & Smart Grid Economics", "desc": "Automated energy trading, AI load balancing, and decentralized renewable microgrids."},
-            {"name": "Green Digital Economics (Twin Transition)", "desc": "Balancing the energy/water footprint of AI data centers against digital tools that optimize carbon reduction."}
-          ]
-        },
-        {
-          "title": "5. Digital Labor, Creators & Virtual Markets",
-          "items": [
-            {"name": "Gig Economy Economics", "desc": "On-demand labor markets, independent contractors, algorithmic management, and flexible work platforms."},
-            {"name": "Creator Economy Economics", "desc": "Monetization of independent digital content, subscriptions, patronage, and influencer marketing."},
-            {"name": "Remote & Hybrid Work Economics", "desc": "Impact of telework on commercial real estate, urban migration, worker productivity, and global talent pools."},
-            {"name": "Virtual & Metaverse Economics", "desc": "Digital real estate, in-game currencies, virtual goods, NFTs, and digital ownership rights."},
-            {"name": "Sharing Economy Economics", "desc": "Peer-to-peer asset utilization (short-term rentals, car sharing) reducing idle capacity."}
-          ]
-        },
-        {
-          "title": "6. Digital Governance, Security & Regulation",
-          "items": [
-            {"name": "Digital Antitrust & Competition Economics", "desc": "Regulating Big Tech monopolies, self-preferencing, data hoarding, and killer acquisitions."},
-            {"name": "Cybersecurity Economics", "desc": "Financial incentives behind cybercrime, ransomware markets, data breach costs, and optimal security investment."},
-            {"name": "Digital Taxation Economics", "desc": "Taxing borderless digital services, cross-border data flows, and multinational tech giants."},
-            {"name": "Economics of Privacy", "desc": "Trade-offs between consumer data protection (GDPR), targeted advertising efficiency, and personalization."},
-            {"name": "Digital Trade Economics", "desc": "Cross-border e-commerce, digital tariffs, data localization laws, and global software/cloud exports."}
+            {"name": "Scarcity & Opportunity Cost", "desc": "Unlimited human wants colliding with finite resources; opportunity cost is the value of the next-best alternative forgone."},
+            {"name": "Marginal Analysis & Incentives", "desc": "Weighing additional (marginal) benefit against marginal cost; incentives are rewards or penalties altering behavior."},
+            {"name": "Factors of Production & PPF", "desc": "Land, labor, capital, and entrepreneurship; the Production Possibilities Frontier (PPF) maps maximum efficient output combinations."},
+            {"name": "Supply, Demand & Elasticity", "formula": "Ed = (%ΔQd) / (%ΔP)", "desc": "Market-clearing equilibrium prices and the sensitivity of quantity demanded/supplied to price or income changes."},
+            {"name": "Market Structures & Market Failure", "desc": "Perfect competition, monopolistic competition, oligopoly, and monopoly; failures include externalities, public goods, and asymmetric information."},
+            {"name": "Comparative Advantage", "desc": "Ability to produce a good at a lower opportunity cost than another party, forming the basis for mutually beneficial trade."},
+            {"name": "GDP, Inflation & Business Cycle", "desc": "Aggregate output, sustained price-level changes (CPI/PCE), and recurring cycles of expansion, peak, contraction, and trough."},
+            {"name": "Fiscal & Monetary Policy", "desc": "Government tax/spending levers (Fiscal) versus central bank interest rate and liquidity operations (Monetary)."}
           ]
         }
       ]
     },
     {
-      "id": "agtech_value",
-      "label": "AgTech & Bioeconomy Value",
-      "accent": "amber",
+      "id": "indicators_timing",
+      "label": "Indicators & Timing",
       "groups": [
         {
-          "title": "1. Digital & AI Value Creation (AgTech & Data)",
+          "title": "1. Economic Timing Classification",
           "items": [
-            {"name": "Precision Input Optimization", "desc": "AI decision-support, variable-rate application, and smart irrigation cutting fertilizer, pesticide, and water costs while boosting yields."},
-            {"name": "Farm Data Monetization & Data Co-ops", "desc": "Pooling agronomic, soil, and yield data into farmer-owned cooperatives to negotiate input pricing or sell insights."},
-            {"name": "Autonomous Robotics & Labor Augmentation", "desc": "Deploying autonomous weeding robots (UV-C light systems like Saga Robotics Thorvald) and harvest-assist carriers."},
-            {"name": "AI Predictive Analytics & Risk Reduction", "desc": "Localized AI advisory platforms, virtual weather stations, and satellite disease forecasting to prevent crop loss."},
-            {"name": "Digital Twins of Farms", "desc": "Virtual simulations of fields and livestock operations to test planting, irrigation, and climate scenarios."}
+            {"name": "Leading Indicators", "desc": "Shift before the broader economy turns; used for 3–12 month forecasting. Examples: Yield curve spread (10Y-2Y), PMI, building permits, stock indexes, consumer sentiment."},
+            {"name": "Coincident Indicators", "desc": "Move simultaneously with aggregate economic activity to show current conditions. Examples: Real GDP, industrial production, non-farm payrolls, retail sales."},
+            {"name": "Lagging Indicators", "desc": "Confirm trends months after an economic turning point. Examples: Unemployment rate (U-3), CPI inflation, corporate profits, interest rates."}
           ]
         },
         {
-          "title": "2. Natural Capital & Regenerative Value Streams",
+          "title": "2. Output, Inflation & Labor Indicators",
           "items": [
-            {"name": "Agricultural Carbon Markets & Insets", "desc": "Monetizing soil carbon sequestration via MRV tools with per-acre incentives for no-till and cover cropping."},
-            {"name": "Biodiversity & Ecosystem Service Credits", "desc": "Generating revenue from pollinator habitat restoration, watershed protection, and soil health improvements."},
-            {"name": "Regenerative Price Premiums & Co-Investment", "desc": "Partnering with food brands, banks, and certifiers paying premiums or sharing transition costs for sustainable crops."},
-            {"name": "Biochar & Soil Asset Appreciation", "desc": "Converting organic matter into biochar via pyrolysis to lock carbon, improve drought resilience, and raise farmland value."}
+            {"name": "Nominal, Real & PPP GDP", "desc": "Nominal GDP uses current prices; Real GDP adjusts for inflation; PPP GDP adjusts for local cost-of-living differences."},
+            {"name": "GNI / GNP & Per Capita Income", "desc": "Total income earned by residents including abroad; GNI per capita (Atlas) classifies low-, middle-, and high-income economies."},
+            {"name": "CPI, Core CPI, PCE & PPI", "desc": "Consumer basket inflation (CPI), ex-food/energy (Core), Fed's preferred substitution-adjusted gauge (PCE), and wholesale producer prices (PPI)."},
+            {"name": "U-3, U-6, LFPR & Non-Farm Payrolls", "desc": "Headline unemployment (U-3), broad underemployment (U-6), labor force participation, and monthly US payroll employment (including covered government workers)."}
           ]
         },
         {
-          "title": "3. Circular Bioeconomy & Waste-to-Value",
+          "title": "3. Monetary, Fiscal, Trade & Human Development",
           "items": [
-            {"name": "Agricultural Side-Stream Valorization", "desc": "Using AI platforms to extract bioactive compounds, prebiotics, and cosmetic ingredients from crop scraps and food waste."},
-            {"name": "On-Farm Bioenergy & Biogas", "desc": "Turning livestock manure and crop residues into renewable natural gas (RNG), electricity, and SAF feedstocks."},
-            {"name": "Nutrient Recovery & Bio-Fertilizers", "desc": "Producing circular fertilizers from recycled organic waste and microbial solutions to replace synthetic agrochemicals."}
-          ]
-        },
-        {
-          "title": "4. Biotechnology, Genetics & Controlled Environments",
-          "items": [
-            {"name": "Next-Gen Seed & Trait Activation", "desc": "Non-GMO light-signaling platforms (BioLumic xTraits) and CRISPR gene editing for drought tolerance and higher nutrients."},
-            {"name": "Controlled Environment Agriculture (CEA)", "desc": "Year-round, hyper-local supply chains via vertical farms, automated greenhouses, and hydroponics."},
-            {"name": "Alternative Proteins & Cellular Agriculture", "desc": "Precision-fermented dairy proteins, plant-based isolates, and cultivated meat ingredients."}
-          ]
-        },
-        {
-          "title": "5. Supply Chain Disintermediation & Traceability",
-          "items": [
-            {"name": "D2C & B2B Digital Marketplaces", "desc": "Bypassing middlemen via online farm-to-table platforms and regional institutional food hubs for higher margins."},
-            {"name": "Blockchain & IoT Provenance", "desc": "Verifiable farm-to-fork traceability for organic, fair-trade, or low-carbon export markets."},
-            {"name": "On-Farm Micro-Processing", "desc": "Milling heritage grains, pressing specialty oils, or packaging ready-to-eat products on-site."}
-          ]
-        },
-        {
-          "title": "6. New Agri-Finance, Risk & Tokenization Models",
-          "items": [
-            {"name": "Parametric & Index-Based Crop Insurance", "desc": "Satellite weather data and smart contracts triggering instant payouts when drought or flood thresholds are crossed."},
-            {"name": "Real-World Asset (RWA) Tokenization", "desc": "Fractionalizing farmland, timberland, or harvest yields on blockchain to attract global capital."},
-            {"name": "Outcome-Based & Green Financing", "desc": "Lower-interest loans tied to verified sustainability KPIs, water reductions, or precision tech adoption."}
-          ]
-        },
-        {
-          "title": "7. Experiential & Multifunctional Land Use",
-          "items": [
-            {"name": "Agritourism & Educational Experiences", "desc": "High-margin service revenue via farm stays, culinary events, u-pick operations, and wellness retreats."},
-            {"name": "Agrivoltaics (Dual-Use Solar Farming)", "desc": "Co-locating solar panels above shade-tolerant crops or pastures for dual electricity and farm income."}
+            {"name": "Policy Rate, M1/M2 & Velocity", "desc": "Benchmark central bank rate, liquid money supply (M1 cash/checking; M2 + savings/MMFs), and spending turnover (Velocity = Nominal GDP / M2)."},
+            {"name": "Debt-to-GDP, Deficit & Tax-to-GDP", "desc": "Measures sovereign solvency, annual fiscal gap, and public-sector revenue mobilization capacity."},
+            {"name": "Trade Balance, Current Account & FX Reserves", "desc": "Net exports, comprehensive external balance (including remittances & income), and central bank external shock buffers."},
+            {"name": "HDI, Gini, MPI & Literacy Rate", "desc": "UNDP Human Development Index (Health, Education, GNI/PPP), income inequality (Gini 0–100), Multidimensional Poverty, and adult/youth literacy."}
           ]
         }
       ]
     },
     {
-      "id": "indicators_guide",
-      "label": "Indicators & AI Readiness",
-      "accent": "violet",
+      "id": "digital_ai_value",
+      "label": "Digital, AI & Value Creation",
       "groups": [
         {
-          "title": "1. Core Macroeconomic Output & Income Indicators",
+          "title": "1. Digital Literacy (7 Core Pillars — UNESCO DLGF / EU DigComp)",
           "items": [
-            {"name": "GDP (Gross Domestic Product)", "desc": "Total monetary value of all finished goods and services produced within a country's borders."},
-            {"name": "Real GDP vs. Nominal GDP", "desc": "Output adjusted for inflation (Real) versus measured at current market prices (Nominal)."},
-            {"name": "GDP Per Capita & PPP", "desc": "GDP divided by population, and Purchasing Power Parity (PPP) adjusted for living-standard comparisons."},
-            {"name": "GNI / GNP & GNI Per Capita", "desc": "Total income earned by residents and businesses including abroad, used to classify low-, middle-, and high-income economies."},
-            {"name": "Digital GDP", "desc": "Percentage of national economic output generated directly by digital infrastructure, e-commerce, software, and AI."}
+            {"name": "1. Hardware & Software Operations", "desc": "Operating devices, managing files, adjusting system settings, and navigating core productivity software."},
+            {"name": "2. Information & Data Literacy", "desc": "Searching effectively, fact-checking sources, spotting misinformation, and organizing structured data."},
+            {"name": "3. Communication & Collaboration", "desc": "Using email, messaging, video conferencing, and cloud workspaces with digital etiquette."},
+            {"name": "4. Digital Content Creation", "desc": "Authoring documents, editing media, building web tools, understanding copyright/licensing, and basic coding."},
+            {"name": "5. Digital Safety & Cybersecurity Literacy", "desc": "Protecting devices from malware, managing credentials, safeguarding privacy, and digital well-being."},
+            {"name": "6. Digital Problem-Solving", "desc": "Troubleshooting technical issues, identifying skill gaps, and applying digital tools creatively."},
+            {"name": "7. Career & Financial Digital Literacy", "desc": "Using workplace software, digital banking, mobile money, e-commerce, and e-government portals."}
           ]
         },
         {
-          "title": "2. Financial, Stock & Money Market Indicators",
+          "title": "2. Global Digital Economy Indexes",
           "items": [
-            {"name": "Stock Market Capitalization", "desc": "Total market value of all publicly traded companies on a nation's exchanges (NYSE, NASDAQ, etc.)."},
-            {"name": "Market Cap-to-GDP Ratio (Buffett Indicator)", "desc": "Measures whether a country's stock market is overvalued or undervalued relative to economic output."},
-            {"name": "Benchmark Equity Indices", "desc": "Key market health gauges including S&P 500, Dow Jones, FTSE 100, DAX, NIFTY 50, and Nikkei 225."},
-            {"name": "AI Concentration Share", "desc": "Percentage of total stock market value or index gains driven by AI and semiconductor firms (~50% of US market value)."},
-            {"name": "Money Market Liquidity & Supply (M1, M2, M3)", "desc": "T-bills, commercial paper, SOFR, central bank policy rates, and total circulating money supply."},
-            {"name": "FDI & Venture Capital Inflows", "desc": "Cross-border capital invested into local startups, data centers, and AI infrastructure."}
+            {"name": "ICT Development Index (IDI — ITU)", "desc": "Tracks universal and meaningful internet connectivity across countries using 10 core indicators."},
+            {"name": "Digital Economy & Society Index (DESI — EU)", "desc": "Measures digital skills, broadband infrastructure, business tech adoption, and digital public services."},
+            {"name": "Network Readiness Index (NRI — Portulans)", "desc": "Evaluates how nations leverage technology across Technology, People, Governance, and Impact."},
+            {"name": "E-Government Development Index (EGDI — UN)", "desc": "Tracks online public service delivery, telecom infrastructure, and national human capital."},
+            {"name": "GDI & DEI Global Benchmarks", "desc": "Global Digitalization Index (42 indicators on cloud/green energy) and Digital Economy Index (86 maturity indicators)."}
           ]
         },
         {
-          "title": "3. Connectivity & Infrastructure Penetration Metrics",
+          "title": "3. AI Literacy (5 Pillars — OECD / UNESCO)",
           "items": [
-            {"name": "Internet & Smartphone Penetration", "desc": "Percentage of population actively using the internet and owning internet-capable smartphones."},
-            {"name": "Broadband & 5G Penetration", "desc": "Households/individuals with high-speed fiber broadband or 5G coverage required for cloud and AI."},
-            {"name": "Data Center & Compute Capacity", "desc": "Total megawatts (MW) of data center power and high-performance GPU clusters hosted domestically."},
-            {"name": "Data Affordability Index", "desc": "Cost of 1GB or 5GB of mobile data expressed as a percentage of average monthly income."}
+            {"name": "1. Conceptual & Technical AI Literacy", "desc": "Understanding how ML trains on data and why AI outputs are probabilistic rather than conscious."},
+            {"name": "2. Applied & Prompt Literacy", "desc": "Selecting the right AI tool, writing clear prompts, iterating outputs, and integrating AI into workflows."},
+            {"name": "3. Critical Evaluation Literacy", "desc": "Fact-checking outputs to catch hallucinations, detecting deepfakes, and auditing algorithmic recommendations."},
+            {"name": "4. Ethical & Governance Literacy", "desc": "Identifying bias, respecting IP/copyright, protecting sensitive data, and complying with AI regulation."},
+            {"name": "5. Human-Centered & Design Literacy", "desc": "Maintaining human agency over automated decisions and accounting for AI's energy/water footprint."}
           ]
         },
         {
-          "title": "4. Multi-Dimensional Literacy & Human Capital",
+          "title": "4. Five Digital Value Creation Levers (Madhav Dhakal Framework)",
           "items": [
-            {"name": "Basic Literacy Rate", "desc": "Percentage of people aged 15+ who can read and write a simple statement."},
-            {"name": "Digital & AI Literacy Rates", "desc": "Ability to safely use digital platforms and critically prompt, evaluate, and verify AI-generated content."},
-            {"name": "Financial & Data Literacy", "desc": "Understanding budgeting, investing, inflation, and interpreting data charts and analytics."},
-            {"name": "Media & Information Literacy (MILE)", "desc": "Ability to verify news credibility and detect deepfakes or algorithmic misinformation (OECD PISA domain)."}
-          ]
-        },
-        {
-          "title": "5. Global Digital & AI Readiness Indices",
-          "items": [
-            {"name": "Government AI Readiness Index (Oxford Insights)", "desc": "Ranks 196 countries across 67 indicators on how effectively governments deploy AI for public benefit."},
-            {"name": "Stanford HAI AI Index", "desc": "Tracks global frontier AI models, private AI investment, compute centers, and occupation-level impacts."},
-            {"name": "BCG AI Maturity Matrix", "desc": "Evaluates 75+ economies across Ambition, Skills, Policy, Investment, Research, and Ecosystem."},
-            {"name": "Network Readiness (NRI), IDI (ITU), DESI & EGDI (UN)", "desc": "Global benchmarks for ICT infrastructure, digital public services, and e-government capacity."}
-          ]
-        },
-        {
-          "title": "6. Emerging AI Adoption & Labor Metrics",
-          "items": [
-            {"name": "Enterprise & Population GenAI Adoption", "desc": "Share of businesses (~88% in leading economies) and working-age adults actively using AI tools."},
-            {"name": "AI Occupational Exposure Index", "desc": "Percentage of a country's workforce whose job tasks can be augmented or automated by AI."},
-            {"name": "Digital Payment & FinTech Adoption", "desc": "Percentage of adults making or receiving cashless digital or mobile money transactions."}
+            {"name": "1. Operational Efficiency & Cost Reduction", "desc": "RPA/AI workflow automation, IoT predictive maintenance, supply-chain optimization, and Cloud CapEx-to-OpEx elasticity. Metrics: cost/transaction, operating margin, downtime %."},
+            {"name": "2. New Business & Revenue Models", "desc": "XaaS/subscriptions, data monetization, multi-sided digital marketplaces, and freemium tiers. Metrics: ARR, take rate, ARPU."},
+            {"name": "3. Customer Reach & Retention", "desc": "24/7 global e-commerce access, AI hyper-personalization, and omnichannel self-service. Metrics: CAC, LTV, churn."},
+            {"name": "4. Faster Innovation & Decision Making", "desc": "Digital twins, agile/AI rapid prototyping, and real-time financial/fraud analytics. Metrics: time-to-market, ROIC."},
+            {"name": "5. Macro & AgTech National Value", "desc": "Mobile financial inclusion, e-government efficiency, precision agriculture (IoT/drones/satellite), and remote talent productivity."}
           ]
         }
       ]
     },
     {
-      "id": "global_institutions",
+      "id": "frontier_2050",
+      "label": "Quantum, PQC & 2050 Economy",
+      "groups": [
+        {
+          "title": "1. The AI Advancement Spectrum (ANI → AGI → ASI)",
+          "items": [
+            {"name": "Artificial Narrow Intelligence (ANI)", "desc": "Current reality: domain-specialized systems including frontier LLMs, coding/reasoning agents, and multimodal models."},
+            {"name": "Artificial General Intelligence (AGI)", "desc": "Active frontier: human-level cognitive flexibility across domains, driven by Agentic AI workflows and Test-Time Compute."},
+            {"name": "Artificial Superintelligence (ASI)", "desc": "Theoretical horizon: intellect vastly surpassing collective human performance via recursive self-improvement; requires strict AI alignment & control."}
+          ]
+        },
+        {
+          "title": "2. Quantum Technologies & Quantum-AI Convergence",
+          "items": [
+            {"name": "Superposition, Entanglement & QEC", "desc": "Qubits explore parallel states (superposition) and correlate instantaneously (entanglement); Quantum Error Correction (QEC) groups noisy physical qubits into stable logical qubits."},
+            {"name": "Three Pillars of Quantum Tech", "desc": "1) Quantum Computing (optimization, chemistry), 2) Quantum Sensing (GPS-free navigation, medical imaging), 3) Quantum Networking & QKD (physics-based eavesdrop detection)."},
+            {"name": "Quantum + AI Convergence", "desc": "AI optimizes qubit control pulses to cut error rates; quantum simulators generate molecular/materials datasets for AI discovery models."}
+          ]
+        },
+        {
+          "title": "3. Post-Quantum Cryptography (NIST PQC) & Cyber Defense",
+          "items": [
+            {"name": "Dual Threat: HNDL & Shor's Algorithm", "desc": "'Harvest Now, Decrypt Later' captures encrypted data today for future quantum decryption via Shor's Algorithm (breaking RSA/ECC), compounded by AI-accelerated cyberattacks."},
+            {"name": "NIST Standards: FIPS 203, 204 & 205", "desc": "FIPS 203 (ML-KEM key encapsulation), FIPS 204 (ML-DSA lattice signatures), and FIPS 205 (SLH-DSA hash-based backup signatures)."},
+            {"name": "Accelerated PQC Transition & Defense", "desc": "NIST/NSA/CISA roadmap deprecates <384-bit ECC immediately, disallows after Dec 2027, deprecates RSA/P-384+ after Dec 2028, and targets full transition by 2032. Core controls: Crypto-Agility, CBOM, Hybrid TLS."}
+          ]
+        },
+        {
+          "title": "4. Global Economy 2050+ Structural Shifts",
+          "items": [
+            {"name": "Multipolar Power Shift (E7 over G7)", "desc": "China, India, US, Indonesia, Vietnam, and emerging blocs lead growth amid friend-shoring and regionalized supply chains."},
+            {"name": "Agentic AI & New Scarcities", "desc": "As AI pushes routine cognitive service costs toward zero, scarcity shifts to gigawatts of clean energy, compute clusters, critical minerals, and verified human trust."},
+            {"name": "Future of Work, UBI/UBS & Longevity", "desc": "Shorter workweeks, Universal Basic Income/Services, Sovereign Wealth Funds, aging Silver Economy in East Asia/Europe, and youth dividends in South Asia & Africa."},
+            {"name": "Circular, Natural Capital & Space Economy", "desc": "Doubled electricity demand, closed-loop critical mineral recycling, Natural Capital balance sheets, programmable CBDC/PQC finance, and orbital commercial markets."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "institutions",
       "label": "Global Institutions & Blocs",
-      "accent": "rose",
       "groups": [
         {
-          "title": "1. Core Global Financial, Monetary & Trade Institutions",
+          "title": "1. Core Financial, Monetary & Trade Institutions",
           "items": [
-            {"name": "World Bank Group (WBG)", "desc": "IBRD (middle-income loans), IDA (poorest nations grants/credits), IFC (private sector), MIGA (risk insurance), ICSID (arbitration)."},
-            {"name": "International Monetary Fund (IMF)", "desc": "Monitors the global monetary system, exchange rates, surveillance, and balance-of-payments crisis lending."},
-            {"name": "World Trade Organization (WTO)", "desc": "Regulates international trade rules, lowers tariffs, and resolves trade disputes across 166 members."},
-            {"name": "Bank for International Settlements (BIS)", "desc": "'Central bank for central banks,' fostering financial stability and hosting the Basel Committee."},
-            {"name": "Financial Stability Board (FSB) & FATF", "desc": "Prevents systemic banking crises (FSB) and combats money laundering and illicit financial flows (FATF)."}
+            {"name": "World Bank Group (IBRD, IDA, IFC, MIGA, ICSID)", "desc": "Development loans, interest-free grants for poorest nations, private-sector finance, political risk insurance, and dispute arbitration."},
+            {"name": "International Monetary Fund (IMF)", "desc": "Global monetary surveillance, exchange rate stability, World Economic Outlook, and balance-of-payments crisis lending."},
+            {"name": "WTO, BIS, FSB & FATF", "desc": "Global trade rules (WTO), central bank for central banks & Basel standards (BIS), systemic stability (FSB), and anti-money laundering (FATF)."}
           ]
         },
         {
-          "title": "2. Global Economic Policy & Research Organizations",
+          "title": "2. UN Agencies, MDBs & Economic Blocs",
           "items": [
-            {"name": "OECD", "desc": "Forum of 38 high-income market democracies producing benchmark economic data, tax frameworks, and policy standards."},
-            {"name": "World Economic Forum (WEF)", "desc": "Public-private organization hosting Davos and publishing Global Competitiveness & Global Risks reports."},
-            {"name": "World Customs Organization (WCO)", "desc": "Manages the Harmonized System (HS) tariff nomenclature classifying traded goods worldwide."},
-            {"name": "IEA & OPEC", "desc": "Tracks global energy security & clean transitions (IEA) and coordinates petroleum supply (OPEC)."}
-          ]
-        },
-        {
-          "title": "3. United Nations Economic & Development Agencies",
-          "items": [
-            {"name": "UNCTAD & UNDP", "desc": "Supports developing nations in trade/investment (UNCTAD) and publishes the Human Development Index (UNDP)."},
-            {"name": "ILO, FAO & IFAD", "desc": "Sets global labor standards (ILO), tracks food security/prices (FAO), and funds rural smallholder farmers (IFAD)."},
-            {"name": "UNIDO, WIPO & ITU", "desc": "Promotes industrial development (UNIDO), administers global patents/IP (WIPO), and sets ICT/broadband standards (ITU)."},
-            {"name": "UN Regional Economic Commissions", "desc": "UNECE (Europe), ESCAP (Asia-Pacific), ECLAC (Latin America), UNECA (Africa), and ESCWA (Western Asia)."}
-          ]
-        },
-        {
-          "title": "4. Regional & Multilateral Development Banks (MDBs)",
-          "items": [
-            {"name": "ADB & AIIB", "desc": "Asian Development Bank and Asian Infrastructure Investment Bank financing Asia-Pacific development and connectivity."},
-            {"name": "AfDB, IDB & CAF", "desc": "African Development Bank, Inter-American Development Bank, and Development Bank of Latin America & Caribbean."},
-            {"name": "EBRD & EIB", "desc": "European Bank for Reconstruction & Development and European Investment Bank (climate & infrastructure finance)."},
-            {"name": "NDB (BRICS Bank) & IsDB", "desc": "New Development Bank for emerging markets and Islamic Development Bank (57 member countries)."}
-          ]
-        },
-        {
-          "title": "5. Major Economic Blocs, Summits & Forums",
-          "items": [
-            {"name": "G7 & G20", "desc": "Advanced economies bloc (G7) and premier forum representing ~85% of global GDP across 19 nations, EU, and African Union (G20)."},
-            {"name": "BRICS+", "desc": "Expanded coalition of major emerging economies cooperating on trade, development finance, and payment systems."},
-            {"name": "EU & ECB", "desc": "World's largest single market, with the European Central Bank managing Eurozone monetary policy."},
-            {"name": "APEC, ASEAN, G24 & G77", "desc": "Pacific Rim (APEC), Southeast Asia (ASEAN), and developing-nation monetary/debt negotiation coalitions (G24/G77)."}
+            {"name": "OECD, WEF, IEA & OPEC", "desc": "Benchmark policy/tax data (OECD), Davos/Global Risks (WEF), energy security (IEA), and oil supply coordination (OPEC)."},
+            {"name": "UNCTAD, UNDP, ILO, FAO, WIPO & ITU", "desc": "Trade/development, HDI, global labor, food prices/FAOSTAT, patents/IP, and global telecom/ICT benchmarks."},
+            {"name": "ADB, AIIB, AfDB, IDB, EBRD, EIB & NDB", "desc": "Regional and multilateral development banks financing infrastructure, climate transition, and sovereign growth."},
+            {"name": "G7, G20, BRICS+, EU/ECB, ASEAN & SAARC", "desc": "Major intergovernmental economic blocs coordinating macro policy, regional trade, and alternative payment systems."}
           ]
         }
       ]
@@ -360,11 +238,12 @@ ATLAS = {
 }
 
 def main():
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w") as f:
-        json.dump(ATLAS, f, separators=(",", ":"))
-    total_items = sum(len(g["items"]) for t in ATLAS["tabs"] for g in t["groups"])
-    print(f"SUCCESS: Built {OUT_PATH} with {len(ATLAS['tabs'])} pillars and {total_items} complete entries.")
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = OUT_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(ATLAS, separators=(",", ":")))
+    tmp.replace(OUT_PATH)
+    total = sum(len(g["items"]) for t in ATLAS["tabs"] for g in t["groups"])
+    print(f"SUCCESS: Built {OUT_PATH} with {len(ATLAS['tabs'])} encyclopedic modules and {total} detailed entries.")
 
 if __name__ == "__main__":
     main()

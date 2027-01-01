@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01 19:34 UTC",
+  "updated_utc": "2027-01-01 19:59 UTC",
   "providers": [
     {
       "provider": "World Bank Group",
@@ -11,9 +11,9 @@
     },
     {
       "provider": "Yahoo Finance (yfinance)",
-      "dataset": "Global Equities, Futures & Crypto",
+      "dataset": "Equities, Futures, Forex, Yields, Crypto & Frontier Tech",
       "license": "Non-commercial / Research Prototype",
-      "status": "Integrated with delayed daily snapshots",
+      "status": "Integrated (delayed daily snapshots)",
       "frequency": "6-hour sync",
       "url": "https://finance.yahoo.com/"
     },
@@ -26,16 +26,16 @@
       "url": "https://www.nepalstock.com/"
     },
     {
-      "provider": "IMF Data / SDMX",
-      "dataset": "World Economic Outlook (WEO)",
-      "license": "IMF Open Data",
-      "status": "Reference-only (legacy DataMapper HTTP 403)",
-      "frequency": "Semi-annual",
+      "provider": "IMF / OECD / BIS / FAOSTAT",
+      "dataset": "Forecasts, Policy Rates & Food Price Index",
+      "license": "Official Institutional Portals",
+      "status": "Directory linked (SDMX API expansion planned)",
+      "frequency": "Periodic",
       "url": "https://data.imf.org/"
     },
     {
       "provider": "Google News RSS",
-      "dataset": "Global Economics & Frontier-Tech Wire",
+      "dataset": "Global Economics, AI, AgTech & Quantum Wire",
       "license": "Headline links to original publishers",
       "status": "Integrated and verified",
       "frequency": "6-hour sync",
