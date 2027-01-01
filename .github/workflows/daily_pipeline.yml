@@ -12,11 +12,9 @@ jobs:
   update-economics-data:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Checkout repository (SHA-256 compatible)
+        run: |
+          git clone --branch main "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,4 +38,4 @@ jobs:
           git config --local user.name "Econ-Bot"
           git add data/
           git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update daily economic data"
-          git push
+          git push origin main
