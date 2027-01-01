@@ -1,7 +1,42 @@
 {
-  "run_utc": "2026-12-31 12:28:32 UTC",
-  "indicators_processed": 12,
-  "errors": [],
-  "total_verified_rows": 24815,
-  "total_countries": 217
+  "run_utc": "2027-01-01 02:01:29 UTC",
+  "indicators_processed": 28,
+  "errors": [
+    {
+      "source": "WB",
+      "code": "FS.AST.PRVT.GD.ZS",
+      "error": "HTTPSConnectionPool(host='api.worldbank.org', port=443): Read timed out. (read timeout=120)"
+    },
+    {
+      "source": "IMF",
+      "code": "NGDP_RPCH",
+      "error": "403 Client Error: Forbidden for url: https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
+    },
+    {
+      "source": "IMF",
+      "code": "PCPIPCH",
+      "error": "403 Client Error: Forbidden for url: https://www.imf.org/external/datamapper/api/v1/PCPIPCH"
+    },
+    {
+      "source": "IMF",
+      "code": "GGXWDG_NGDP",
+      "error": "403 Client Error: Forbidden for url: https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP"
+    },
+    {
+      "source": "IMF",
+      "code": "GGXCNL_NGDP",
+      "error": "403 Client Error: Forbidden for url: https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP"
+    },
+    {
+      "source": "IMF",
+      "code": "BCA_NGDPD",
+      "error": "403 Client Error: Forbidden for url: https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD"
+    }
+  ],
+  "total_verified_rows": 52685,
+  "total_countries": 217,
+  "total_indicators": 28,
+  "sources": [
+    "World Bank (WDI)"
+  ]
 }
