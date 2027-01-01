@@ -2,19 +2,20 @@ import json
 import os
 from datetime import datetime, timezone
 import feedparser
+import requests
 import yfinance as yf
 
 OUT_MARKETS = "docs/data/markets_news.json"
 
 COMMODITIES = [
-    {"symbol": "GC=F", "name": "Gold", "unit": "$/oz", "category": "Precious Metals"},
-    {"symbol": "SI=F", "name": "Silver", "unit": "$/oz", "category": "Precious Metals"},
-    {"symbol": "CL=F", "name": "WTI Crude Oil", "unit": "$/bbl", "category": "Energy"},
-    {"symbol": "BZ=F", "name": "Brent Crude Oil", "unit": "$/bbl", "category": "Energy"},
-    {"symbol": "RB=F", "name": "Petrol / Gasoline (RBOB)", "unit": "$/gal", "category": "Fuel"},
-    {"symbol": "HO=F", "name": "Diesel / Heating Oil (ULSD)", "unit": "$/gal", "category": "Fuel"},
-    {"symbol": "NG=F", "name": "Natural Gas", "unit": "$/MMBtu", "category": "Energy"},
-    {"symbol": "HG=F", "name": "Copper", "unit": "$/lb", "category": "Industrial Metals"}
+    {"symbol": "GC=F", "fallback": "GLD", "name": "Gold", "unit": "$/oz", "category": "Precious Metals"},
+    {"symbol": "SI=F", "fallback": "SLV", "name": "Silver", "unit": "$/oz", "category": "Precious Metals"},
+    {"symbol": "CL=F", "fallback": "USO", "name": "WTI Crude Oil", "unit": "$/bbl", "category": "Energy"},
+    {"symbol": "BZ=F", "fallback": "BNO", "name": "Brent Crude Oil", "unit": "$/bbl", "category": "Energy"},
+    {"symbol": "RB=F", "fallback": "UGA", "name": "Petrol / Gasoline (RBOB)", "unit": "$/gal", "category": "Fuel"},
+    {"symbol": "HO=F", "fallback": "DBE", "name": "Diesel / Heating Oil (ULSD)", "unit": "$/gal", "category": "Fuel"},
+    {"symbol": "NG=F", "fallback": "UNG", "name": "Natural Gas", "unit": "$/MMBtu", "category": "Energy"},
+    {"symbol": "HG=F", "fallback": "CPER", "name": "Copper", "unit": "$/lb", "category": "Industrial Metals"}
 ]
 
 INDICES = [
@@ -36,34 +37,39 @@ INDICES = [
 NEWS_FEEDS = {
     "Global Economy": "https://news.google.com/rss/search?q=global+economy+IMF+central+bank+inflation&hl=en-US&gl=US&ceid=US:en",
     "Geopolitics & Trade": "https://news.google.com/rss/search?q=geopolitics+global+trade+tariffs+energy+crisis&hl=en-US&gl=US&ceid=US:en",
-    "AI & AI Agents": "https://news.google.com/rss/search?q=artificial+intelligence+AI+agents+humanize+AI+economy&hl=en-US&gl=US&ceid=US:en",
-    "Chips & Semiconductors": "https://news.google.com/rss/search?q=semiconductor+AI+chips+TSMC+NVIDIA+foundry&hl=en-US&gl=US&ceid=US:en",
-    "Quantum Computing": "https://news.google.com/rss/search?q=quantum+computing+breakthrough+commercial&hl=en-US&gl=US&ceid=US:en"
+    "AI & AI Agents": "https://news.google.com/rss/search?q=artificial+intelligence+AI+agents+economy&hl=en-US&gl=US&ceid=US:en",
+    "Chips & Semiconductors": "https://news.google.com/rss/search?q=semiconductor+AI+chips+TSMC+NVIDIA&hl=en-US&gl=US&ceid=US:en",
+    "Quantum Computing": "https://news.google.com/rss/search?q=quantum+computing+breakthrough&hl=en-US&gl=US&ceid=US:en"
 }
 
 def fetch_quote(item):
-    try:
-        t = yf.Ticker(item["symbol"])
-        hist = t.history(period="5d")
-        if hist is None or hist.empty:
-            return None
-        close = float(hist["Close"].iloc[-1])
-        prev = float(hist["Close"].iloc[-2]) if len(hist) >= 2 else close
-        chg = close - prev
-        pct = (chg / prev * 100.0) if prev else 0.0
-        res = dict(item)
-        res["price"] = round(close, 2)
-        res["change"] = round(chg, 2)
-        res["pct_change"] = round(pct, 2)
-        return res
-    except Exception:
-        return None
+    symbols = [item["symbol"]] + ([item["fallback"]] if item.get("fallback") else [])
+    for idx, sym in enumerate(symbols):
+        try:
+            hist = yf.Ticker(sym).history(period="1mo")
+            if hist is not None and not hist.empty:
+                close = float(hist["Close"].iloc[-1])
+                prev = float(hist["Close"].iloc[-2]) if len(hist) >= 2 else close
+                chg = close - prev
+                pct = (chg / prev * 100.0) if prev else 0.0
+                res = dict(item)
+                if idx == 1:
+                    res["unit"] = "$ (ETF)"
+                res["price"] = round(close, 2)
+                res["change"] = round(chg, 2)
+                res["pct_change"] = round(pct, 2)
+                return res
+        except Exception:
+            continue
+    return None
 
 def fetch_news():
     alerts = []
+    headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
     for topic, url in NEWS_FEEDS.items():
         try:
-            feed = feedparser.parse(url)
+            resp = requests.get(url, headers=headers, timeout=15)
+            feed = feedparser.parse(resp.text)
             for entry in feed.entries[:6]:
                 alerts.append({
                     "topic": topic,
