@@ -6,7 +6,7 @@ import requests
 
 WB_BASE = "https://api.worldbank.org/v2"
 IMF_BASE = "https://www.imf.org/external/datamapper/api/v1"
-HEADERS = {"User-Agent": "GlobalEconIntelligence/2.0"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}
 CONFIG_PATH = "config/indicators.json"
 OUTPUT_PARQUET = "data/clean_indicators.parquet"
 AUDIT_LOG_PATH = "data/audit_log.json"
