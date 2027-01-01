@@ -2,19 +2,25 @@ name: Global Economics, Markets & AI Pipeline
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency: gei-data-refresh
+
 jobs:
   update-economics-data:
+    timeout-minutes: 50
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (SHA-256 compatible)
+      - name: Checkout repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git clone --branch main "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+          gh auth setup-git
+          git clone --branch main --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" .
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -27,10 +33,15 @@ jobs:
       - name: Fetch and clean global economic data
         run: python scripts/fetch_and_clean.py
 
-      - name: Fetch live markets, commodities & frontier-tech news
+      - name: Update official World Bank WLD aggregates
+        run: python scripts/world.py
+
+      - name: Fetch daily markets, commodities & frontier-tech news
         run: python scripts/fetch_markets_and_news.py
 
       - name: Generate AI executive briefing
+        continue-on-error: true
+        timeout-minutes: 3
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/generate_briefing.py
@@ -38,10 +49,15 @@ jobs:
       - name: Export interactive web portal data
         run: python scripts/export_web_data.py
 
+      - name: Verify published data and acceptance checks
+        run: python scripts/check_portal.py
+
       - name: Commit and push updated data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Econ-Bot"
           git add data/ docs/data/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update global economics, markets, commodities & AI news"
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update global economics, WLD aggregates, markets & news"
           git push origin main

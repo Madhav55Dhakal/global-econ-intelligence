@@ -1,0 +1,45 @@
+{
+  "updated_utc": "2027-01-01 19:34 UTC",
+  "providers": [
+    {
+      "provider": "World Bank Group",
+      "dataset": "World Development Indicators (WDI & WLD)",
+      "license": "CC BY 4.0",
+      "status": "Integrated and verified",
+      "frequency": "Annual",
+      "url": "https://data.worldbank.org/"
+    },
+    {
+      "provider": "Yahoo Finance (yfinance)",
+      "dataset": "Global Equities, Futures & Crypto",
+      "license": "Non-commercial / Research Prototype",
+      "status": "Integrated with delayed daily snapshots",
+      "frequency": "6-hour sync",
+      "url": "https://finance.yahoo.com/"
+    },
+    {
+      "provider": "Nepal Stock Exchange (NEPSE)",
+      "dataset": "NEPSE Benchmark Index",
+      "license": "Official Exchange Reference",
+      "status": "Reference-only link (no fabricated quote)",
+      "frequency": "Daily",
+      "url": "https://www.nepalstock.com/"
+    },
+    {
+      "provider": "IMF Data / SDMX",
+      "dataset": "World Economic Outlook (WEO)",
+      "license": "IMF Open Data",
+      "status": "Reference-only (legacy DataMapper HTTP 403)",
+      "frequency": "Semi-annual",
+      "url": "https://data.imf.org/"
+    },
+    {
+      "provider": "Google News RSS",
+      "dataset": "Global Economics & Frontier-Tech Wire",
+      "license": "Headline links to original publishers",
+      "status": "Integrated and verified",
+      "frequency": "6-hour sync",
+      "url": "https://news.google.com/"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
+"""Fetch daily market snapshots (1Y history), news wire, and provider register with atomic writes."""
 import json
+import math
 import os
 from datetime import datetime, timedelta, timezone
 import feedparser
@@ -6,15 +8,16 @@ import requests
 import yfinance as yf
 
 OUT_MARKETS = "docs/data/markets_news.json"
+OUT_PROVIDERS = "docs/data/provider_register.json"
 NPT = timezone(timedelta(hours=5, minutes=45))
 
 COMMODITIES = [
-    {"symbol": "GC=F", "fallback": "GLD", "name": "Gold", "unit": "$/oz"},
-    {"symbol": "SI=F", "fallback": "SLV", "name": "Silver", "unit": "$/oz"},
-    {"symbol": "CL=F", "fallback": "USO", "name": "WTI Crude Oil", "unit": "$/bbl"},
-    {"symbol": "BZ=F", "fallback": "BNO", "name": "Brent Crude Oil", "unit": "$/bbl"},
-    {"symbol": "RB=F", "fallback": "UGA", "name": "Petrol / Gasoline", "unit": "$/gal"},
-    {"symbol": "HO=F", "fallback": "DBE", "name": "Diesel / Heating Oil", "unit": "$/gal"}
+    {"symbol": "GC=F", "name": "Gold Futures", "unit": "$/oz"},
+    {"symbol": "SI=F", "name": "Silver Futures", "unit": "$/oz"},
+    {"symbol": "CL=F", "name": "WTI Crude Oil Futures", "unit": "$/bbl"},
+    {"symbol": "BZ=F", "name": "Brent Crude Oil Futures", "unit": "$/bbl"},
+    {"symbol": "RB=F", "name": "RBOB Gasoline Futures", "unit": "$/gal"},
+    {"symbol": "HO=F", "name": "Heating Oil Futures", "unit": "$/gal"}
 ]
 
 CRYPTO = [
@@ -26,8 +29,8 @@ CRYPTO = [
 ]
 
 INDICES = [
-    {"symbol": "^NSEI", "name": "NIFTY 50 (India)", "country": "India"},
-    {"symbol": "^BSESN", "name": "BSE SENSEX (India)", "country": "India"},
+    {"symbol": "^NSEI", "name": "NIFTY 50", "country": "India"},
+    {"symbol": "^BSESN", "name": "BSE SENSEX", "country": "India"},
     {"symbol": "^GSPC", "name": "S&P 500", "country": "United States"},
     {"symbol": "^IXIC", "name": "NASDAQ Composite", "country": "United States"},
     {"symbol": "^DJI", "name": "Dow Jones", "country": "United States"},
@@ -40,76 +43,50 @@ INDICES = [
     {"symbol": "^AXJO", "name": "ASX 200", "country": "Australia"}
 ]
 
-CENTRAL_BANKS = [
-    {"country": "Nepal", "bank": "Nepal Rastra Bank (NRB)", "rate": "5.00%", "label": "Policy Rate"},
-    {"country": "India", "bank": "Reserve Bank of India (RBI)", "rate": "6.50%", "label": "Repo Rate"},
-    {"country": "United States", "bank": "Federal Reserve (Fed)", "rate": "4.25%-4.50%", "label": "Fed Funds Target"},
-    {"country": "Euro Area", "bank": "European Central Bank (ECB)", "rate": "3.00%", "label": "Deposit Facility"},
-    {"country": "United Kingdom", "bank": "Bank of England (BoE)", "rate": "4.75%", "label": "Bank Rate"},
-    {"country": "Japan", "bank": "Bank of Japan (BoJ)", "rate": "0.25%", "label": "Policy Rate"},
-    {"country": "China", "bank": "People's Bank of China (PBoC)", "rate": "3.10%", "label": "1Y LPR"},
-    {"country": "Australia", "bank": "Reserve Bank of Australia (RBA)", "rate": "4.35%", "label": "Cash Rate"}
-]
-
 NEWS_FEEDS = {
     "Global Economy": "https://news.google.com/rss/search?q=global+economy+IMF+central+bank+debt+inflation&hl=en-US&gl=US&ceid=US:en",
-    "AI & Digital Economy Value": "https://news.google.com/rss/search?q=AI+digital+transformation+economic+value+productivity&hl=en-US&gl=US&ceid=US:en",
-    "AI & Digital Agriculture": "https://news.google.com/rss/search?q=AI+digital+agriculture+AgTech+precision+farming&hl=en-US&gl=US&ceid=US:en",
+    "AI & Digital Value": "https://news.google.com/rss/search?q=AI+digital+transformation+economic+value+productivity&hl=en-US&gl=US&ceid=US:en",
+    "Digital Agriculture": "https://news.google.com/rss/search?q=AI+digital+agriculture+AgTech+precision+farming&hl=en-US&gl=US&ceid=US:en",
     "Geopolitics & Trade": "https://news.google.com/rss/search?q=geopolitics+global+trade+tariffs+energy&hl=en-US&gl=US&ceid=US:en",
     "Chips & Quantum": "https://news.google.com/rss/search?q=semiconductor+AI+chips+quantum+computing&hl=en-US&gl=US&ceid=US:en"
 }
 
+PROVIDER_REGISTER = [
+    {"provider": "World Bank Group", "dataset": "World Development Indicators (WDI & WLD)", "license": "CC BY 4.0", "status": "Integrated and verified", "frequency": "Annual", "url": "https://data.worldbank.org/"},
+    {"provider": "Yahoo Finance (yfinance)", "dataset": "Global Equities, Futures & Crypto", "license": "Non-commercial / Research Prototype", "status": "Integrated with delayed daily snapshots", "frequency": "6-hour sync", "url": "https://finance.yahoo.com/"},
+    {"provider": "Nepal Stock Exchange (NEPSE)", "dataset": "NEPSE Benchmark Index", "license": "Official Exchange Reference", "status": "Reference-only link (no fabricated quote)", "frequency": "Daily", "url": "https://www.nepalstock.com/"},
+    {"provider": "IMF Data / SDMX", "dataset": "World Economic Outlook (WEO)", "license": "IMF Open Data", "status": "Reference-only (legacy DataMapper HTTP 403)", "frequency": "Semi-annual", "url": "https://data.imf.org/"},
+    {"provider": "Google News RSS", "dataset": "Global Economics & Frontier-Tech Wire", "license": "Headline links to original publishers", "status": "Integrated and verified", "frequency": "6-hour sync", "url": "https://news.google.com/"}
+]
+
 def fetch_quote(item):
-    symbols = [item["symbol"]] + ([item["fallback"]] if item.get("fallback") else [])
-    for idx, sym in enumerate(symbols):
-        try:
-            hist = yf.Ticker(sym).history(period="1mo")
-            if hist is not None and not hist.empty:
-                close = float(hist["Close"].iloc[-1])
-                prev = float(hist["Close"].iloc[-2]) if len(hist) >= 2 else close
-                chg = close - prev
-                pct = (chg / prev * 100.0) if prev else 0.0
-                res = dict(item)
-                if idx == 1:
-                    res["unit"] = "$ (ETF)"
-                res["price"] = round(close, 2)
-                res["change"] = round(chg, 2)
-                res["pct_change"] = round(pct, 2)
-                return res
-        except Exception:
-            continue
+    try:
+        series = yf.Ticker(item["symbol"]).history(period="1y", timeout=12)["Close"].dropna()
+        points = [[d.date().isoformat(), float(v)] for d, v in series.items() if math.isfinite(v)]
+        if len(points) >= 2 and points[-2][1] > 0:
+            a, b = points[-2][1], points[-1][1]
+            return dict(item, hist=points, price=b, change=b - a, pct_change=(b - a) * 100.0 / a,
+                        asof=points[-1][0], provider="Yahoo Finance via yfinance")
+    except Exception as error:
+        print(item["symbol"], type(error).__name__)
     return None
 
-def fetch_nepse():
-    """Attempts live NEPSE index fetch from public mirror; falls back cleanly if blocked."""
-    headers = {"User-Agent": "Mozilla/5.0"}
-    for url in ["https://nepalstock.onrender.com/index", "https://merolagani.com/LatestMarket.aspx"]:
-        try:
-            r = requests.get(url, headers=headers, timeout=8)
-            if r.status_code == 200 and "application/json" in r.headers.get("content-type", ""):
-                data = r.json()
-                if isinstance(data, list) and len(data) > 0:
-                    rec = data[0]
-                    val = float(rec.get("currentValue", rec.get("close", 0)))
-                    pct = float(rec.get("perChange", 0))
-                    if val > 0:
-                        return {"symbol": "NEPSE", "name": "NEPSE Index (Nepal)", "country": "Nepal", "price": round(val, 2), "pct_change": round(pct, 2)}
-        except Exception:
-            continue
-    return {"symbol": "NEPSE", "name": "NEPSE Index (Nepal)", "country": "Nepal", "price": "Live at nepalstock.com", "pct_change": 0.0}
-
 def fetch_news():
-    alerts = []
+    alerts, seen = [], set()
     headers = {"User-Agent": "Mozilla/5.0"}
     for topic, url in NEWS_FEEDS.items():
         try:
             resp = requests.get(url, headers=headers, timeout=15)
+            resp.raise_for_status()
             feed = feedparser.parse(resp.text)
             for entry in feed.entries[:6]:
+                title = entry.get("title", "").strip()
+                if not title or title in seen:
+                    continue
+                seen.add(title)
                 alerts.append({
-                    "topic": topic,
-                    "title": entry.get("title", ""),
-                    "link": entry.get("link", ""),
+                    "topic": topic, "published": entry.get("published", ""),
+                    "title": title, "link": entry.get("link", ""),
                     "source": entry.get("source", {}).get("title", "Global Wire") if isinstance(entry.get("source"), dict) else "Global Wire"
                 })
         except Exception:
@@ -118,22 +95,36 @@ def fetch_news():
 
 def main():
     os.makedirs(os.path.dirname(OUT_MARKETS), exist_ok=True)
-    commodities = [q for q in (fetch_quote(c) for c in COMMODITIES) if q]
-    crypto = [q for q in (fetch_quote(c) for c in CRYPTO) if q]
-    indices = [fetch_nepse()] + [q for q in (fetch_quote(i) for i in INDICES) if q]
-    news = fetch_news()
-
+    previous = json.loads(open(OUT_MARKETS).read()) if os.path.exists(OUT_MARKETS) else {}
     payload = {
-        "updated_npt": datetime.now(NPT).strftime("%Y-%m-%d %H:%M NPT (Kathmandu)"),
-        "commodities": commodities,
-        "crypto": crypto,
-        "indices": indices,
-        "central_banks": CENTRAL_BANKS,
-        "news": news
+        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "updated_npt": datetime.now(NPT).strftime("%Y-%m-%d %H:%M NPT"),
+        "central_banks": []
     }
-    with open(OUT_MARKETS, "w") as f:
-        json.dump(payload, f, separators=(",", ":"))
-    print(f"SUCCESS: Saved {len(commodities)} commodities, {len(crypto)} cryptos, {len(indices)} indices (incl. NEPSE & India), and {len(news)} news alerts.")
+    for key, items in [("commodities", COMMODITIES), ("indices", INDICES), ("crypto", CRYPTO)]:
+        old = {q["symbol"]: q for q in previous.get(key, [])}
+        payload[key] = []
+        for item in items:
+            quote = fetch_quote(item)
+            last = old.get(item["symbol"])
+            if last and (not quote or last.get("asof", "") > quote["asof"]):
+                quote = dict(last, stale=True)
+            if quote:
+                payload[key].append(quote)
+    news = fetch_news()
+    for topic in NEWS_FEEDS:
+        if not any(n["topic"] == topic for n in news):
+            news.extend(dict(n, stale=True) for n in previous.get("news", []) if n["topic"] == topic)
+    payload["news"] = news
+
+    with open(OUT_MARKETS + ".tmp", "w") as f:
+        json.dump(payload, f, allow_nan=False, separators=(",", ":"))
+    os.replace(OUT_MARKETS + ".tmp", OUT_MARKETS)
+
+    with open(OUT_PROVIDERS + ".tmp", "w") as f:
+        json.dump({"updated_utc": payload["updated_utc"], "providers": PROVIDER_REGISTER}, f, indent=2)
+    os.replace(OUT_PROVIDERS + ".tmp", OUT_PROVIDERS)
+    print(f"SUCCESS: Saved {len(payload['commodities'])} commodities, {len(payload['crypto'])} cryptos, {len(payload['indices'])} indices, and {len(news)} news alerts.")
 
 if __name__ == "__main__":
     main()
