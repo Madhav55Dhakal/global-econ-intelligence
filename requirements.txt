@@ -6,3 +6,5 @@ streamlit
 plotly
 google-genai>=3.0.0
 python-dotenv
+yfinance
+feedparser
