@@ -2,7 +2,7 @@
 
 > Research and policy intelligence platform by Madhav Dhakal.
 
-Endpoint generation: 2027-01-02 14:30 NPT
+Endpoint generation: 2027-01-02 15:17 NPT
 
 ## Validated economic coverage
 - Economies and territories: 217
