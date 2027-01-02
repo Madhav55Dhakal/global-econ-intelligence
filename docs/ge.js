@@ -405,48 +405,83 @@ $("tplDlBtn").onclick = () => { if (!lastTplJson) $("tplGenBtn").click(); downlo
 
 // A-Z ECONOMICS DICTIONARY (MERRIAM-WEBSTER STYLE)
 let activeLetter = "ALL", activeTerm = null;
+
 function showDictEntry(t) {
   activeTerm = t;
-  const root = $("dictEntry"); root.replaceChildren();
+  const root = $("dictEntry");
+  root.replaceChildren();
   if (!t) { root.append(el("p", "Select a term from the A–Z list to read its full scientific definition.")); return; }
   const related = dictTerms.filter(x => x.term !== t.term && x.cat === t.cat).slice(0, 4);
-  root.append(el("span", t.cat, "badge"), el("h2", t.term), el("p", `1. Scientific Definition: ${t.def}`, "dict-def"), el("div", `Formula / Mechanism: ${t.formula}`, "dict-box"), el("div", `Real-World Policy & Market Application: ${t.app}`, "dict-box"), el("p", `Authoritative Source / Citation: ${t.ref}`, "muted"));
-  const act = el("div", null, "row"); act.append(btn("Ask Hybrid AI Economist to Explain Deeper", () => openAiWith("Explain " + t.term), "btn btn-primary")); root.append(act);
+  root.append(
+    el("span", t.cat, "badge"),
+    el("h2", t.term),
+    el("p", `1. Scientific Definition: ${t.def}`, "dict-def"),
+    el("div", `Formula / Mechanism: ${t.formula}`, "dict-box"),
+    el("div", `Real-World Policy & Market Application: ${t.app}`, "dict-box"),
+    el("p", `Authoritative Source / Citation: ${t.ref}`, "muted")
+  );
+  const act = el("div", null, "row");
+  act.append(btn("Ask Hybrid AI Economist to Explain Deeper", () => openAiWith("Explain " + t.term), "btn btn-primary"));
+  root.append(act);
   if (related.length) {
     root.append(el("h3", "Related Terms in " + t.cat));
-    const rRow = el("div", null, "row"); for (const r of related) rRow.append(btn(r.term, () => { showDictEntry(r); renderDictionary(); })); root.append(rRow);
+    const rRow = el("div", null, "row");
+    for (const r of related) rRow.append(btn(r.term, () => { showDictEntry(r); renderDictionary(); }));
+    root.append(rRow);
   }
 }
+
 function renderDictionary() {
   const q = $("dictSearch").value.trim().toLowerCase();
-  const list = dictTerms.filter(t => (activeLetter === "ALL" || t.term.toUpperCase().startsWith(activeLetter)) && (!q || (t.term + " " + t.cat + " " + t.def + " " + (t.formula || "") + " " + (t.app || "")).toLowerCase().includes(q)));
+  const list = dictTerms.filter(t => {
+    const matchL = activeLetter === "ALL" || t.term.toUpperCase().startsWith(activeLetter);
+    const matchQ = !q || (t.term + " " + t.cat + " " + t.def + " " + (t.formula || "") + " " + (t.app || "")).toLowerCase().includes(q);
+    return matchL && matchQ;
+  });
   $("dictCount").textContent = `${list.length} of ${dictTerms.length} entries`;
   const idx = $("dictIndex"); idx.replaceChildren();
   for (const t of list) {
     const b = el("button", t.term, "dict-item" + (activeTerm && activeTerm.term === t.term ? " active" : ""));
-    b.onclick = () => { showDictEntry(t); renderDictionary(); }; idx.append(b);
+    b.onclick = () => { showDictEntry(t); renderDictionary(); };
+    idx.append(b);
   }
-  if (!list.length) $("dictEntry").replaceChildren(el("p", `No exact match for "${q}".`), btn(`Ask Hybrid AI Economist about "${q}"`, () => openAiWith(q), "btn btn-primary"));
-  else if (!activeTerm || !list.some(x => x.term === activeTerm.term)) showDictEntry(list[0]);
+  if (!list.length) {
+    $("dictEntry").replaceChildren(el("p", `No exact dictionary match for "${q}".`), btn(`Ask Hybrid AI Economist about "${q}"`, () => openAiWith(q), "btn btn-primary"));
+  } else if (!activeTerm || !list.some(x => x.term === activeTerm.term)) {
+    showDictEntry(list[0]);
+  }
 }
+
 function loadDictionary(d) {
   dictTerms = d.terms || [];
-  const allLetters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"], alpha = $("dictAlpha");
-  function drawAlpha() { alpha.replaceChildren(...allLetters.map(L => btn(L, () => { activeLetter = L; drawAlpha(); renderDictionary(); }, "btn" + (activeLetter === L ? " active" : "")))); }
+  const allLetters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+  const alpha = $("dictAlpha");
+  function drawAlpha() {
+    alpha.replaceChildren(...allLetters.map(L => {
+      const b = btn(L, () => { activeLetter = L; drawAlpha(); renderDictionary(); }, "btn" + (activeLetter === L ? " active" : ""));
+      return b;
+    }));
+  }
   drawAlpha();
   if (dictTerms.length) {
     const wotd = dictTerms[new Date().getDate() % dictTerms.length];
     $("dictWotd").replaceChildren("Featured Term of the Day: ", btn(wotd.term, () => { activeLetter = "ALL"; drawAlpha(); showDictEntry(wotd); renderDictionary(); }));
   }
-  $("dictSearch").oninput = renderDictionary; renderDictionary();
+  $("dictSearch").oninput = renderDictionary;
+  renderDictionary();
 }
+
+// HIGH-FREQUENCY 2026 MACRO INDICATORS (FRED)
 function loadHighFreq(d) {
   highFreq = d.indicators || [];
-  $("hfSync").textContent = highFreq.length ? `Updated ${d.updated_npt || ""} · Official FRED Series` : "Syncing via cloud runner (10-min schedule)…";
+  $("hfSync").textContent = `Updated ${d.updated_npt || ""} · Official FRED Series`;
   const g = $("hfGrid"); g.replaceChildren();
   for (const x of highFreq) {
-    g.append(makeCard(`${x.name} [${x.timing}]`, `${fmt(x.latest_val)} ${x.unit === "%" ? "%" : ""}`, `${x.change >= 0 ? "+" : ""}${x.change.toFixed(2)} · As of ${x.latest_date}`, () => {
-      openView(`${x.name} (${x.id})`); box.append(el("p", `${x.cat} · Timing: ${x.timing} · Unit: ${x.unit} · Latest: ${x.latest_date}`), link("Official FRED Series ↗", x.source, "btn")); graph([{ name: x.name, hist: x.hist }], box);
+    const chgStr = `${x.change >= 0 ? "+" : ""}${x.change.toFixed(2)} · As of ${x.latest_date}`;
+    g.append(makeCard(`${x.name} [${x.timing}]`, `${fmt(x.latest_val)} ${x.unit === "%" ? "%" : ""}`, chgStr, () => {
+      openView(`${x.name} (${x.id})`);
+      box.append(el("p", `${x.cat} · Timing: ${x.timing} · Unit: ${x.unit} · Latest: ${x.latest_date}`), link("Official FRED Series ↗", x.source, "btn"));
+      graph([{ name: x.name, hist: x.hist }], box);
     }));
   }
 }
@@ -470,6 +505,11 @@ function buildLocalEvidence(q) {
       lines.push(`• ${c.name} (${c.region}): ` + stats.join(" | "));
     }
     chartUnit = "USD"; chartSeries = ids.map(k => ({ name: data.countries[k].name, hist: data.series["NY.GDP.MKTP.CD"]?.[k]?.hist || [] }));
+  }
+  const hfHits = highFreq.filter(h => ql.includes(h.id.toLowerCase()) || words.some(w => h.name.toLowerCase().includes(w))).slice(0, 4);
+  if (hfHits.length) {
+    lines.push("\nHIGH-FREQUENCY MACRO DATA (FRED — THROUGH LATE 2026):");
+    for (const h of hfHits) lines.push(`• ${h.name} [${h.timing}]: ${fmt(h.latest_val)} ${h.unit} (As of ${h.latest_date}, prev ${fmt(h.prev_val)})`);
   }
   const mHits = assets.filter(a => ql.includes(a.name.toLowerCase().split(" ")[0]) || token(a.symbol)).slice(0, 5);
   if (mHits.length) {
@@ -507,17 +547,32 @@ for (const s of ["Compare Nepal, India, and USA", "Gold, Crude Oil, and Bitcoin"
   $("aiSamples").append(btn(s, () => { $("aiInput").value = s; runAiQuery(); }));
 }
 
-function runAiQuery() {
+async function runAiQuery() {
   const q = $("aiInput").value.trim(); if (!q) return;
   $("aiInput").value = "";
   const thread = $("aiThread");
   thread.append(el("div", q, "msg-user"));
   const ev = buildLocalEvidence(q);
-  const aMsg = el("div", null, "msg-ai");
-  aMsg.append(el("strong", "Verified Intelligence Synthesis\n"), el("div", ev.text));
-  if (ev.chartSeries) graph(ev.chartSeries, aMsg, ev.chartUnit);
-  aMsg.append(btn("Download Brief (.txt)", () => download("hybrid-ai-brief.txt", `Query: ${q}\n\n${ev.text}`, "text/plain")));
+  const aMsg = el("div", AI_PROXY_URL ? "Generating grounded Gemini analysis…" : "Compiling verified economic evidence…", "msg-ai");
   thread.append(aMsg);
+  thread.scrollTop = thread.scrollHeight;
+
+  let aiAnswer = "";
+  if (AI_PROXY_URL) {
+    try {
+      const r = await fetch(AI_PROXY_URL, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q, mode: $("aiMode").value, evidence: ev.text })
+      });
+      if (r.ok) { const j = await r.json(); aiAnswer = j.answer || ""; }
+    } catch {}
+  }
+
+  aMsg.replaceChildren();
+  if (aiAnswer) aMsg.append(el("strong", "Hybrid AI Economist (Gemini Grounded)\n"), el("div", aiAnswer + "\n\n"));
+  aMsg.append(el("strong", "Verified Platform Evidence\n"), el("div", ev.text));
+  if (ev.chartSeries) graph(ev.chartSeries, aMsg, ev.chartUnit);
+  aMsg.append(btn("Download Brief (.txt)", () => download("hybrid-ai-brief.txt", `Query: ${q}\n\n${aiAnswer ? aiAnswer + "\n\n" : ""}${ev.text}`, "text/plain")));
   thread.scrollTop = thread.scrollHeight;
 }
 
