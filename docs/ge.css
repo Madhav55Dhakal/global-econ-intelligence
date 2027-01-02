@@ -710,3 +710,53 @@ svg { width: 100%; height: auto; margin: 10px 0; }
   .workspace { padding: 16px 14px 36px; }
   .grid-2, .dict-layout { grid-template-columns: 1fr; }
 }
+
+/* GEI_AI_FACE_V2 */
+.ai-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ai-drawer {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.ai-drawer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) auto auto;
+  gap: 8px;
+}
+.ai-samples {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.ai-samples::-webkit-scrollbar { display: none; }
+.ai-samples .btn { flex-shrink: 0; font-size: 12px; padding: 6px 11px; border-radius: 999px; }
+.ai-thread-lg { min-height: 380px; max-height: 580px; }
+.ai-composer {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr) auto auto auto auto;
+  gap: 8px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+.ai-composer input { min-width: 0; width: 100%; }
+@media (max-width: 900px) {
+  .ai-drawer-grid { grid-template-columns: 1fr; }
+  .ai-composer { grid-template-columns: 1fr 1fr; }
+  .ai-composer input { grid-column: 1 / -1; }
+}

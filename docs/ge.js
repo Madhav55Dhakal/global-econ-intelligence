@@ -696,8 +696,8 @@ function loadHighFreq(d) {
 
 // HYBRID AI ECONOMIST (DEEP MULTI-LAYER SEARCH + DETERMINISTIC ENGINE + SESSION BRIDGE)
 function updateAiStatusLine() { if ($("aiStatusLine")) $("aiStatusLine").textContent = ""; })`
-      : "Deterministic Local Engine (no API key required; grounded in WDI, FRED, markets, conflicts & 3,100+ dictionary shards)";
-  $("aiStatusLine").textContent = `Active Engine: ${bridge}`;
+      : "";
+  $("aiStatusLine").textContent = "";
 }
 
 function safeWorkerUrl(raw) {
@@ -822,6 +822,7 @@ function appendWelcome() {
   if (t && !t.childElementCount) {
     t.append(el("div", "Ask any question about economies, indicators, markets, or economic concepts.", "msg-ai"));
   }
+}
 }
 appendWelcome();
 
