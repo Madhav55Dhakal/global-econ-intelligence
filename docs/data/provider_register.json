@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_utc": "2027-01-02 12:36 UTC",
+  "updated_utc": "2027-01-02 12:44 UTC",
   "providers": [
     {
       "id": "WDI",
@@ -20,7 +20,7 @@
         "last_year": 2025,
         "dataset_sha256": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
         "retrieved_utc": "2027-01-02 08:44:11 UTC",
-        "retrieval_age_hours": 3.87,
+        "retrieval_age_hours": 4.0,
         "observation_status": "source_reported_observation"
       }
     },

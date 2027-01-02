@@ -13,7 +13,7 @@
     "Agriculture": "Agriculture Value Added (% of GDP): unweighted median 6.78 % of GDP in 2025, among 174 reporting economies (World Bank WDI: NV.AGR.TOTL.ZS). Cereal Yield (kg per Hectare): unweighted median 3,239.80 kg/ha in 2024, among 176 reporting economies (World Bank WDI: AG.YLD.CREL.KG). Crop Production Index (2014-2016 = 100): unweighted median 106.46 Index in 2024, among 192 reporting economies (World Bank WDI: AG.PRD.CROP.XD).",
     "Digital Economy": "Internet Users (% of Population): unweighted median 82.44 % in 2024, among 181 reporting economies (World Bank WDI: IT.NET.USER.ZS). Fixed Broadband Subscriptions (per 100 People): unweighted median 21.65 per 100 in 2025, among 142 reporting economies (World Bank WDI: IT.NET.BBND.P2). R&D Expenditure (% of GDP): unweighted median 0.82 % of GDP in 2023, among 85 reporting economies (World Bank WDI: GB.XPD.RSDV.GD.ZS)."
   },
-  "generated_utc": "2027-01-02 12:35:52 UTC",
+  "generated_utc": "2027-01-02 12:43:48 UTC",
   "source": "World Bank (WDI) - validated data snapshot",
   "schema_version": "1.1",
   "generation_method": "deterministic_stats",
