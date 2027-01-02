@@ -760,3 +760,6 @@ svg { width: 100%; height: auto; margin: 10px 0; }
   .ai-composer { grid-template-columns: 1fr 1fr; }
   .ai-composer input { grid-column: 1 / -1; }
 }
+
+/* GEI_SAFE_HIDE */
+#aiStatusLine, #aiEnginePill, #aiWorkerUrl, #aiRamKey, #aiSaveBridge, #aiForgetBridge { display: none !important; }
