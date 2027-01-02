@@ -1,0 +1,7 @@
+name = "gei-edge-proxy"
+main = "edge_proxy.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+CACHE_TTL_SECONDS = "300"
+ALLOWED_ORIGIN = "https://madhav55dhakal.github.io"

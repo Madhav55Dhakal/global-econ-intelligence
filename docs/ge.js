@@ -1019,3 +1019,43 @@ function geiVerifyAnswerCitations(answerText, evidenceText) {
     disclosure: "Descriptive/cached evidence only; cross-check source URLs and third-party license terms before commercial use."
   };
 }
+
+// GEI_AUTO_REFRESH_V1
+(() => {
+  const STALE_AFTER_MS = 24 * 3600 * 1000;
+  const POLL_MS = 5 * 60 * 1000;
+  let timer = null;
+
+  async function geiPollState() {
+    if (document.hidden) return;
+    try {
+      const res = await fetch("./api/state.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const state = await res.json();
+      const stamp = state?.generated_utc || state?.updated_utc || state?.meta?.generated_utc || "";
+      const ageMs = stamp ? (Date.now() - Date.parse(stamp)) : NaN;
+      const badge = document.getElementById("telemetryBadge");
+      if (badge && Number.isFinite(ageMs)) {
+        const hrs = Math.max(0, Math.round(ageMs / 3600000));
+        badge.textContent = ageMs > STALE_AFTER_MS ? `STALE · ${hrs}H` : `CACHED · ${hrs}H`;
+      }
+    } catch (_) {
+      // Keep last known snapshot without failing UI interactions.
+    }
+  }
+
+  function start() {
+    geiPollState();
+    if (timer) clearInterval(timer);
+    timer = setInterval(geiPollState, POLL_MS);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) geiPollState();
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
