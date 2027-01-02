@@ -1059,3 +1059,51 @@ function geiVerifyAnswerCitations(answerText, evidenceText) {
     start();
   }
 })();
+
+// GEI_LLM_SYNTHESIS_V1
+window.geiSynthesizeAnswer = async function geiSynthesizeAnswer(opts) {
+  const {
+    workerUrl = (window.__GEI_WORKER_URL__ || ""),
+    question = "",
+    mode = "auto",
+    evidence = [],
+    fallbackText = "",
+    signal = null,
+  } = opts || {};
+
+  if (!workerUrl) {
+    return { text: fallbackText, engine: "deterministic-local", grounded: true };
+  }
+
+  try {
+    const endpoint = workerUrl.replace(/\/+$/, "") + "/v1/ask";
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode, evidence }),
+      signal,
+    });
+    if (!res.ok) throw new Error("Worker HTTP " + res.status);
+    const data = await res.json();
+    if (!data || !data.ok || !data.answer) throw new Error("Empty LLM response");
+
+    const evStr = JSON.stringify(evidence || []);
+    const gate = typeof geiVerifyAnswerCitations === "function"
+      ? geiVerifyAnswerCitations(data.answer, evStr)
+      : { grounded: true, disclosure: "" };
+
+    return {
+      text: data.answer,
+      engine: data.engine || "worker-llm",
+      grounded: gate.grounded,
+      disclosure: gate.disclosure || "",
+    };
+  } catch (_) {
+    return {
+      text: fallbackText,
+      engine: "deterministic-fallback",
+      grounded: true,
+      disclosure: "LLM endpoint unavailable; showing deterministic snapshot evidence.",
+    };
+  }
+};
