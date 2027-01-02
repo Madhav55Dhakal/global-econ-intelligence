@@ -270,6 +270,20 @@ function init(d) {
   populate("NY.GDP.MKTP.CD");
   renderDirectory();
   renderAgents(d.meta);
+  const top10 = Object.entries(d.series["NY.GDP.MKTP.CD"] || {})
+    .map(([iso, r]) => ({ iso, c: d.countries[iso], gdp: r.lv, yr: r.ly }))
+    .filter(x => x.c).sort((a, b) => b.gdp - a.gdp).slice(0, 10);
+  $("overviewTopEcon").replaceChildren(...top10.map(x => {
+    const tr = el("tr"), td = el("td");
+    td.append(btn(x.c.name, () => profile(x.iso)));
+    const pc = d.series["NY.GDP.PCAP.CD"]?.[x.iso]?.lv;
+    const gr = d.series["NY.GDP.MKTP.KD.ZG"]?.[x.iso]?.lv;
+    tr.append(td, el("td", x.c.region), el("td", fmt(x.gdp, "USD")), el("td", fmt(pc, "USD")), el("td", Number.isFinite(gr) ? gr.toFixed(2) + "%" : "N/A"), el("td", x.yr));
+    tr.onclick = e => { if (e.target.tagName !== "BUTTON") profile(x.iso); };
+    return tr;
+  }));
+  $("viewAllMarketsBtn").onclick = () => switchTab("p-markets");
+  $("viewAllEconBtn").onclick = () => switchTab("p-indicators");
 }
 
 function world(d) {
@@ -327,6 +341,8 @@ function markets(m) {
   renderAssetGrid("cryptoGrid", m.crypto);
   renderAssetGrid("fxGrid", m.forex_bonds);
   renderAssetGrid("techGrid", m.frontier_tech);
+  const previewMkts = [...(m.commodities || []).slice(0, 3), ...(m.crypto || []).slice(0, 2), ...(m.indices || []).slice(0, 3)];
+  renderAssetGrid("overviewMarkets", previewMkts);
   assets = [...(m.commodities || []), ...(m.indices || []), ...(m.crypto || []), ...(m.forex_bonds || []), ...(m.frontier_tech || [])].filter(a => Number.isFinite(a.price));
   for (const a of assets.slice(0, 16)) {
     const pct = Number.isFinite(a.pct_change) ? `${a.pct_change >= 0 ? "+" : ""}${a.pct_change.toFixed(2)}%` : "";
@@ -436,10 +452,7 @@ appendWelcome();
 for (const s of ["Compare Nepal, India, and USA", "Gold, Crude Oil, and Bitcoin", "Explain Microeconomics and GDP", "Explain NIST PQC FIPS 203", "Executive global briefing"]) {
   $("aiSamples").append(btn(s, () => { $("aiInput").value = s; runAiQuery(); }));
 }
-$("geminiKeyInput").oninput = () => {
-  sessionGeminiKey = $("geminiKeyInput").value.trim();
-  $("geminiKeyStatus").textContent = sessionGeminiKey ? "Live Gemini 2.5 Flash generative mode active for this session." : "Using verified local synthesis + 6h cloud Gemini brief.";
-};
+
 
 async function runAiQuery() {
   const q = $("aiInput").value.trim(); if (!q) return;

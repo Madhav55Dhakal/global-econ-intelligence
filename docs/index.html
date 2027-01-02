@@ -73,24 +73,29 @@
           </div>
         </div>
 
+        <div class="row" style="justify-content:space-between;margin-top:20px">
+          <h3 style="margin:0">Live Global Markets Snapshot (Gold, Oil, Crypto &amp; Equities)</h3>
+          <button class="btn" id="viewAllMarketsBtn">View All Markets →</button>
+        </div>
+        <div id="overviewMarkets" class="grid"></div>
+
+        <div class="row" style="justify-content:space-between;margin-top:20px">
+          <h3 style="margin:0">Top Economies by Nominal GDP (Click Any Economy)</h3>
+          <button class="btn" id="viewAllEconBtn">Explore All 217 Economies →</button>
+        </div>
+        <div class="scroll">
+          <table><thead><tr><th>Economy</th><th>Region</th><th>Nominal GDP</th><th>GDP/Capita</th><th>Growth %</th><th>Year</th></tr></thead><tbody id="overviewTopEcon"></tbody></table>
+        </div>
+
         <h3>Quick-Jump Sovereign Indicators</h3>
         <div id="quickIndicators" class="grid"></div>
       </section>
 
       <!-- 2. EMBEDDED HYBRID AI ECONOMIST WORKSPACE -->
       <section id="p-ai" class="page">
-        <span class="eyebrow">Embedded Conversational Intelligence • Deterministic + Optional Live Gemini</span>
+        <span class="eyebrow">Hybrid AI Economist</span>
         <h1>What would you like to ask the Hybrid AI Economist?</h1>
-        <p class="muted">Ask any question about economics worldwide. Every answer retrieves verified World Bank observations, market feeds, and the Economics Atlas first.</p>
-
         <div class="row" id="aiSamples"></div>
-        <details>
-          <summary>Optional: Connect Your Own Gemini API Key for Live Generative Synthesis (Browser RAM Only — Never Saved to GitHub)</summary>
-          <div class="row">
-            <input id="geminiKeyInput" type="password" placeholder="Paste Gemini API key (optional)..." style="min-width:300px">
-            <span id="geminiKeyStatus" class="muted">Using verified local synthesis + 6h cloud Gemini brief.</span>
-          </div>
-        </details>
 
         <div id="aiThread" class="chat-box"></div>
 
