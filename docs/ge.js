@@ -1,4 +1,174 @@
 "use strict";
+
+// GEI_EVIDENCE_CORE_BEGIN
+const GEI = (() => {
+  const norm = v => String(v ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const unique = arr => [...new Set(arr)];
+  const aliases = {
+    USA: ["United States of America", "United States", "USA"], GBR: ["United Kingdom", "Great Britain", "UK"],
+    IND: ["India"], NPL: ["Nepal"], CHN: ["China"], RUS: ["Russia", "Russian Federation"],
+    KOR: ["South Korea", "Republic of Korea"], VNM: ["Vietnam", "Viet Nam"], TUR: ["Turkey", "Türkiye", "Turkiye"],
+    ARE: ["United Arab Emirates", "UAE"], CZE: ["Czech Republic", "Czechia"], SVK: ["Slovakia", "Slovak Republic"]
+  };
+  const econAliases = {
+    "NY.GDP.MKTP.CD": ["nominal GDP", "current GDP", "GDP"],
+    "NY.GDP.MKTP.KD": ["real GDP", "constant price GDP"],
+    "NY.GDP.MKTP.KD.ZG": ["real GDP growth", "GDP growth", "economic growth"],
+    "NY.GDP.PCAP.CD": ["GDP per capita", "nominal GDP per capita"],
+    "NY.GDP.PCAP.PP.CD": ["GDP per capita PPP", "PPP GDP per capita"],
+    "NY.GNP.PCAP.CD": ["GNI per capita", "per capita income"],
+    "FP.CPI.TOTL.ZG": ["consumer price inflation", "inflation rate", "CPI inflation", "inflation"],
+    "SP.POP.TOTL": ["total population", "population"],
+    "SL.UEM.TOTL.ZS": ["unemployment rate", "unemployment"],
+    "GC.DOD.TOTL.GD.ZS": ["public debt", "government debt", "central government debt"],
+    "GC.TAX.TOTL.GD.ZS": ["tax revenue", "tax to GDP"],
+    "SI.POV.GINI": ["gini index", "gini coefficient", "income inequality"],
+    "SP.URB.TOTL.IN.ZS": ["urban population", "urbanization", "urbanisation"],
+    "SP.DYN.LE00.IN": ["life expectancy"],
+    "IT.NET.USER.ZS": ["internet users", "internet penetration"],
+    "BX.TRF.PWKR.DT.GD.ZS": ["remittances as share of GDP", "remittance dependence"]
+  };
+
+  function phraseMatches(question, entries) {
+    const q = " " + norm(question) + " ";
+    const found = [];
+    for (const [id, label] of entries) {
+      const p = norm(label);
+      if (!p) continue;
+      let start = q.indexOf(" " + p + " ");
+      while (start !== -1) {
+        found.push({ id, start, end: start + p.length + 1, size: p.length });
+        start = q.indexOf(" " + p + " ", start + 1);
+      }
+    }
+    found.sort((a, b) => b.size - a.size || a.start - b.start);
+    const selected = [];
+    for (const it of found) {
+      if (!selected.some(o => it.start < o.end && o.start < it.end)) selected.push(it);
+    }
+    selected.sort((a, b) => a.start - b.start);
+    return unique(selected.map(x => x.id));
+  }
+
+  function countries(question, data) {
+    const entries = [];
+    for (const [iso, c] of Object.entries(data?.countries || {})) {
+      entries.push([iso, c.name]);
+      for (const a of aliases[iso] || []) entries.push([iso, a]);
+    }
+    const found = phraseMatches(question, entries);
+    for (const code of (String(question).match(/\b[A-Z]{3}\b/g) || [])) {
+      if (code === "AND" && !/\bISO3?\s+AND\b/i.test(question)) continue;
+      if (data?.countries?.[code]) found.push(code);
+    }
+    return unique(found);
+  }
+
+  function indicators(question, data) {
+    const entries = [];
+    for (const m of data?.indicators || []) {
+      entries.push([m.code, m.name]);
+      for (const a of econAliases[m.code] || []) entries.push([m.code, a]);
+    }
+    const matches = phraseMatches(question, entries);
+    const upper = String(question).toUpperCase();
+    for (const m of data?.indicators || []) {
+      if (upper.includes(m.code)) matches.unshift(m.code);
+    }
+    return unique(matches);
+  }
+
+  function years(question) {
+    const range = String(question).match(/\b((?:19|20|21)\d{2})\s*(?:-|–|to|through)\s*((?:19|20|21)\d{2})\b/i);
+    if (range) {
+      const s = Number(range[1]), e = Number(range[2]);
+      if (e >= s && e - s <= 100) return Array.from({ length: e - s + 1 }, (_, i) => s + i);
+      return unique([s, e]);
+    }
+    return unique((String(question).match(/\b(?:19|20|21)\d{2}\b/g) || []).map(Number)).sort((a, b) => a - b);
+  }
+
+  function merge(base, extended) {
+    if (!base?.countries || !Array.isArray(base.indicators) || !base.series) throw new Error("Invalid core catalog.");
+    if (!extended?.indicators) throw new Error("Supplementary catalog unavailable.");
+    const result = { ...base, meta: { ...base.meta }, indicators: [...base.indicators], series: { ...base.series } };
+    let count = 0;
+    for (const [code, item] of Object.entries(extended.indicators)) {
+      if (result.series[code] || !Array.isArray(item.records)) continue;
+      const grouped = {};
+      for (const row of item.records) {
+        if (!base.countries[row.country_iso3] || !Number.isInteger(row.year) || !Number.isFinite(row.value)) continue;
+        (grouped[row.country_iso3] ||= []).push([row.year, row.value]);
+        count++;
+      }
+      const map = {};
+      for (const [iso, hist] of Object.entries(grouped)) {
+        hist.sort((a, b) => a[0] - b[0]);
+        const latest = hist[hist.length - 1];
+        map[iso] = { hist, ly: latest[0], lv: latest[1], pv: hist.length > 1 ? hist[hist.length - 2][1] : null };
+      }
+      result.series[code] = map;
+      result.indicators.push({ code, name: item.official_name, unit: item.official_unit || "", domain: "Supplementary WDI", source: "World Bank WDI", jel: item.jel_mapping || [] });
+    }
+    result.meta.total_records = Number(base.meta.total_records) + count;
+    result.meta.total_indicators = result.indicators.length;
+    result.meta.supplementary_retrieved_utc = extended.retrieved_utc || "";
+    return result;
+  }
+
+  function commonYears(data, code, ids) {
+    if (!ids.length) return [];
+    const sets = ids.map(id => new Set((data.series[code]?.[id]?.hist || []).map(r => r[0])));
+    return [...sets[0]].filter(y => sets.every(s => s.has(y))).sort((a, b) => a - b);
+  }
+
+  function answer(data, question, context = {}, flags = []) {
+    if (!data) return null;
+    let ids = countries(question, data);
+    let codes = indicators(question, data);
+    const requestedYears = years(question);
+    const explicitCountries = ids.length > 0;
+    if (!ids.length && context.country && data.countries[context.country]) ids = [context.country];
+    if (!codes.length && explicitCountries && /\b(compare|profile|overview|analyze|analyse)\b/i.test(question) && data.series[context.indicator]) codes = [context.indicator];
+    if (!codes.length) return null;
+    if (!ids.length) {
+      if (/\b(explain|define|definition|meaning)\b/i.test(question) && !requestedYears.length) return null;
+      return { text: "The requested indicator was recognized. Specify an economy or select a country context. No country has been assumed.", rows: [], chartSeries: null, chartUnit: "", factual: true };
+    }
+    if (ids.length * codes.length * Math.max(1, requestedYears.length) > 300) {
+      return { text: "Selection too broad. Narrow the indicators, economies or years.", rows: [], chartSeries: null, chartUnit: "", factual: true };
+    }
+    const rows = [], lines = ["VERIFIED ECONOMIC OBSERVATION LOOKUP"];
+    if (!explicitCountries) lines.push("Using the selected country context.");
+    for (const code of codes) {
+      const meta = data.indicators.find(i => i.code === code);
+      if (!meta) continue;
+      lines.push("\n" + meta.name, "Unit: " + (meta.unit || "See official indicator definition."));
+      const selectedYears = requestedYears.length ? requestedYears : (commonYears(data, code, ids).slice(-1));
+      if (!selectedYears.length) { lines.push("No common observation year is available."); continue; }
+      for (const year of selectedYears) {
+        for (const iso of ids) {
+          const obs = data.series[code]?.[iso]?.hist?.find(x => x[0] === year);
+          const value = obs && Number.isFinite(obs[1]) ? obs[1] : null;
+          const flagged = value !== null && flags.some(f => f.country_iso3 === iso && (f.indicator_code === code || f.indicator === code) && (f.year == null || Number(f.year) === year));
+          rows.push({ code, iso, year, value, flagged });
+          const shown = value === null ? "Not available in validated data" : value.toLocaleString("en-US", { maximumFractionDigits: 9 });
+          lines.push(`${data.countries[iso].name} [${iso}] | ${year}: ${shown}${flagged ? " — Scientific review required." : ""}`);
+        }
+      }
+      lines.push("Source: World Bank WDI\nhttps://data.worldbank.org/indicator/" + encodeURIComponent(code));
+    }
+    lines.push("\nObservation years are distinct from retrieval dates. Missing observations are never replaced with zero.");
+    const chartSeries = (codes.length === 1 && ids.length <= 5 && !requestedYears.length)
+      ? ids.map(iso => ({ name: data.countries[iso].name, hist: data.series[codes[0]]?.[iso]?.hist || [] }))
+      : null;
+    return { text: lines.join("\n"), rows, chartSeries, chartUnit: data.indicators.find(x => x.code === codes[0])?.unit || "", factual: true };
+  }
+
+  return { norm, countries, indicators, years, merge, answer };
+})();
+// GEI_EVIDENCE_CORE_END
+
 let aiWorkerUrl = localStorage.getItem("gei_worker_url") || "";
 let aiRamKey = "";
 let aiController = null;
