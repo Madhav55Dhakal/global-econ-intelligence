@@ -403,88 +403,122 @@ $("tplGenBtn").onclick = () => {
 $("tplDlBtn").onclick = () => { if (!lastTplJson) $("tplGenBtn").click(); download("new_economic_topic.json", lastTplJson, "application/json"); };
 
 
-// A-Z ECONOMICS DICTIONARY (MERRIAM-WEBSTER FULL ACADEMIC DETAIL EDITION)
-let activeLetter = "ALL", activeTerm = null;
+// A-Z ECONOMICS DICTIONARY (3,100+ TERMS — 26-FILE LAZY-LOADED MERRIAM-WEBSTER EDITION)
+let activeLetter = "A", activeTerm = null, dictIndex = [], dictTotal = 0, dictCache = {};
+
+async function getLetterBucket(L) {
+  const key = L.toUpperCase();
+  if (dictCache[key]) return dictCache[key];
+  try {
+    const r = await fetch("data/dict/" + key.toLowerCase() + ".json");
+    if (!r.ok) throw Error(r.status);
+    const j = await r.json();
+    dictCache[key] = j.terms || [];
+    return dictCache[key];
+  } catch {
+    return [];
+  }
+}
+
+async function openDictItem(letter, idx) {
+  const bucket = await getLetterBucket(letter);
+  const t = bucket[idx];
+  if (t) showDictEntry(t);
+}
 
 function showDictEntry(t) {
   activeTerm = t;
   const root = $("dictEntry");
   root.replaceChildren();
-  if (!t) { root.append(el("p", "Select a term from the A–Z list to read its complete scientific entry.")); return; }
+  if (!t) { root.append(el("p", "Select any term from the A–Z list to read its complete scientific entry.")); return; }
 
   const metaRow = el("div", null, "row");
-  metaRow.append(el("span", t.cat, "badge"));
+  metaRow.append(el("span", t.cat || "Economics", "badge"));
   if (t.jel) metaRow.append(el("span", "JEL: " + t.jel, "badge"));
+  if (t.ind) metaRow.append(el("span", "Code: " + t.ind, "badge"));
   if (t.reviewed) metaRow.append(el("span", "Reviewed: " + t.reviewed, "muted"));
 
   root.append(metaRow, el("h2", t.term));
-  root.append(el("p", "Academic Definition: " + t.def, "dict-def"));
+  root.append(el("p", "Scientific Definition: " + t.def, "dict-def"));
   if (t.plain) root.append(el("div", "Plain-Language Explanation: " + t.plain, "dict-box"));
   if (t.formula) root.append(el("div", "Core Formula / Mechanism: " + t.formula + (t.vars ? "  |  Variables: " + t.vars : ""), "dict-box"));
   if (t.example) root.append(el("div", "Worked Numerical Example: " + t.example, "dict-box"));
   if (t.app) root.append(el("div", "Real-World Policy & Market Application: " + t.app, "dict-box"));
   if (t.limits) root.append(el("div", "Assumptions & Limitations: " + t.limits, "dict-box"));
   if (t.misconception) root.append(el("div", "Common Misconception: " + t.misconception, "dict-box"));
-  root.append(el("p", "Verified Institutional Reference: " + (t.ref || "Global Economic Intelligence"), "muted"));
+  root.append(el("p", "Authoritative Source / Citation: " + (t.ref || "Global Economic Intelligence"), "muted"));
 
   const act = el("div", null, "row");
   act.append(btn("Ask Hybrid AI Economist to Explain Deeper", () => openAiWith("Explain " + t.term), "btn btn-primary"));
   if (t.ind && data?.series?.[t.ind]) {
     act.append(btn("Open Live 217-Economy Data on Map →", () => choose(t.ind)));
+  } else if (t.ind) {
+    act.append(link("Official World Bank Series ↗", wb(t.ind), "btn"));
   }
-  act.append(btn("Copy Academic Citation", () => {
-    const cite = `${t.term} (${t.cat}). Global Economic Intelligence Dictionary, Madhav Dhakal (Reviewed ${t.reviewed || "2027"}). Primary Reference: ${t.ref}.`;
+  act.append(btn("Copy Citation", () => {
+    const cite = `${t.term} (${t.cat}). Global Economic Intelligence Dictionary, Madhav Dhakal (${t.reviewed || "2027"}). Source: ${t.ref}.`;
     navigator.clipboard?.writeText(cite);
-    alert("Citation copied to clipboard.");
+    alert("Citation copied.");
   }));
   root.append(act);
-
-  const related = dictTerms.filter(x => x.term !== t.term && x.cat === t.cat).slice(0, 5);
-  if (related.length) {
-    root.append(el("h3", "Related Terms in " + t.cat));
-    const rRow = el("div", null, "row");
-    for (const r of related) rRow.append(btn(r.term, () => { showDictEntry(r); renderDictionary(); }));
-    root.append(rRow);
-  }
 }
 
 function renderDictionary() {
   const q = $("dictSearch").value.trim().toLowerCase();
   const cat = $("dictCat") ? $("dictCat").value : "";
-  const list = dictTerms.filter(t => {
-    const matchL = activeLetter === "ALL" || t.term.toUpperCase().startsWith(activeLetter);
-    const matchC = !cat || t.cat === cat;
-    const hay = [t.term, t.cat, t.jel, t.def, t.plain, t.formula, t.example, t.app, t.misconception, t.ref].filter(Boolean).join(" ").toLowerCase();
-    return matchL && matchC && (!q || hay.includes(q));
+  const matched = dictIndex.filter(r => {
+    const matchL = q ? true : (activeLetter === "ALL" || r[2] === activeLetter);
+    const matchC = !cat || r[1] === cat;
+    const matchQ = !q || r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q);
+    return matchL && matchC && matchQ;
   });
-  $("dictCount").textContent = `${list.length} of ${dictTerms.length} entries`;
-  const idx = $("dictIndex"); idx.replaceChildren();
-  for (const t of list) {
-    const b = el("button", t.term, "dict-item" + (activeTerm && activeTerm.term === t.term ? " active" : ""));
-    b.onclick = () => { showDictEntry(t); renderDictionary(); };
-    idx.append(b);
+  // Sort curated theory & frontier-AI entries first when viewing ALL or searching
+  matched.sort((a, b) => (b[4] - a[4]) || a[0].localeCompare(b[0]));
+
+  $("dictCount").textContent = `${matched.length.toLocaleString()} of ${dictTotal.toLocaleString()} terms`;
+  const idxEl = $("dictIndex"); idxEl.replaceChildren();
+  const slice = matched.slice(0, 200);
+  for (const r of slice) {
+    const b = el("button", r[0] + (r[4] ? " ★" : ""), "dict-item" + (activeTerm && activeTerm.term === r[0] ? " active" : ""));
+    b.onclick = async () => { await openDictItem(r[2], r[3]); renderDictionary(); };
+    idxEl.append(b);
   }
-  if (!list.length) {
-    $("dictEntry").replaceChildren(el("p", `No exact dictionary entry for "${q}".`), btn(`Ask Hybrid AI Economist about "${q}"`, () => openAiWith(q), "btn btn-primary"));
-  } else if (!activeTerm || !list.some(x => x.term === activeTerm.term)) {
-    showDictEntry(list[0]);
+  if (matched.length > 200) {
+    idxEl.append(el("p", `Showing top 200 of ${matched.length.toLocaleString()} matches. Type to narrow down.`, "muted"));
+  }
+  if (!matched.length) {
+    $("dictEntry").replaceChildren(el("p", `No exact dictionary match for "${q}".`), btn(`Ask Hybrid AI Economist about "${q}"`, () => openAiWith(q), "btn btn-primary"));
+  } else if (!activeTerm || !matched.some(r => r[0] === activeTerm.term)) {
+    openDictItem(slice[0][2], slice[0][3]);
   }
 }
 
-function loadDictionary(d) {
+async function loadDictionary(d) {
   dictTerms = d.terms || [];
+  try {
+    const r = await fetch("data/dict/index.json");
+    if (r.ok) {
+      const idx = await r.json();
+      dictIndex = idx.items || [];
+      dictTotal = idx.total || dictIndex.length;
+    }
+  } catch {}
+  if (!dictIndex.length) {
+    dictIndex = dictTerms.map((t, i) => [t.term, t.cat, t.term[0].toUpperCase(), i, 1]);
+    dictTotal = dictIndex.length;
+  }
   if ($("dictCat")) {
-    options("dictCat", "All Economic Branches", dictTerms.map(t => t.cat));
+    options("dictCat", `All Branches (${dictTotal.toLocaleString()} terms)`, dictIndex.map(r => r[1]));
     $("dictCat").onchange = renderDictionary;
   }
   const allLetters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"], alpha = $("dictAlpha");
   function drawAlpha() {
-    alpha.replaceChildren(...allLetters.map(L => btn(L, () => { activeLetter = L; drawAlpha(); renderDictionary(); }, "btn" + (activeLetter === L ? " active" : ""))));
+    alpha.replaceChildren(...allLetters.map(L => btn(L, () => { activeLetter = L; $("dictSearch").value = ""; drawAlpha(); renderDictionary(); }, "btn" + (activeLetter === L ? " active" : ""))));
   }
   drawAlpha();
   if (dictTerms.length) {
     const wotd = dictTerms[new Date().getDate() % dictTerms.length];
-    $("dictWotd").replaceChildren("Featured Term of the Day: ", btn(wotd.term, () => { activeLetter = "ALL"; if ($("dictCat")) $("dictCat").value = ""; drawAlpha(); showDictEntry(wotd); renderDictionary(); }));
+    $("dictWotd").replaceChildren("Featured Term of the Day (★ = Deep Theory / AI / Policy Entry): ", btn(wotd.term, () => { showDictEntry(wotd); }));
   }
   $("dictSearch").oninput = renderDictionary;
   renderDictionary();
