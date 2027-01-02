@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.plot.ly/plotly-2.35.2.min.js; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.plot.ly https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.plot.ly/plotly-2.35.2.min.js; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.plot.ly; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data: blob:">
 <title>Global Economic Intelligence · Madhav Dhakal</title>
 <link rel="stylesheet" href="ge.css">
 <script defer src="ge.js"></script>
@@ -19,52 +19,54 @@
         <div class="brand-sub">Autonomous Intelligence Hub</div>
       </div>
     </div>
-    <button class="nav-btn active" data-tab="p-overview">Command Center</button>
-    <button class="nav-btn" data-tab="p-ai">Hybrid AI Economist <span class="badge">AI</span></button>
-    <button class="nav-btn" data-tab="p-indicators">Indicators &amp; Map</button>
-    <button class="nav-btn" data-tab="p-countries">Countries (217)</button>
-    <button class="nav-btn" data-tab="p-markets">Markets &amp; Sectors</button>
-    <button class="nav-btn" data-tab="p-policy">Policy &amp; Forecasts</button>
-    <button class="nav-btn" data-tab="p-research">Research &amp; Atlas</button>
-    <button class="nav-btn" data-tab="p-risks">Risks, Wire &amp; Watchlist <span id="watchCount" class="badge">0</span></button>
-    <button class="nav-btn" data-tab="p-sources">Sources &amp; Provenance</button>
-    <button class="nav-btn" data-tab="p-governance">Agents &amp; Templates</button>
+    <button class="nav-btn active" data-tab="p-overview" data-testid="nav-overview">Command Center</button>
+    <button class="nav-btn" data-tab="p-ai" data-testid="nav-ai">Hybrid AI Economist <span class="badge">AI</span></button>
+    <button class="nav-btn" data-tab="p-indicators" data-testid="nav-indicators">Indicators &amp; Map</button>
+    <button class="nav-btn" data-tab="p-countries" data-testid="nav-countries">Countries (217)</button>
+    <button class="nav-btn" data-tab="p-markets" data-testid="nav-markets">Markets &amp; Sectors</button>
+    <button class="nav-btn" data-tab="p-policy" data-testid="nav-policy">Policy &amp; Forecasts</button>
+    <button class="nav-btn" data-tab="p-research" data-testid="nav-research">Research &amp; Atlas</button>
+    <button class="nav-btn" data-tab="p-risks" data-testid="nav-risks">Risks, Wire &amp; Watchlist <span id="watchCount" class="badge">0</span></button>
+    <button class="nav-btn" data-tab="p-sources" data-testid="nav-sources">Sources &amp; Provenance</button>
+    <button class="nav-btn" data-tab="p-governance" data-testid="nav-governance">Agents &amp; Templates</button>
     <div class="sidebar-foot">
       Created by <strong>Madhav Dhakal</strong><br>
       Timezone: Asia/Kathmandu (NPT)<br>
-      Independent Research Platform
+      <a href="llms.txt" target="_blank" style="color:var(--accent)">llms.txt</a> · <a href="api/state.json" target="_blank" style="color:var(--accent)">state.json</a>
     </div>
   </aside>
 
   <div class="main-col">
     <header class="topbar">
       <div class="search-wrap">
-        <input id="search" type="search" aria-label="Universal search" placeholder="Press / to search countries, indicators, Gold, Oil, Bitcoin, Quantum, or ask AI...">
-        <div id="matches"></div>
+        <input id="search" type="search" data-testid="global-search" aria-label="Universal search" placeholder="Press / to search countries, indicators, Gold, Oil, Bitcoin, Quantum, or ask AI...">
+        <div id="matches" aria-live="polite"></div>
       </div>
       <div class="top-actions">
-        <button id="themeBtn" class="btn">Light / Dark</button>
-        <button id="launch" class="btn btn-primary">Launch AI Economist</button>
+        <span class="badge" id="telemetryBadge" data-testid="telemetry-status">SYNCED · 6H AUTO</span>
+        <button id="themeBtn" class="btn" data-testid="theme-toggle">Light / Dark</button>
+        <button id="launch" class="btn btn-primary" data-testid="launch-ai">Launch AI Economist</button>
       </div>
     </header>
 
-    <div id="tape" class="ticker"></div>
+    <div id="tape" class="ticker" aria-label="Market ticker"></div>
 
     <main class="workspace">
-      <!-- 1. COMMAND CENTER -->
+      <!-- 1. COMMAND CENTER (BENTO GRID) -->
       <section id="p-overview" class="page active">
         <span class="eyebrow">Economic Data • Financial Markets • Monetary Policy • Digital Value Creation • AI</span>
         <h1>Global Economy, Markets &amp; Digital Value Creation</h1>
-        <p class="muted" id="status">Loading verified datasets…</p>
-        <div id="world" class="grid"></div>
+        <p class="muted" id="status" aria-live="polite">Loading verified global datasets…</p>
+
+        <div id="world" class="grid" data-testid="world-aggregates"></div>
 
         <div class="grid-2">
           <div class="card">
             <span class="badge" id="aiBriefMode">AI Synthesis</span>
             <h2>Executive Intelligence Brief</h2>
-            <p id="aiBriefText" class="muted">Loading automated Gemini synthesis…</p>
+            <p id="aiBriefText" class="muted">Loading synthesis…</p>
             <p id="aiSouthAsia" class="muted"></p>
-            <button class="btn btn-primary" id="askBriefBtn">Open Hybrid AI Economist</button>
+            <button class="btn btn-primary" id="askBriefBtn">Ask Hybrid AI Economist</button>
           </div>
           <div class="card">
             <span class="badge badge-high">Active Risk Radar</span>
@@ -73,32 +75,30 @@
           </div>
         </div>
 
-        <div class="row" style="justify-content:space-between;margin-top:20px">
-          <h3 style="margin:0">Live Global Markets Snapshot (Gold, Oil, Crypto &amp; Equities)</h3>
+        <div class="row" style="justify-content:space-between;margin-top:18px">
+          <h3 style="margin:0">Global Markets Snapshot (Gold, Oil, Crypto &amp; Equities)</h3>
           <button class="btn" id="viewAllMarketsBtn">View All Markets →</button>
         </div>
         <div id="overviewMarkets" class="grid"></div>
 
-        <div class="row" style="justify-content:space-between;margin-top:20px">
-          <h3 style="margin:0">Top Economies by Nominal GDP (Click Any Economy)</h3>
+        <div class="row" style="justify-content:space-between;margin-top:18px">
+          <h3 style="margin:0">Top Economies by Nominal GDP (Click Any Row)</h3>
           <button class="btn" id="viewAllEconBtn">Explore All 217 Economies →</button>
         </div>
         <div class="scroll">
-          <table><thead><tr><th>Economy</th><th>Region</th><th>Nominal GDP</th><th>GDP/Capita</th><th>Growth %</th><th>Year</th></tr></thead><tbody id="overviewTopEcon"></tbody></table>
+          <table aria-live="polite"><thead><tr><th>Economy</th><th>Region</th><th>Nominal GDP</th><th>GDP/Capita</th><th>Growth %</th><th>Year</th></tr></thead><tbody id="overviewTopEcon"></tbody></table>
         </div>
 
         <h3>Quick-Jump Sovereign Indicators</h3>
         <div id="quickIndicators" class="grid"></div>
       </section>
 
-      <!-- 2. EMBEDDED HYBRID AI ECONOMIST WORKSPACE -->
+      <!-- 2. EMBEDDED HYBRID AI ECONOMIST -->
       <section id="p-ai" class="page">
         <span class="eyebrow">Hybrid AI Economist</span>
         <h1>What would you like to ask the Hybrid AI Economist?</h1>
         <div class="row" id="aiSamples"></div>
-
-        <div id="aiThread" class="chat-box"></div>
-
+        <div id="aiThread" class="chat-box" aria-live="polite"></div>
         <div class="row">
           <select id="aiMode" aria-label="Response mode">
             <option value="auto">Mode: Auto Analysis</option>
@@ -106,8 +106,8 @@
             <option value="policy">Mode: Policy &amp; Risk Brief</option>
             <option value="concept">Mode: Academic Concept</option>
           </select>
-          <input id="aiInput" type="text" placeholder="e.g., Compare Nepal and India on GDP and Internet, Gold and Bitcoin prices, or Explain NIST PQC FIPS 203..." style="flex:1;min-width:260px">
-          <button id="aiSubmit" class="btn btn-primary">Check with Hybrid AI Economist</button>
+          <input id="aiInput" type="text" data-testid="ai-input" placeholder="e.g., Compare Nepal and India, Gold and Bitcoin, or Explain NIST PQC FIPS 203..." style="flex:1;min-width:260px">
+          <button id="aiSubmit" class="btn btn-primary" data-testid="ai-submit">Check with Hybrid AI Economist</button>
           <button id="aiClear" class="btn">Clear</button>
         </div>
       </section>
@@ -211,15 +211,15 @@
 
       <!-- 10. AUTONOMOUS AGENTS & REUSABLE TOPIC BUILDER -->
       <section id="p-governance" class="page">
-        <span class="eyebrow">Human-in-the-Loop Autonomous Operations</span>
+        <span class="eyebrow">Human-in-the-Loop Autonomous Operations &amp; WebMCP</span>
         <h1>Autonomous Pipeline Agents &amp; Reusable Topic Builder</h1>
         <div id="agentCards" class="grid"></div>
         <div class="grid-2">
           <div class="card">
-            <h3>Human Review &amp; Approval Workflow</h3>
-            <p class="muted">1. Scheduled GitHub Actions workers run every 6 hours with bounded timeouts and atomic file writes.<br>
-               2. Automated acceptance tests (`scripts/check_portal.py`) verify schema, finiteness, and security rules before publishing.<br>
-               3. New indicators, policy frameworks, or AI prompt updates require Pull Request review and approval by <strong>Madhav Dhakal</strong> before merging to `main`.</p>
+            <h3>Human Review &amp; Machine-First Endpoints</h3>
+            <p class="muted">1. Scheduled GitHub Actions workers run every 6 hours with atomic writes and schema checks.<br>
+               2. Machine-readable endpoints: <a href="api/state.json" target="_blank">api/state.json</a> and <a href="llms.txt" target="_blank">llms.txt</a>.<br>
+               3. Read-only WebMCP browser tools registered automatically when supported by the browser.</p>
           </div>
           <div class="card">
             <h3>Reusable Template: Add New Economic Topic</h3>

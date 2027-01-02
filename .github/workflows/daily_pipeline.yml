@@ -49,6 +49,9 @@ jobs:
       - name: Export interactive web portal data
         run: python scripts/export_web_data.py
 
+      - name: Build machine-readable agent endpoints
+        run: python scripts/build_agent_endpoints.py
+
       - name: Verify published data and acceptance checks
         run: python scripts/check_portal.py
 

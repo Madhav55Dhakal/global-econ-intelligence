@@ -1,0 +1,29 @@
+# Global Economic Intelligence
+> Autonomous economic, financial markets, digital value creation, and frontier-tech intelligence platform created by Madhav Dhakal.
+> Last Updated: 2027-01-02 08:19 NPT
+
+## Machine-Readable Endpoints
+- Full State JSON: https://madhav55dhakal.github.io/global-econ-intelligence/api/state.json
+- Sovereign Indicators (217 economies, 50 series): https://madhav55dhakal.github.io/global-econ-intelligence/data/portal_data.json
+- Markets & News Wire: https://madhav55dhakal.github.io/global-econ-intelligence/data/markets_news.json
+- Economics & Frontier-Tech Atlas: https://madhav55dhakal.github.io/global-econ-intelligence/data/knowledge_atlas.json
+
+## Official World Aggregates (World Bank WLD)
+- World Nominal GDP: 118618878739043 USD (2025)
+- World Real GDP Growth: 2.94930181793272 % (2025)
+- World Population: 8216360214 People (2025)
+- World Internet Users: 74.1 % of population (2025)
+- World Mobile Subscriptions: 112.6 per 100 people (2025)
+
+## Key Market Benchmarks
+- Gold Futures (GC=F): 3596.699951171875 (+1.79%)
+- Silver Futures (SI=F): 42.44200134277344 (+5.38%)
+- Copper Futures (HG=F): 5.981500148773193 (+10.11%)
+- WTI Crude Oil (CL=F): 80.87000274658203 (+5.91%)
+- Bitcoin (BTC) (BTC-USD): 49034.48046875 (-0.59%)
+- Ethereum (ETH) (ETH-USD): 1609.489990234375 (+0.74%)
+
+## Browser WebMCP Tools
+- `get_live_metrics`: Returns current World Bank WLD aggregates and key market benchmarks.
+- `compare_economies`: Compares 2 to 5 economies by ISO3 code on any World Bank indicator.
+- `search_economics_atlas`: Searches the Economics, Digital/AI, Quantum/PQC, and 2050 Encyclopedia.

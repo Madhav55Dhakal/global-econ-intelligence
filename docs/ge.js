@@ -1,9 +1,9 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const el = (tag, text) => { const n = document.createElement(tag); if (text != null) n.textContent = text; return n; };
-const btn = (t, f, cls = "btn") => { const n = el("button", t); n.className = cls; n.onclick = f; return n; };
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+const btn = (t, f, cls = "btn") => { const n = el("button", t, cls); n.onclick = f; return n; };
 function link(t, u, cls = "card") {
-  const n = el("a", t); n.className = cls;
+  const n = el("a", t, cls);
   try { const url = new URL(u); if (url.protocol === "https:") { n.href = url.href; n.rel = "noopener noreferrer"; n.target = "_blank"; } } catch {}
   return n;
 }
@@ -28,8 +28,7 @@ const box = $("content"), panel = $("panel");
 function openView(title) { box.replaceChildren(el("h2", title)); if (!panel.open) panel.showModal(); panel.scrollTop = 0; }
 $("close").onclick = () => panel.close();
 
-let data, worldData = {}, aiData = {}, ind, rows = [], catalog = [], assets = [], articles = [], mapVersion = 0;
-let sessionGeminiKey = "", lastTplJson = "";
+let data, worldData = {}, aiData = {}, ind, rows = [], catalog = [], assets = [], articles = [], mapVersion = 0, lastTplJson = "";
 let watchlist = JSON.parse(localStorage.getItem("gei_watchlist") || "[]");
 
 // THEME & NAVIGATION
@@ -61,8 +60,7 @@ function renderWatchlist() {
   const g = $("watchlistGrid"); g.replaceChildren();
   if (!watchlist.length) { g.append(el("p", "No pinned economies or markets yet. Open any country or market card and click 'Pin to Watchlist'.")); return; }
   for (const w of watchlist) {
-    const c = el("div"); c.className = "card";
-    const r = el("div"); r.className = "row";
+    const c = el("div", null, "card"), r = el("div", null, "row");
     r.append(btn("Open", () => w.type === "Economy" ? profile(w.id) : asset(assets.find(a => a.symbol === w.id) || { name: w.label, symbol: w.id }), "btn btn-primary"), btn("Remove", () => toggleWatch(w)));
     c.append(el("strong", w.label), el("div", w.type), r);
     g.append(c);
@@ -70,7 +68,7 @@ function renderWatchlist() {
 }
 renderWatchlist();
 
-// DOWNLOADS & SVG CHARTS
+// DOWNLOADS & CHARTS
 function download(name, body, type) {
   const u = URL.createObjectURL(new Blob([body], { type }));
   const a = el("a"); a.href = u; a.download = name; a.click();
@@ -117,10 +115,10 @@ function graph(list, parent, unit = "") {
 }
 
 const makeCard = (title, val, note, action, noteCls = "muted") => {
-  const b = el("button"); b.className = "card"; b.onclick = action;
+  const b = el("button", null, "card"); b.onclick = action;
   const t = el("div", title); t.style.fontWeight = "700"; t.style.fontSize = "13px";
-  const v = el("span", val); v.className = "card-val";
-  const n = el("div", note); n.className = noteCls; n.style.fontSize = "12px";
+  const v = el("span", val, "card-val");
+  const n = el("div", note, noteCls); n.style.fontSize = "12px";
   b.append(t, v, n); return b;
 };
 
@@ -129,14 +127,14 @@ function choose(code) { switchTab("p-indicators"); $("domain").value = ""; popul
 function profile(iso, code = ind?.code || "NY.GDP.MKTP.CD") {
   const c = data.countries[iso], i = data.indicators.find(x => x.code === code) || data.indicators[0];
   openView(`${c.name} (${iso}) — Country Tear Sheet`);
-  const bar = el("div"); bar.className = "row";
+  const bar = el("div", null, "row");
   bar.append(btn(watchlist.some(w => w.id === iso) ? "Unpin Watchlist" : "Pin to Watchlist", () => { toggleWatch({ id: iso, label: c.name, type: "Economy" }); profile(iso, code); }),
              btn("Compare Economies", () => compare([iso], code)),
              btn("Analyze in AI Economist", () => { panel.close(); openAiWith(`Analyze ${c.name}`); }, "btn btn-primary"));
   box.append(el("p", `${c.region} · ${c.income}`), bar, link(`${i.name} (${i.unit}) ↗`, wb(code), "btn"));
   graph([{ name: c.name, hist: data.series[code]?.[iso]?.hist || [] }], box, i.unit);
   box.append(el("h3", "All 50 Indicators — Latest Observations"));
-  const g = el("div"); g.className = "grid";
+  const g = el("div", null, "grid");
   for (const a of data.indicators) {
     const r = data.series[a.code]?.[iso];
     g.append(makeCard(a.name, r ? fmt(r.lv, a.unit) : "N/A", r ? `Year: ${r.ly}` : "No observation", () => profile(iso, a.code)));
@@ -148,7 +146,7 @@ function compare(ids = [], code = ind.code) {
   openView("Compare 2 to 5 Economies");
   const i = data.indicators.find(x => x.code === code);
   box.append(link(`${i.name} · ${i.unit} ↗`, wb(code), "btn"));
-  const controls = [], out = el("div"), row = el("div"); row.className = "row";
+  const controls = [], out = el("div"), row = el("div", null, "row");
   for (let j = 0; j < 5; j++) {
     const s = el("select"); s.add(new Option("Select economy", ""));
     for (const [k, c] of Object.entries(data.countries).sort((a, b) => a[1].name.localeCompare(b[1].name))) s.add(new Option(c.name, k));
@@ -240,20 +238,19 @@ function renderAgents(meta) {
     ["3. Markets, FX & Crypto Agent", "Active (6h)", "Commodities, Equities, Yields & Tech"],
     ["4. Global News Wire Agent", "Active (6h)", "5-topic deduplicated RSS aggregator"],
     ["5. Gemini AI Synthesis Agent", "Active (6h)", aiData.mode || "Verified Grounding"],
-    ["6. QA & Security Gatekeeper", "Enforced", "check_portal.py + CSP + atomic writes"]
+    ["6. WebMCP & Machine Endpoints", "Active", "llms.txt + api/state.json + WebMCP"]
   ];
   const g = $("agentCards"); g.replaceChildren();
   for (const [name, status, desc] of agents) {
-    const c = el("div"); c.className = "card";
-    const b = el("span", status); b.className = "badge";
-    c.append(b, el("h2", name), el("p", desc));
+    const c = el("div", null, "card");
+    c.append(el("span", status, "badge"), el("h2", name), el("p", desc, "muted"));
     g.append(c);
   }
 }
 
 function init(d) {
   data = d;
-  $("status").textContent = `${d.meta.total_records.toLocaleString()} verified observations · ${Object.keys(d.countries).length} economies · ${d.indicators.length} indicators · Sync: ${d.meta.last_updated_utc}`;
+  $("status").textContent = `${d.meta.total_records.toLocaleString()} verified observations · ${Object.keys(d.countries).length} economies · ${d.indicators.length} indicators · Last sync: ${d.meta.last_updated_utc}`;
   options("domain", "All domains", d.indicators.map(x => x.domain));
   for (const k of ["income", "region"]) options(k, "All " + k + " groups", Object.values(d.countries).map(c => c[k]));
   options("dirRegion", "All Regions", Object.values(d.countries).map(c => c.region));
@@ -267,23 +264,22 @@ function init(d) {
 
   const quick = [["Nominal GDP", "NY.GDP.MKTP.CD"], ["Per Capita Income (GNI)", "NY.GNP.PCAP.CD"], ["Real GDP Growth (%)", "NY.GDP.MKTP.KD.ZG"], ["Inflation (CPI %)", "FP.CPI.TOTL.ZG"], ["Public Debt (% GDP)", "GC.DOD.TOTL.GD.ZS"], ["Population", "SP.POP.TOTL"], ["Adult Literacy (%)", "SE.ADT.LITR.ZS"], ["Remittances (US$)", "BX.TRF.PWKR.CD.DT"]];
   for (const [label, code] of quick) $("quickIndicators").append(makeCard(label, `${Object.keys(d.series[code] || {}).length} economies`, "Open Map & Rankings →", () => choose(code)));
-  populate("NY.GDP.MKTP.CD");
-  renderDirectory();
-  renderAgents(d.meta);
-  const top10 = Object.entries(d.series["NY.GDP.MKTP.CD"] || {})
-    .map(([iso, r]) => ({ iso, c: d.countries[iso], gdp: r.lv, yr: r.ly }))
-    .filter(x => x.c).sort((a, b) => b.gdp - a.gdp).slice(0, 10);
+
+  const top10 = Object.entries(d.series["NY.GDP.MKTP.CD"] || {}).map(([iso, r]) => ({ iso, c: d.countries[iso], gdp: r.lv, yr: r.ly })).filter(x => x.c).sort((a, b) => b.gdp - a.gdp).slice(0, 10);
   $("overviewTopEcon").replaceChildren(...top10.map(x => {
-    const tr = el("tr"), td = el("td");
-    td.append(btn(x.c.name, () => profile(x.iso)));
-    const pc = d.series["NY.GDP.PCAP.CD"]?.[x.iso]?.lv;
-    const gr = d.series["NY.GDP.MKTP.KD.ZG"]?.[x.iso]?.lv;
+    const tr = el("tr"), td = el("td"); td.append(btn(x.c.name, () => profile(x.iso)));
+    const pc = d.series["NY.GDP.PCAP.CD"]?.[x.iso]?.lv, gr = d.series["NY.GDP.MKTP.KD.ZG"]?.[x.iso]?.lv;
     tr.append(td, el("td", x.c.region), el("td", fmt(x.gdp, "USD")), el("td", fmt(pc, "USD")), el("td", Number.isFinite(gr) ? gr.toFixed(2) + "%" : "N/A"), el("td", x.yr));
     tr.onclick = e => { if (e.target.tagName !== "BUTTON") profile(x.iso); };
     return tr;
   }));
   $("viewAllMarketsBtn").onclick = () => switchTab("p-markets");
   $("viewAllEconBtn").onclick = () => switchTab("p-indicators");
+
+  populate("NY.GDP.MKTP.CD");
+  renderDirectory();
+  renderAgents(d.meta);
+  registerWebMcpTools();
 }
 
 function world(d) {
@@ -304,20 +300,19 @@ function aiInsights(d) {
   const rBox = $("overviewRisks"); rBox.replaceChildren();
   for (const r of d.risk_alerts || []) {
     const p = el("p"); p.style.fontSize = "13px";
-    const b = el("span", r.level + " · " + r.topic); b.className = "badge " + (r.level === "High" ? "badge-high" : "badge-med");
-    p.append(b, " " + r.summary); rBox.append(p);
+    p.append(el("span", r.level + " · " + r.topic, "badge " + (r.level === "High" ? "badge-high" : "badge-med")), " " + r.summary);
+    rBox.append(p);
   }
-  if (data?.meta) renderAgents(data.meta);
 }
 
 function asset(a) {
   openView(a.name);
-  const bar = el("div"); bar.className = "row";
+  const bar = el("div", null, "row");
   bar.append(btn(watchlist.some(w => w.id === a.symbol) ? "Unpin Watchlist" : "Pin to Watchlist", () => { toggleWatch({ id: a.symbol, label: a.name, type: "Market" }); asset(a); }),
              link("Yahoo Finance Reference ↗", "https://finance.yahoo.com/quote/" + encodeURIComponent(a.symbol) + "/", "btn"));
   box.append(el("p", `${a.symbol} · ${a.price ?? "N/A"} ${a.unit || ""} · As of ${a.asof || "N/A"}`), bar);
   if (a.hist) {
-    const chart = el("div"), tRow = el("div"); tRow.className = "row";
+    const chart = el("div"), tRow = el("div", null, "row");
     for (const [label, count] of Object.entries({ "1W": 5, "1M": 21, "3M": 63, "1Y": 260 })) tRow.append(btn(label, () => { chart.replaceChildren(); graph([{ name: label, hist: a.hist.slice(-count) }], chart); }));
     box.append(tRow, chart); graph([a], chart);
   }
@@ -341,8 +336,8 @@ function markets(m) {
   renderAssetGrid("cryptoGrid", m.crypto);
   renderAssetGrid("fxGrid", m.forex_bonds);
   renderAssetGrid("techGrid", m.frontier_tech);
-  const previewMkts = [...(m.commodities || []).slice(0, 3), ...(m.crypto || []).slice(0, 2), ...(m.indices || []).slice(0, 3)];
-  renderAssetGrid("overviewMarkets", previewMkts);
+  renderAssetGrid("overviewMarkets", [...(m.commodities || []).slice(0, 3), ...(m.crypto || []).slice(0, 2), ...(m.indices || []).slice(0, 3)]);
+
   assets = [...(m.commodities || []), ...(m.indices || []), ...(m.crypto || []), ...(m.forex_bonds || []), ...(m.frontier_tech || [])].filter(a => Number.isFinite(a.price));
   for (const a of assets.slice(0, 16)) {
     const pct = Number.isFinite(a.pct_change) ? `${a.pct_change >= 0 ? "+" : ""}${a.pct_change.toFixed(2)}%` : "";
@@ -388,24 +383,13 @@ for (const [name, url] of Object.entries({ "Nepal Rastra Bank (NRB)": "www.nrb.o
 
 // GOVERNANCE TOPIC BUILDER
 $("tplGenBtn").onclick = () => {
-  const obj = {
-    name: $("tplTitle").value.trim() || "New Economic Topic",
-    branch: $("tplBranch").value.trim() || "Macroeconomics",
-    source_url: $("tplSource").value.trim() || "https://data.worldbank.org/",
-    description: $("tplDesc").value.trim() || "Add verified mechanism and policy relevance.",
-    status: "pending_human_review",
-    created_by: "Madhav Dhakal",
-    created_utc: new Date().toISOString()
-  };
+  const obj = { name: $("tplTitle").value.trim() || "New Economic Topic", branch: $("tplBranch").value.trim() || "Macroeconomics", source_url: $("tplSource").value.trim() || "https://data.worldbank.org/", description: $("tplDesc").value.trim() || "Add verified mechanism.", status: "pending_human_review", created_by: "Madhav Dhakal", created_utc: new Date().toISOString() };
   lastTplJson = JSON.stringify(obj, null, 2);
   $("tplOut").textContent = lastTplJson;
 };
-$("tplDlBtn").onclick = () => {
-  if (!lastTplJson) $("tplGenBtn").click();
-  download("new_economic_topic.json", lastTplJson, "application/json");
-};
+$("tplDlBtn").onclick = () => { if (!lastTplJson) $("tplGenBtn").click(); download("new_economic_topic.json", lastTplJson, "application/json"); };
 
-// EMBEDDED HYBRID AI ECONOMIST CONVERSATIONAL WORKSPACE
+// HYBRID AI ECONOMIST (FIXED — NO CRASH)
 function buildLocalEvidence(q) {
   const ql = q.toLowerCase(), lines = [];
   let chartSeries = null, chartUnit = "";
@@ -437,15 +421,14 @@ function buildLocalEvidence(q) {
     for (const { it } of scored) lines.push(`• ${it.name}: ${it.desc}` + (it.formula ? ` Formula: ${it.formula}.` : ""));
   }
   if (!lines.length && aiData.executive_brief) {
-    lines.push("AUTOMATED EXECUTIVE BRIEF:\n" + aiData.executive_brief + "\n\nSOUTH ASIA PULSE:\n" + (aiData.south_asia_pulse || ""));
+    lines.push("EXECUTIVE GLOBAL BRIEF:\n" + aiData.executive_brief + "\n\nSOUTH ASIA PULSE:\n" + (aiData.south_asia_pulse || ""));
   }
-  return { text: lines.join("\n") || "Try naming countries (Nepal, India, USA), markets (Gold, Crude Oil, Bitcoin), or concepts (Microeconomics, CPI, FIPS 203, 2050).", chartSeries, chartUnit };
+  return { text: lines.join("\n") || "Try naming economies (Nepal, India, USA), markets (Gold, Crude Oil, Bitcoin), or concepts (Microeconomics, CPI, FIPS 203, 2050).", chartSeries, chartUnit };
 }
 
 function appendWelcome() {
   const t = $("aiThread");
-  if (t.childElementCount) return;
-  t.append(el("div", "Hybrid AI Economist ready. Ask about any of the 217 economies, live markets, central bank policy, Digital Value Creation, or Quantum/PQC concepts.")).className = "msg-ai";
+  if (!t.childElementCount) t.append(el("div", "Hybrid AI Economist ready. Ask about any of the 217 economies, live markets, central bank policy, Digital Value Creation, or Quantum/PQC concepts.", "msg-ai"));
 }
 appendWelcome();
 
@@ -453,42 +436,21 @@ for (const s of ["Compare Nepal, India, and USA", "Gold, Crude Oil, and Bitcoin"
   $("aiSamples").append(btn(s, () => { $("aiInput").value = s; runAiQuery(); }));
 }
 
-
-async function runAiQuery() {
+function runAiQuery() {
   const q = $("aiInput").value.trim(); if (!q) return;
   $("aiInput").value = "";
   const thread = $("aiThread");
-  const uMsg = el("div", q); uMsg.className = "msg-user"; thread.append(uMsg);
-  const aMsg = el("div", "Retrieving verified platform datasets…"); aMsg.className = "msg-ai"; thread.append(aMsg);
-  thread.scrollTop = thread.scrollHeight;
-
+  thread.append(el("div", q, "msg-user"));
   const ev = buildLocalEvidence(q);
-  const mode = $("aiMode").value;
-  aMsg.replaceChildren();
-
-  if (sessionGeminiKey) {
-    aMsg.textContent = "Synthesizing grounded response with Gemini 2.5 Flash…";
-    try {
-      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
-        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": sessionGeminiKey },
-        body: JSON.stringify({ contents: [{ parts: [{ text: `You are the Principal Hybrid AI Economist for Global Economic Intelligence (created by Madhav Dhakal). Mode: ${mode}. Use ONLY the verified evidence below for current statistics and never fabricate figures.\n\nVERIFIED EVIDENCE:\n${ev.text}\n\nQUESTION: ${q}` }] }] })
-      });
-      const gen = (await resp.json())?.candidates?.[0]?.content?.parts?.[0]?.text;
-      aMsg.replaceChildren();
-      if (gen) aMsg.append(el("strong", "Gemini 2.5 Flash Grounded Analysis\n"), el("div", gen + "\n\n"));
-    } catch { aMsg.replaceChildren(el("div", "Could not reach Gemini API; showing verified local synthesis.\n\n")); }
-  }
-
-  aMsg.append(el("strong", "Verified Platform Evidence\n"), el("div", ev.text));
+  const aMsg = el("div", null, "msg-ai");
+  aMsg.append(el("strong", "Verified Intelligence Synthesis\n"), el("div", ev.text));
   if (ev.chartSeries) graph(ev.chartSeries, aMsg, ev.chartUnit);
   aMsg.append(btn("Download Brief (.txt)", () => download("hybrid-ai-brief.txt", `Query: ${q}\n\n${ev.text}`, "text/plain")));
+  thread.append(aMsg);
   thread.scrollTop = thread.scrollHeight;
 }
 
-function openAiWith(q = "") {
-  switchTab("p-ai");
-  if (q) { $("aiInput").value = q; runAiQuery(); } else { $("aiInput").focus(); }
-}
+function openAiWith(q = "") { switchTab("p-ai"); if (q) { $("aiInput").value = q; runAiQuery(); } else { $("aiInput").focus(); } }
 $("aiSubmit").onclick = runAiQuery;
 $("aiInput").onkeydown = e => { if (e.key === "Enter") runAiQuery(); };
 $("aiClear").onclick = () => { $("aiThread").replaceChildren(); appendWelcome(); };
@@ -507,6 +469,27 @@ $("search").oninput = () => {
   out.append(btn(`Ask AI Economist: “${q}”`, () => { out.classList.remove("open"); openAiWith(q); }, "btn btn-primary"));
 };
 document.addEventListener("click", e => { if (!e.target.closest(".search-wrap")) $("matches").classList.remove("open"); });
+
+// WEBMCP BROWSER AGENT TOOL REGISTRATION (FEATURE-DETECTED, READ-ONLY)
+function registerWebMcpTools() {
+  const mc = document.modelContext || navigator.modelContext;
+  if (!mc || typeof mc.registerTool !== "function") return;
+  try {
+    mc.registerTool({
+      name: "get_live_metrics",
+      description: "Get latest World Bank WLD aggregates and top market benchmarks.",
+      annotations: { readOnlyHint: true },
+      execute: async () => JSON.stringify({ world: worldData, markets: assets.slice(0, 10) })
+    });
+    mc.registerTool({
+      name: "compare_economies",
+      description: "Compare 2 to 5 economies by ISO3 code on a World Bank indicator.",
+      annotations: { readOnlyHint: true },
+      inputSchema: { type: "object", properties: { iso3_list: { type: "array", items: { type: "string" } }, indicator_code: { type: "string" } }, required: ["iso3_list"] },
+      execute: async ({ iso3_list, indicator_code = "NY.GDP.MKTP.CD" }) => JSON.stringify(iso3_list.map(iso => ({ iso, country: data.countries[iso]?.name, latest: data.series[indicator_code]?.[iso] })))
+    });
+  } catch {}
+}
 
 async function load(name, fn, target) {
   const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);

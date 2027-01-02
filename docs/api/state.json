@@ -1,0 +1,300 @@
+{
+  "platform": "Global Economic Intelligence",
+  "creator": "Madhav Dhakal",
+  "url": "https://madhav55dhakal.github.io/global-econ-intelligence/",
+  "schema_version": "1.0",
+  "updated_npt": "2027-01-02 08:19 NPT",
+  "meta": {
+    "total_records": 92126,
+    "total_countries": 217,
+    "total_indicators": 50,
+    "last_updated_utc": "2027-01-01 19:32:46 UTC"
+  },
+  "world_aggregates": {
+    "NY.GDP.MKTP.CD": {
+      "name": "World Nominal GDP",
+      "latest": [
+        2025,
+        118618878739043
+      ],
+      "unit": "USD"
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+      "name": "World Real GDP Growth",
+      "latest": [
+        2025,
+        2.94930181793272
+      ],
+      "unit": "%"
+    },
+    "SP.POP.TOTL": {
+      "name": "World Population",
+      "latest": [
+        2025,
+        8216360214
+      ],
+      "unit": "People"
+    },
+    "IT.NET.USER.ZS": {
+      "name": "World Internet Users",
+      "latest": [
+        2025,
+        74.1
+      ],
+      "unit": "% of population"
+    },
+    "IT.CEL.SETS.P2": {
+      "name": "World Mobile Subscriptions",
+      "latest": [
+        2025,
+        112.6
+      ],
+      "unit": "per 100 people"
+    }
+  },
+  "markets_summary": {
+    "commodities": [
+      {
+        "symbol": "GC=F",
+        "name": "Gold Futures",
+        "price": 3596.699951171875,
+        "pct_change": 1.78571009089222,
+        "unit": "$/oz",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "SI=F",
+        "name": "Silver Futures",
+        "price": 42.44200134277344,
+        "pct_change": 5.383133475480713,
+        "unit": "$/oz",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "HG=F",
+        "name": "Copper Futures",
+        "price": 5.981500148773193,
+        "pct_change": 10.105849512735173,
+        "unit": "$/lb",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "CL=F",
+        "name": "WTI Crude Oil",
+        "price": 80.87000274658203,
+        "pct_change": 5.906236380541727,
+        "unit": "$/bbl",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "BZ=F",
+        "name": "Brent Crude Oil",
+        "price": 90.33000183105469,
+        "pct_change": 3.7917994921801994,
+        "unit": "$/bbl",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "NG=F",
+        "name": "Natural Gas",
+        "price": 2.688999891281128,
+        "pct_change": -2.1470166399342285,
+        "unit": "$/MMBtu",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "RB=F",
+        "name": "RBOB Gasoline Futures",
+        "price": 2.4995999336242676,
+        "pct_change": 4.215133183393542,
+        "unit": "$/gal",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "HO=F",
+        "name": "Heating Oil Futures",
+        "price": 3.1285998821258545,
+        "pct_change": 4.719500262670615,
+        "unit": "$/gal",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "ZW=F",
+        "name": "Wheat Futures",
+        "price": 547.75,
+        "pct_change": -0.5898366606170599,
+        "unit": "\u00a2/bu",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "ZC=F",
+        "name": "Corn Futures",
+        "price": 442.0,
+        "pct_change": -0.45045045045045046,
+        "unit": "\u00a2/bu",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "ZS=F",
+        "name": "Soybeans Futures",
+        "price": 1278.5,
+        "pct_change": 0.9674234945705824,
+        "unit": "\u00a2/bu",
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "KC=F",
+        "name": "Coffee Futures",
+        "price": 282.0,
+        "pct_change": -0.6167400881057269,
+        "unit": "\u00a2/lb",
+        "asof": "2026-12-31"
+      }
+    ],
+    "crypto": [
+      {
+        "symbol": "BTC-USD",
+        "name": "Bitcoin (BTC)",
+        "price": 49034.48046875,
+        "pct_change": -0.585337335000906,
+        "asof": "2027-01-01"
+      },
+      {
+        "symbol": "ETH-USD",
+        "name": "Ethereum (ETH)",
+        "price": 1609.489990234375,
+        "pct_change": 0.7436495691805138,
+        "asof": "2027-01-01"
+      },
+      {
+        "symbol": "SOL-USD",
+        "name": "Solana (SOL)",
+        "price": 60.70000076293945,
+        "pct_change": 1.5704664399777608,
+        "asof": "2027-01-01"
+      },
+      {
+        "symbol": "BNB-USD",
+        "name": "BNB",
+        "price": 463.2699890136719,
+        "pct_change": 0.05487043130334049,
+        "asof": "2027-01-01"
+      },
+      {
+        "symbol": "XRP-USD",
+        "name": "XRP",
+        "price": 0.7505000233650208,
+        "pct_change": 1.5413169572203618,
+        "asof": "2027-01-01"
+      }
+    ],
+    "indices": [
+      {
+        "symbol": "^NSEI",
+        "name": "NIFTY 50",
+        "price": 25309.900390625,
+        "pct_change": 0.9220990619433285,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^BSESN",
+        "name": "BSE SENSEX",
+        "price": 82249.1875,
+        "pct_change": 0.8617982357058508,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "S&P 500",
+        "price": 7265.60986328125,
+        "pct_change": -0.8979147159510533,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^IXIC",
+        "name": "NASDAQ Composite",
+        "price": 24493.169921875,
+        "pct_change": -0.9569434295702588,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^DJI",
+        "name": "Dow Jones",
+        "price": 49520.78125,
+        "pct_change": -0.884123823150842,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^FTSE",
+        "name": "FTSE 100",
+        "price": 10960.2998046875,
+        "pct_change": 0.10686476563159208,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^GDAXI",
+        "name": "DAX",
+        "price": 26585.060546875,
+        "pct_change": 0.34506364440051357,
+        "asof": "2026-12-30"
+      },
+      {
+        "symbol": "^FCHI",
+        "name": "CAC 40",
+        "price": 8377.919921875,
+        "pct_change": -0.3223059164165717,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^N225",
+        "name": "Nikkei 225",
+        "price": 61060.4609375,
+        "pct_change": 0.5014373947141242,
+        "asof": "2026-12-30"
+      },
+      {
+        "symbol": "^HSI",
+        "name": "Hang Seng",
+        "price": 22773.48046875,
+        "pct_change": 0.21858095398454488,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "000001.SS",
+        "name": "Shanghai Composite",
+        "price": 3610.971923828125,
+        "pct_change": 0.7646798855916479,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^KS11",
+        "name": "KOSPI",
+        "price": 5177.7998046875,
+        "pct_change": -1.1575991592350157,
+        "asof": "2026-12-30"
+      },
+      {
+        "symbol": "^AXJO",
+        "name": "ASX 200",
+        "price": 8994.5,
+        "pct_change": -0.8957866682505491,
+        "asof": "2026-12-31"
+      },
+      {
+        "symbol": "^BVSP",
+        "name": "Bovespa",
+        "price": 168104.0,
+        "pct_change": -0.07192747807995245,
+        "asof": "2026-12-30"
+      }
+    ]
+  },
+  "ai_executive_brief": "Global macroeconomic aggregates, 217 reporting economies across 50 World Bank indicators, and global market benchmarks are synchronized. Automated Gemini synthesis runs in GitHub Actions whenever GEMINI_API_KEY is configured in repository secrets.",
+  "endpoints": {
+    "state_json": "api/state.json",
+    "portal_data": "data/portal_data.json",
+    "markets_news": "data/markets_news.json",
+    "knowledge_atlas": "data/knowledge_atlas.json",
+    "llms_txt": "llms.txt"
+  }
+}
