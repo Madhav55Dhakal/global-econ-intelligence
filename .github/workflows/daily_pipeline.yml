@@ -1,66 +1,645 @@
-name: Global Economics, Markets & AI Pipeline
+name: Global Economics Intelligence — Scientific Refresh
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "23 3 * * 1"
+
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Acquire new World Bank observations"
+        required: false
+        default: false
+        type: boolean
+
+      publish:
+        description: "Publish validated snapshot to production"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
-  contents: write
+  contents: read
 
-concurrency: gei-data-refresh
+concurrency:
+  group: gei-data-refresh
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_INPUT: "1"
 
 jobs:
-  update-economics-data:
-    timeout-minutes: 50
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh auth setup-git
-          git clone --branch main --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" .
+  scientific-refresh:
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+    if: >-
+      ${{
+        github.event.repository.private == false &&
+        (
+          github.event_name == 'workflow_dispatch' ||
+          (
+            github.ref == 'refs/heads/main' &&
+            vars.GEI_ENABLE_SCHEDULE == 'true'
+          )
+        )
+      }}
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 45
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Configure Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Fetch and clean global economic data
-        run: python scripts/fetch_and_clean.py
-
-      - name: Update official World Bank WLD aggregates
-        run: python scripts/world.py
-
-      - name: Fetch daily markets, commodities & frontier-tech news
-        run: python scripts/fetch_markets_and_news.py
-
-      - name: Generate AI executive briefing
-        continue-on-error: true
-        timeout-minutes: 3
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/ai_agent_pipeline.py
-
-      - name: Export interactive web portal data
-        run: python scripts/export_web_data.py
-
-      - name: Build machine-readable agent endpoints
-        run: python scripts/build_agent_endpoints.py
-
-      - name: Verify published data and acceptance checks
-        run: python scripts/check_portal.py
-
-      - name: Commit and push updated data
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install scientific dependencies
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "Econ-Bot"
-          git add data/ docs/data/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update global economics, WLD aggregates, markets & news"
-          git push origin main
+          python -m pip install pandas pyarrow requests yfinance feedparser statsmodels==0.14.6
+          python -m pip check
+          python --version
+
+      - name: Verify baseline scientific data
+        run: |
+          set -euo pipefail
+
+          python scripts/fetch_and_clean.py --check-existing
+          python scripts/fetch_and_clean.py --self-test
+          python scripts/export_web_data.py --self-test
+
+      - name: Automated World Bank acquisition
+        if: ${{ github.event_name == 'schedule' || inputs.refresh == true }}
+        run: |
+          set -euo pipefail
+          python scripts/fetch_and_clean.py
+
+      - name: Validate official world aggregates
+        run: |
+          set -euo pipefail
+          python scripts/world.py --check-existing
+          python scripts/world.py --self-test
+
+      - name: Refresh official world aggregates
+        if: ${{ github.event_name == 'schedule' || inputs.refresh == true }}
+        run: |
+          set -euo pipefail
+          python scripts/world.py
+          python scripts/world.py --check-existing
+
+      - name: Generate scientific economic briefing
+        run: |
+          set -euo pipefail
+          python scripts/generate_briefing.py
+
+      - name: Generate interactive portal dataset
+        run: |
+          set -euo pipefail
+
+          python scripts/export_web_data.py
+          python scripts/export_web_data.py --verify-existing
+
+      - name: Run zero-cost Economist engine
+        run: |
+          set -euo pipefail
+
+          python scripts/ai_agent_pipeline.py --self-test
+          python scripts/ai_agent_pipeline.py
+          python scripts/ai_agent_pipeline.py --verify-existing
+
+      - name: Update international provider registry
+        run: |
+          set -euo pipefail
+
+          python scripts/fetch_markets_and_news.py --registry-self-test
+          python scripts/fetch_markets_and_news.py --registry-only
+
+      - name: Generate scientific research intelligence
+        run: |
+          set -euo pipefail
+          python scripts/build_research_intelligence.py --self-test
+          python scripts/build_research_intelligence.py
+          python scripts/build_research_intelligence.py --verify-existing
+
+      - name: Generate institutional econometric intelligence
+        run: |
+          python scripts/build_econometric_intelligence.py --self-test
+          python scripts/build_econometric_intelligence.py
+          python scripts/build_econometric_intelligence.py --verify-existing
+
+      - name: Audit scientific data and model robustness
+        run: |
+          python scripts/audit_economic_quality.py --self-test
+          python scripts/audit_economic_quality.py --write
+          python scripts/audit_economic_quality.py --verify-existing
+
+      - name: Qualify scientific publication evidence
+        run: |
+          python scripts/build_scientific_publication.py --self-test
+          python scripts/build_scientific_publication.py
+          python scripts/build_scientific_publication.py --verify-existing
+
+      - name: Refresh qualified supplementary WDI data
+        run: |
+          python scripts/fetch_extended_wdi.py --self-test
+          python scripts/qualify_extended_wdi.py --auto
+          python scripts/qualify_extended_wdi.py --verify-existing
+
+      - name: Generate validated agent interfaces
+        run: |
+          set -euo pipefail
+          python scripts/build_agent_endpoints.py --self-test
+          python scripts/build_agent_endpoints.py
+          python scripts/build_agent_endpoints.py --verify-existing
+
+      - name: Run existing portal acceptance checks
+        run: |
+          set -euo pipefail
+          python scripts/check_portal.py
+
+      - name: Verify permitted output files
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import subprocess
+          import hashlib
+          import json
+
+          allowed = {
+              "data/clean_indicators.parquet",
+              "data/audit_log.json",
+              "data/daily_briefing.json",
+              "docs/data/portal_data.json",
+              "docs/data/provider_register.json",
+              "docs/data/ai_insights.json",
+              "docs/data/world.json",
+              "docs/api/state.json",
+              "docs/llms.txt",
+              "docs/data/research_intelligence.json",
+              "data/scientific_quality_report.json",
+              "docs/data/econometric_intelligence.json",
+              "docs/data/scientific_quality.json",
+              "docs/data/wdi_extended.json"
+          }
+
+          tracked_changes = subprocess.check_output([
+              "git", "diff", "--name-only", "-z", "HEAD"
+          ])
+
+          untracked_changes = subprocess.check_output([
+              "git", "ls-files", "--others",
+              "--exclude-standard", "-z"
+          ])
+
+          changed = {
+              item.decode("utf-8")
+              for item in (
+                  tracked_changes.split(b"\0") +
+                  untracked_changes.split(b"\0")
+              )
+              if item
+          }
+
+          unexpected = changed - allowed
+
+          if unexpected:
+              raise SystemExit(
+                  "Unexpected writes: " +
+                  ", ".join(sorted(unexpected))
+              )
+
+          def reject_constant(value):
+              raise ValueError("Invalid JSON: " + value)
+
+          for name in sorted(allowed):
+              path = Path(name)
+
+              if not path.is_file() or path.is_symlink():
+                  raise SystemExit("Invalid output: " + name)
+
+              if not 0 < path.stat().st_size <= 50_000_000:
+                  raise SystemExit("Invalid output size: " + name)
+
+              if path.suffix == ".json":
+                  json.loads(
+                      path.read_text(encoding="utf-8"),
+                      parse_constant=reject_constant
+                  )
+
+              sha = hashlib.sha256(path.read_bytes()).hexdigest()
+
+              print("PASS:", name, sha)
+
+          print("PASS: Output allowlist")
+          print("PASS: JSON integrity")
+          print("PASS: No unintended source modifications")
+          PYTHON
+
+      - name: Scientific acceptance report
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import json
+          import os
+
+          economist = json.loads(
+              Path("docs/data/ai_insights.json")
+              .read_text(encoding="utf-8")
+          )
+
+          coverage = economist["coverage"]
+
+          if economist.get("paid_api_calls") != 0:
+              raise SystemExit("Paid API calls detected")
+
+          if not economist["data_quality"]["integrity_verified"]:
+              raise SystemExit("Integrity verification failed")
+
+          lines = [
+              "# Global Economic Intelligence",
+              "",
+              "## Scientific refresh rehearsal passed",
+              "",
+              f"- Records: {coverage['records']:,}",
+              f"- Economies: {coverage['economies']}",
+              f"- Indicators: {coverage['indicators']}",
+              "- Economist paid API calls: 0",
+              "- Repository write permissions: disabled",
+              "- Website deployment: disabled",
+              "- Production snapshot: unchanged"
+          ]
+
+          report = "\n".join(lines)
+
+          print(report)
+
+          if os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(
+                  os.environ["GITHUB_STEP_SUMMARY"],
+                  "a",
+                  encoding="utf-8"
+              ) as handle:
+                  handle.write(report + "\n")
+          PYTHON
+
+      - name: Prepare controlled release manifest
+        if: >-
+          ${{
+            github.ref == 'refs/heads/main' &&
+            vars.GEI_ENABLE_PUBLISH == 'true' &&
+            (
+              github.event_name == 'schedule' ||
+              inputs.publish == true
+            )
+          }}
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import hashlib
+          import json
+          import subprocess
+          import os
+
+          allowed = [
+              "data/clean_indicators.parquet",
+              "data/audit_log.json",
+              "data/daily_briefing.json",
+              "docs/data/portal_data.json",
+              "docs/data/provider_register.json",
+              "docs/data/ai_insights.json",
+              "docs/data/world.json",
+              "docs/api/state.json",
+              "docs/llms.txt",
+              "docs/data/research_intelligence.json",
+              "data/scientific_quality_report.json",
+              "docs/data/econometric_intelligence.json",
+              "docs/data/scientific_quality.json",
+              "docs/data/wdi_extended.json"
+          ]
+
+          manifest = {
+              "source_commit": os.environ["GITHUB_SHA"],
+              "files": {}
+          }
+
+          for name in allowed:
+              path = Path(name)
+
+              if not path.is_file() or path.is_symlink():
+                  raise SystemExit("Invalid release file: " + name)
+
+              content = path.read_bytes()
+
+              if not 0 < len(content) <= 50_000_000:
+                  raise SystemExit("Invalid file size: " + name)
+
+              manifest["files"][name] = {
+                  "sha256": hashlib.sha256(content).hexdigest(),
+                  "bytes": len(content)
+              }
+
+          tracked = {
+              name.decode("utf-8")
+              for name in subprocess.check_output([
+                  "git", "ls-files", "-z", "docs"
+              ]).split(b"\0")
+              if name
+          }
+
+          for path in Path("docs").rglob("*"):
+              if path.is_symlink():
+                  raise SystemExit(
+                      "Symbolic link in publication tree: " + str(path)
+                  )
+
+              if path.is_file() and path.as_posix() not in tracked:
+                  raise SystemExit(
+                      "Untracked website asset: " + str(path)
+                  )
+
+          manifest["website_files"] = {}
+
+          for name in sorted(tracked):
+              path = Path(name)
+
+              if not path.is_file():
+                  raise SystemExit("Missing website asset: " + name)
+
+              if any(
+                  part.startswith(".") and part != ".nojekyll"
+                  for part in path.parts
+              ):
+                  raise SystemExit(
+                      "Hidden website asset requires review: " + name
+                  )
+
+              content = path.read_bytes()
+
+              manifest["website_files"][name] = (
+                  hashlib.sha256(content).hexdigest()
+              )
+
+          Path("gei-release-manifest.json").write_text(
+              json.dumps(manifest, indent=2),
+              encoding="utf-8"
+          )
+
+          print("PASS: Release manifest generated")
+          print("PASS: Publication file allowlist")
+          print("PASS: No untracked website assets")
+          PYTHON
+
+      - name: Upload validated repository snapshot
+        if: >-
+          ${{
+            github.ref == 'refs/heads/main' &&
+            vars.GEI_ENABLE_PUBLISH == 'true' &&
+            (
+              github.event_name == 'schedule' ||
+              inputs.publish == true
+            )
+          }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # resolved from v4
+        with:
+          name: gei-validated-snapshot
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            gei-release-manifest.json
+            data/clean_indicators.parquet
+            data/audit_log.json
+            data/daily_briefing.json
+            docs/data/portal_data.json
+            docs/data/provider_register.json
+            docs/data/ai_insights.json
+            docs/data/world.json
+            docs/api/state.json
+            docs/llms.txt
+            docs/data/research_intelligence.json
+            data/scientific_quality_report.json
+            docs/data/econometric_intelligence.json
+            docs/data/scientific_quality.json
+            docs/data/wdi_extended.json
+
+      - name: Upload validated website
+        if: >-
+          ${{
+            github.ref == 'refs/heads/main' &&
+            vars.GEI_ENABLE_PUBLISH == 'true' &&
+            (
+              github.event_name == 'schedule' ||
+              inputs.publish == true
+            )
+          }}
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # resolved from v4
+        with:
+          path: docs
+
+  persist-snapshot:
+
+    needs: scientific-refresh
+
+    if: >-
+      ${{
+        github.ref == 'refs/heads/main' &&
+        vars.GEI_ENABLE_PUBLISH == 'true' &&
+        (
+          github.event_name == 'schedule' ||
+          inputs.publish == true
+        )
+      }}
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+
+    outputs:
+      release_sha: ${{ steps.persist.outputs.release_sha }}
+
+    steps:
+
+      - name: Checkout originating revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Retrieve validated snapshot
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # resolved from v4
+        with:
+          name: gei-validated-snapshot
+          path: .
+
+      - name: Require approved scientific presentation
+        env:
+          GEI_ENABLE_QUALIFIED_ANALYTICS: ${{ vars.GEI_ENABLE_QUALIFIED_ANALYTICS }}
+        run: |
+          if [ "$GEI_ENABLE_QUALIFIED_ANALYTICS" != "true" ]; then
+            echo "Scientific presentation approval is required."
+            exit 1
+          fi
+
+      - name: Verify release manifest
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import hashlib
+          import json
+          import subprocess
+          import os
+
+          manifest = json.loads(
+              Path("gei-release-manifest.json").read_text()
+          )
+
+          if manifest["source_commit"] != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Release originating commit mismatch")
+
+          allowed = {
+              "data/clean_indicators.parquet",
+              "data/audit_log.json",
+              "data/daily_briefing.json",
+              "docs/data/portal_data.json",
+              "docs/data/provider_register.json",
+              "docs/data/ai_insights.json",
+              "docs/data/world.json",
+              "docs/api/state.json",
+              "docs/llms.txt",
+              "docs/data/research_intelligence.json",
+              "data/scientific_quality_report.json",
+              "docs/data/econometric_intelligence.json",
+              "docs/data/scientific_quality.json",
+              "docs/data/wdi_extended.json"
+          }
+
+          if set(manifest["files"]) != allowed:
+              raise SystemExit("Release allowlist mismatch")
+
+          tracked_docs = {
+              item.decode("utf-8")
+              for item in subprocess.check_output([
+                  "git", "ls-files", "-z", "docs"
+              ]).split(b"\0")
+              if item
+          }
+
+          if set(manifest["website_files"]) != tracked_docs:
+              raise SystemExit("Website inventory mismatch")
+
+          for name, metadata in manifest["files"].items():
+              path = Path(name)
+
+              if not path.is_file() or path.is_symlink():
+                  raise SystemExit("Invalid release file: " + name)
+
+              raw = path.read_bytes()
+
+              if hashlib.sha256(raw).hexdigest() != metadata["sha256"]:
+                  raise SystemExit("Release checksum mismatch: " + name)
+
+              if len(raw) != metadata["bytes"]:
+                  raise SystemExit("Release size mismatch: " + name)
+
+          for name, expected in manifest["website_files"].items():
+              path = Path(name)
+
+              if not path.is_file() or path.is_symlink():
+                  raise SystemExit("Invalid website asset: " + name)
+
+              if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                  raise SystemExit("Website checksum mismatch: " + name)
+
+          subprocess.run(
+              ["git", "add", "--", *sorted(allowed)],
+              check=True
+          )
+
+          staged = set(subprocess.check_output([
+              "git", "diff", "--cached", "--name-only"
+          ], text=True).splitlines())
+
+          if staged - allowed:
+              raise SystemExit("Unexpected staged files")
+
+          print("PASS: All release checksums")
+          print("PASS: Only approved datasets staged")
+          PYTHON
+
+      - name: Persist validated snapshot
+        id: persist
+        run: |
+          set -euo pipefail
+
+          REMOTE_SHA="$(git ls-remote origin refs/heads/main | cut -f1)"
+
+          if [ "$REMOTE_SHA" != "$GITHUB_SHA" ]; then
+            echo "STOP: Main changed during the scientific build."
+            exit 1
+          fi
+
+          git config user.name "GEI Scientific Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git diff --cached --quiet; then
+            git commit -m "GEI: validated economic snapshot"
+            git push origin HEAD:refs/heads/main
+          fi
+
+          echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy-pages:
+
+    needs:
+      - scientific-refresh
+      - persist-snapshot
+
+    if: >-
+      ${{
+        github.ref == 'refs/heads/main' &&
+        vars.GEI_ENABLE_PUBLISH == 'true'
+      }}
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Confirm release is still current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ needs.persist-snapshot.outputs.release_sha }}
+        run: |
+          set -euo pipefail
+
+          CURRENT_SHA="$(gh api \
+            "repos/$GITHUB_REPOSITORY/git/ref/heads/main" \
+            --jq '.object.sha')"
+
+          if [ "$CURRENT_SHA" != "$RELEASE_SHA" ]; then
+            echo "STOP: A newer repository revision exists."
+            exit 1
+          fi
+
+      - name: Deploy validated GitHub Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # resolved from v4

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description"
+content="Global Economic Intelligence research, economic data, country comparisons and scientific evidence.">
+<title>Global Economic Intelligence | Research and Evidence</title>
+<link rel="stylesheet" href="gei-research.css">
+<script src="gei-research.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div>
+<a href="index.html" class="back">← Global Economic Intelligence</a>
+<h1>Global Economic Research</h1>
+<p>Explore international economic data, methods and evidence.</p>
+</div>
+<a href="api/state.json">Machine-readable API</a>
+</header>
+
+<main>
+<section class="metrics" aria-label="Economic data coverage">
+<article><span>Economies</span><strong id="economies">Loading</strong></article>
+<article><span>Public indicators</span><strong id="indicators">Loading</strong></article>
+<article><span>Observations</span><strong id="observations">Loading</strong></article>
+<article><span>JEL categories</span><strong>20</strong></article>
+</section>
+
+<p id="status" role="status" aria-live="polite">Loading validated data…</p>
+
+<section class="panel">
+<h2>Economic data explorer</h2>
+
+<div class="controls">
+<label>Economics discipline
+<select id="domain"></select></label>
+
+<label>Economic indicator
+<select id="indicator"></select></label>
+
+<label>Economy
+<select id="country"></select></label>
+
+<label>Comparison economy
+<select id="comparison"></select></label>
+</div>
+
+<div id="source"></div>
+<p id="warning" class="warning"></p>
+
+<div class="result" aria-live="polite" id="result"></div>
+
+<canvas id="chart" width="1000" height="300"
+aria-label="Economic time series comparison">
+Historical values are provided in the table below.
+</canvas>
+
+<div class="actions">
+<button id="download" type="button">Download CSV</button>
+<button id="briefButton" type="button">Generate evidence brief</button>
+</div>
+
+<pre id="brief" aria-live="polite"></pre>
+
+<details>
+<summary>Historical observations</summary>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Year</th><th id="countryTitle">Economy</th>
+<th id="comparisonTitle">Comparison</th></tr></thead>
+<tbody id="history"></tbody>
+</table>
+</div>
+</details>
+</section>
+
+<section class="panel">
+<h2>Scientific evidence and econometric safeguards</h2>
+<div id="scientific"></div>
+<ul>
+<li>Statistical associations do not establish causation.</li>
+<li>Experimental forecasts are not official projections.</li>
+<li>Missing observations are not treated as zero.</li>
+<li>Different national poverty definitions may not be comparable.</li>
+</ul>
+
+<div class="links">
+<a href="data/research_intelligence.json">Research intelligence</a>
+<a href="data/econometric_intelligence.json">Econometric results</a>
+<a href="data/scientific_quality.json">Scientific robustness report</a>
+<a href="data/wdi_extended.json">Supplementary data and licenses</a>
+<a href="data/provider_register.json">Provider register</a>
+</div>
+</section>
+
+<section class="panel">
+<h2>JEL disciplinary coverage</h2>
+<p>The classification covers all principal economics disciplines.
+Available indicators are mapped selectively; unsupported domains are
+identified rather than populated with fabricated data.</p>
+
+<div id="jelCoverage" class="jel-grid"></div>
+</section>
+
+<section class="panel">
+<h2>International research sources</h2>
+<div class="links">
+<a href="https://data.worldbank.org/">World Bank</a>
+<a href="https://data.imf.org/">International Monetary Fund</a>
+<a href="https://ilostat.ilo.org/">ILOSTAT</a>
+<a href="https://www.fao.org/faostat/">FAOSTAT</a>
+<a href="https://data.oecd.org/">OECD</a>
+<a href="https://data.un.org/">United Nations</a>
+<a href="https://www.aeaweb.org/econlit/jelCodes.php">Official JEL classification</a>
+<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB reference exchange rates</a>
+</div>
+</section>
+</main>
+
+<footer>
+Global Economic Intelligence · Research, policy and practice.
+<br>
+Independent research platform. No institutional endorsement implied.
+</footer>
+</body>
+</html>

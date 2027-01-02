@@ -1,53 +1,60 @@
-name: 10-Minute Shock News, Markets & High-Frequency Macro Sync
+name: Global Markets and News Quality Rehearsal
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: gei-data-refresh
   cancel-in-progress: false
 
-jobs:
-  fast-refresh:
-    timeout-minutes: 10
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh auth setup-git
-          git clone --branch main --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" .
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_INPUT: "1"
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+jobs:
+  market-quality-rehearsal:
+
+    if: ${{ github.event.repository.private == false }}
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
 
-      - name: Install lightweight dependencies
-        run: pip install requests yfinance feedparser
-
-      - name: Refresh markets, commodities, crypto & shock/conflict wire
-        run: python scripts/fetch_markets_and_news.py
-
-      - name: Refresh high-frequency FRED macro indicators
-        continue-on-error: true
-        run: python scripts/fetch_fred_highfreq.py
-
-      - name: Refresh agent endpoints (llms.txt & api/state.json)
-        run: python scripts/build_agent_endpoints.py
-
-      - name: Commit and push updated snapshot
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install required dependencies
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "Econ-Bot"
-          git add docs/data/markets_news.json docs/data/highfreq_macro.json docs/data/provider_register.json docs/api/state.json docs/llms.txt
-          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-sync: 10-min markets, shock news & high-frequency macro"
-          git push origin main
+          python -m pip install pandas pyarrow requests yfinance feedparser
+          python -m pip check
+
+      - name: Verify provider classifications
+        run: |
+          python scripts/fetch_markets_and_news.py --registry-self-test
+          python scripts/fetch_markets_and_news.py --registry-preview
+
+      - name: Verify economic intelligence interfaces
+        run: |
+          python scripts/build_agent_endpoints.py --self-test
+          python scripts/build_agent_endpoints.py --verify-existing
+
+      - name: Confirm read-only operation
+        run: |
+          git diff --exit-code
+          echo "PASS: No tracked files modified."
+          echo "Market acquisition is pending data-source qualification."
+          echo "No production deployment."

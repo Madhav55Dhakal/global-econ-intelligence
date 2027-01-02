@@ -1,23 +1,105 @@
 {
-  "generated_npt": "2027-01-02 07:55 NPT",
-  "mode": "Deterministic Verified Mode (Local)",
-  "executive_brief": "Global macroeconomic aggregates, 217 reporting economies across 50 World Bank indicators, and global market benchmarks are synchronized. Automated Gemini synthesis runs in GitHub Actions whenever GEMINI_API_KEY is configured in repository secrets.",
-  "risk_alerts": [
+  "schema_version": "2.0",
+  "mode": "Deterministic Verified Economist",
+  "generated_npt": "2027-01-02 12:31 NPT",
+  "source_updated_utc": "2027-01-02 06:40:56 UTC",
+  "executive_brief": "Real GDP Growth (Annual %): unweighted median 3.52 % in 2025, among 198 reporting economies (World Bank WDI: NY.GDP.MKTP.KD.ZG). Inflation, Consumer Prices (Annual %): unweighted median 3.17 % in 2025, among 169 reporting economies (World Bank WDI: FP.CPI.TOTL.ZG). Unemployment Rate (% of Labor Force): unweighted median 5.08 % in 2025, among 182 reporting economies (World Bank WDI: SL.UEM.TOTL.ZS).",
+  "south_asia_pulse": "Real GDP growth (%), 2025: Nepal 4.43; India 7.82. Consumer price inflation (%), 2016: Nepal 8.79; India 4.95. Unemployment rate (%), 2025: Nepal 10.46; India 4.22. Remittance inflows (% of GDP), 2025: Nepal 32.31; India 3.86. GDP per capita (current US$), 2025: Nepal 1,535.88; India 2,670.30.",
+  "risk_alerts": [],
+  "risk_assessment": {
+    "status": "not_assessed",
+    "reason": "Formal risk classifications require validated risk models and thresholds."
+  },
+  "coverage": {
+    "records": 92126,
+    "economies": 217,
+    "indicators": 50,
+    "domains": 8
+  },
+  "comparisons": [
     {
-      "level": "High",
-      "topic": "Energy & Monetary Policy",
-      "summary": "Track crude oil, natural gas, and sovereign bond yields alongside central bank policy rate trajectories."
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "label": "Real GDP growth (%)",
+      "year": 2025,
+      "values": {
+        "NPL": 4.43073194983359,
+        "IND": 7.81882437165595
+      },
+      "source": "World Bank World Development Indicators",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+      "method": "Latest common historical observation year"
     },
     {
-      "level": "Medium",
-      "topic": "Cyber & NIST PQC Transition",
-      "summary": "Monitor enterprise and banking migration toward NIST FIPS 203, 204, and 205 post-quantum standards."
+      "indicator": "FP.CPI.TOTL.ZG",
+      "label": "Consumer price inflation (%)",
+      "year": 2016,
+      "values": {
+        "NPL": 8.7903433200464,
+        "IND": 4.94821634062134
+      },
+      "source": "World Bank World Development Indicators",
+      "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+      "method": "Latest common historical observation year"
     },
     {
-      "level": "Medium",
-      "topic": "South Asia & Digital Value",
-      "summary": "Watch remittance inflows, inflation dynamics, digital public infrastructure, and agricultural productivity in Nepal and India."
+      "indicator": "SL.UEM.TOTL.ZS",
+      "label": "Unemployment rate (%)",
+      "year": 2025,
+      "values": {
+        "NPL": 10.465,
+        "IND": 4.219
+      },
+      "source": "World Bank World Development Indicators",
+      "source_url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
+      "method": "Latest common historical observation year"
+    },
+    {
+      "indicator": "BX.TRF.PWKR.DT.GD.ZS",
+      "label": "Remittance inflows (% of GDP)",
+      "year": 2025,
+      "values": {
+        "NPL": 32.3122082502615,
+        "IND": 3.85553890578974
+      },
+      "source": "World Bank World Development Indicators",
+      "source_url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
+      "method": "Latest common historical observation year"
+    },
+    {
+      "indicator": "NY.GDP.PCAP.CD",
+      "label": "GDP per capita (current US$)",
+      "year": 2025,
+      "values": {
+        "NPL": 1535.87781246307,
+        "IND": 2670.30209540351
+      },
+      "source": "World Bank World Development Indicators",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+      "method": "Latest common historical observation year"
     }
   ],
-  "south_asia_pulse": "Nepal and India remain focal points for remittance resilience, digital payment adoption, and structural value creation across services and agriculture."
+  "provenance": {
+    "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+    "source": "World Bank WDI",
+    "source_url": "https://data.worldbank.org/",
+    "validated_upstream": true
+  },
+  "methodology": {
+    "analysis_type": "descriptive statistical synthesis",
+    "global_summary": "Uses independently validated briefing statistics.",
+    "country_comparisons": "Same indicator and same observation year.",
+    "missing_data": "Never replaces missing observations with zero.",
+    "causality": "No causal inference performed.",
+    "forecasts": "No forecasts generated.",
+    "market_data": "Excluded pending independent source qualification.",
+    "imf_data": "Excluded pending observation-status qualification."
+  },
+  "data_quality": {
+    "integrity_verified": true,
+    "historical_data": true,
+    "economic_release_lags_apply": true,
+    "language_model_used": false
+  },
+  "paid_api_calls": 0,
+  "network_requests": 0
 }

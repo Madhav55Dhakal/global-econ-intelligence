@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .env
 *.tmp
+
+# Supplementary raw data pending full redistribution clearance
+/data/wdi_extended.json

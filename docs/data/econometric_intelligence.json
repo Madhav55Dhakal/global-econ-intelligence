@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0",
+  "summary": {
+    "models_attempted": 4,
+    "models_estimated": 4,
+    "models_withheld": 0,
+    "cross_section_models": 2,
+    "panel_models": 2
+  },
+  "models": [
+    {
+      "id": "digital_development_cross_section",
+      "name": "Digital development and income",
+      "jel": [
+        "O",
+        "L",
+        "I"
+      ],
+      "model_type": "cross_section",
+      "indicator_mapping": {
+        "y": "NY.GDP.PCAP.PP.CD",
+        "internet": "IT.NET.USER.ZS",
+        "tertiary": "SE.TER.ENRR",
+        "unemployment": "SL.UEM.TOTL.ZS"
+      },
+      "natural_log_variables": [
+        "y"
+      ],
+      "status": "estimated_exploratory_model",
+      "results": {
+        "observations": 111,
+        "economies": 111,
+        "first_year": 2024,
+        "last_year": 2024,
+        "r_squared": 0.7759094069982895,
+        "adjusted_r_squared": 0.7696264931758117,
+        "design_matrix_rank": 4,
+        "condition_number": 459.0209241773283,
+        "residual_degrees_of_freedom": 107.0,
+        "covariance_estimator": "HC3 heteroskedasticity-robust",
+        "country_fixed_effects": false,
+        "year_fixed_effects": false,
+        "coefficients": [
+          {
+            "variable": "internet",
+            "coefficient": 0.0340766163960733,
+            "standard_error": 0.004161986137552161,
+            "p_value_unadjusted": 6.095628670279672e-13,
+            "confidence_interval_95": [
+              0.025825964290088144,
+              0.042327268502058465
+            ]
+          },
+          {
+            "variable": "tertiary",
+            "coefficient": 0.008043291477375179,
+            "standard_error": 0.002654073884926409,
+            "p_value_unadjusted": 0.003061500254528034,
+            "confidence_interval_95": [
+              0.002781899544679476,
+              0.013304683410070881
+            ]
+          },
+          {
+            "variable": "unemployment",
+            "coefficient": -0.004187317825515557,
+            "standard_error": 0.011284260317698094,
+            "p_value_unadjusted": 0.7113146399048764,
+            "confidence_interval_95": [
+              -0.026557047824053718,
+              0.0181824121730226
+            ]
+          }
+        ],
+        "warnings": [
+          "Exploratory associations, not identified causal effects.",
+          "Complete-case sample may introduce selection bias.",
+          "P-values have not been corrected for multiple testing."
+        ],
+        "causal_inference": false,
+        "matched_observations_before_sample_selection": 1268
+      }
+    },
+    {
+      "id": "agricultural_productivity_cross_section",
+      "name": "Agricultural productivity and infrastructure",
+      "jel": [
+        "Q",
+        "O"
+      ],
+      "model_type": "cross_section",
+      "indicator_mapping": {
+        "y": "AG.YLD.CREL.KG",
+        "agriculture_land": "AG.LND.AGRI.ZS",
+        "electricity": "EG.ELC.ACCS.ZS",
+        "internet": "IT.NET.USER.ZS"
+      },
+      "natural_log_variables": [
+        "y"
+      ],
+      "status": "estimated_exploratory_model",
+      "results": {
+        "observations": 162,
+        "economies": 162,
+        "first_year": 2024,
+        "last_year": 2024,
+        "r_squared": 0.33120154783556954,
+        "adjusted_r_squared": 0.3185028430476372,
+        "design_matrix_rank": 4,
+        "condition_number": 604.3452619670669,
+        "residual_degrees_of_freedom": 158.0,
+        "covariance_estimator": "HC3 heteroskedasticity-robust",
+        "country_fixed_effects": false,
+        "year_fixed_effects": false,
+        "coefficients": [
+          {
+            "variable": "agriculture_land",
+            "coefficient": -0.002750343511878528,
+            "standard_error": 0.0026331094033559444,
+            "p_value_unadjusted": 0.2978388901060369,
+            "confidence_interval_95": [
+              -0.0079509770210305,
+              0.002450289997273444
+            ]
+          },
+          {
+            "variable": "electricity",
+            "coefficient": 0.012174964278906028,
+            "standard_error": 0.004737510407720625,
+            "p_value_unadjusted": 0.011096798753339169,
+            "confidence_interval_95": [
+              0.002817945028226028,
+              0.02153198352958603
+            ]
+          },
+          {
+            "variable": "internet",
+            "coefficient": 0.00839986327093549,
+            "standard_error": 0.003957095809467554,
+            "p_value_unadjusted": 0.03533446072230073,
+            "confidence_interval_95": [
+              0.0005842347066939164,
+              0.016215491835177065
+            ]
+          }
+        ],
+        "warnings": [
+          "Exploratory associations, not identified causal effects.",
+          "Complete-case sample may introduce selection bias.",
+          "P-values have not been corrected for multiple testing."
+        ],
+        "causal_inference": false,
+        "matched_observations_before_sample_selection": 1690
+      }
+    },
+    {
+      "id": "growth_panel",
+      "name": "Growth, inflation and remittances",
+      "jel": [
+        "E",
+        "F",
+        "J",
+        "O"
+      ],
+      "model_type": "panel",
+      "indicator_mapping": {
+        "y": "NY.GDP.MKTP.KD.ZG",
+        "remittances": "BX.TRF.PWKR.DT.GD.ZS",
+        "inflation": "FP.CPI.TOTL.ZG",
+        "labor_participation": "SL.TLF.CACT.ZS"
+      },
+      "natural_log_variables": [],
+      "status": "estimated_exploratory_model",
+      "results": {
+        "observations": 1661,
+        "economies": 159,
+        "first_year": 2015,
+        "last_year": 2025,
+        "r_squared": 0.4042034443782224,
+        "adjusted_r_squared": 0.3357808715029209,
+        "design_matrix_rank": 172,
+        "condition_number": 411467.4721217551,
+        "residual_degrees_of_freedom": 1489.0,
+        "covariance_estimator": "Country-clustered robust",
+        "country_fixed_effects": true,
+        "year_fixed_effects": true,
+        "coefficients": [
+          {
+            "variable": "remittances",
+            "coefficient": -0.12832632632358537,
+            "standard_error": 0.07769154446811981,
+            "p_value_unadjusted": 0.10057336738242165,
+            "confidence_interval_95": [
+              -0.2817742799193272,
+              0.025121627272156444
+            ]
+          },
+          {
+            "variable": "inflation",
+            "coefficient": -0.00028766443257436357,
+            "standard_error": 8.14750751406374e-06,
+            "p_value_unadjusted": 7.329033198919125e-77,
+            "confidence_interval_95": [
+              -0.000303756510077753,
+              -0.0002715723550709741
+            ]
+          },
+          {
+            "variable": "labor_participation",
+            "coefficient": -0.03785060114419473,
+            "standard_error": 0.10179343516684619,
+            "p_value_unadjusted": 0.7105121588451367,
+            "confidence_interval_95": [
+              -0.23890200799636416,
+              0.1632008057079747
+            ]
+          }
+        ],
+        "warnings": [
+          "Exploratory associations, not identified causal effects.",
+          "Complete-case sample may introduce selection bias.",
+          "P-values have not been corrected for multiple testing.",
+          "Large design-matrix condition number; investigate scaling and collinearity.",
+          "R-squared includes country and year dummy effects.",
+          "Country-clustered errors do not necessarily address all cross-country dependence."
+        ],
+        "causal_inference": false,
+        "matched_observations_before_sample_selection": 1670
+      }
+    },
+    {
+      "id": "digital_inclusion_panel",
+      "name": "Digital inclusion and human development",
+      "jel": [
+        "O",
+        "I",
+        "L"
+      ],
+      "model_type": "panel",
+      "indicator_mapping": {
+        "y": "IT.NET.USER.ZS",
+        "income": "NY.GDP.PCAP.PP.CD",
+        "tertiary": "SE.TER.ENRR"
+      },
+      "natural_log_variables": [
+        "income"
+      ],
+      "status": "estimated_exploratory_model",
+      "results": {
+        "observations": 1273,
+        "economies": 142,
+        "first_year": 2015,
+        "last_year": 2025,
+        "r_squared": 0.9549621297199998,
+        "adjusted_r_squared": 0.948804136732654,
+        "design_matrix_rank": 154,
+        "condition_number": 14812.004344540874,
+        "residual_degrees_of_freedom": 1119.0,
+        "covariance_estimator": "Country-clustered robust",
+        "country_fixed_effects": true,
+        "year_fixed_effects": true,
+        "coefficients": [
+          {
+            "variable": "income",
+            "coefficient": 6.158204647760551,
+            "standard_error": 3.4082828379172936,
+            "p_value_unadjusted": 0.07292031529388024,
+            "confidence_interval_95": [
+              -0.5797370166898599,
+              12.896146312210963
+            ]
+          },
+          {
+            "variable": "tertiary",
+            "coefficient": -0.07204873266186063,
+            "standard_error": 0.056945811516247245,
+            "p_value_unadjusted": 0.20788093204020994,
+            "confidence_interval_95": [
+              -0.18462670059416086,
+              0.040529235270439626
+            ]
+          }
+        ],
+        "warnings": [
+          "Exploratory associations, not identified causal effects.",
+          "Complete-case sample may introduce selection bias.",
+          "P-values have not been corrected for multiple testing.",
+          "Large design-matrix condition number; investigate scaling and collinearity.",
+          "R-squared includes country and year dummy effects.",
+          "Country-clustered errors do not necessarily address all cross-country dependence."
+        ],
+        "causal_inference": false,
+        "matched_observations_before_sample_selection": 1320
+      }
+    }
+  ],
+  "provenance": {
+    "portal_sha256": "d83d86330d442d6e4c8f8428b519e338cb07774d4224f4cede7143b429560df5",
+    "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+    "data_source": "World Bank WDI",
+    "software": {
+      "numpy": "2.4.4",
+      "pandas": "3.0.2",
+      "scipy": "1.17.1",
+      "statsmodels": "0.14.6"
+    },
+    "paid_api_calls": 0
+  },
+  "limitations": [
+    "No automated causal identification.",
+    "No automatic policy treatment assignment.",
+    "No missing-data imputation.",
+    "No investment recommendations.",
+    "Model estimates require independent substantive review."
+  ]
+}

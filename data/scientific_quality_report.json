@@ -1,0 +1,864 @@
+{
+  "schema_version": "1.0.0",
+  "platform": "Global Economic Intelligence",
+  "report_type": "scientific_quality_assessment",
+  "summary": {
+    "observations": 92126,
+    "economies": 217,
+    "indicators": 50,
+    "flagged_observations": 35,
+    "fiscal_observations_requiring_review": 12,
+    "extreme_inflation_observations": 23,
+    "high_sensitivity_fiscal_years": [
+      2021,
+      2022,
+      2024
+    ],
+    "publication_status": "scientific_review_required"
+  },
+  "screening_policy": {
+    "tax_revenue_percent_gdp": [
+      0,
+      100
+    ],
+    "government_debt_percent_gdp": [
+      0,
+      1000
+    ],
+    "extreme_inflation_threshold_percent": 100,
+    "nature": "Platform-authored screening thresholds. Not universally valid economic bounds.",
+    "automatic_source_deletion": false,
+    "automatic_source_correction": false
+  },
+  "flagged_observations": [
+    {
+      "country_iso3": "ARG",
+      "country_name": "Argentina",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2023,
+      "value": 133.488935594175,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "ARG",
+      "country_name": "Argentina",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2024,
+      "value": 219.883929014578,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "LBN",
+      "country_name": "Lebanon",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2021,
+      "value": 154.756096023393,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "LBN",
+      "country_name": "Lebanon",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2022,
+      "value": 171.205491336641,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "LBN",
+      "country_name": "Lebanon",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2023,
+      "value": 221.341644023365,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SDN",
+      "country_name": "Sudan",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2020,
+      "value": 163.257782355457,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SDN",
+      "country_name": "Sudan",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2021,
+      "value": 359.093040778998,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SDN",
+      "country_name": "Sudan",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2022,
+      "value": 138.80846024176,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SSD",
+      "country_name": "South Sudan",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2016,
+      "value": 379.999585624026,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SSD",
+      "country_name": "South Sudan",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2017,
+      "value": 187.851630279441,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2015,
+      "value": 121.738085297504,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2016,
+      "value": 254.948534781814,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2017,
+      "value": 438.117206802154,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2018,
+      "value": 65374.0820842087,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2019,
+      "value": 19906.0243150965,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2020,
+      "value": 2355.14724271515,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2021,
+      "value": 1588.51314279235,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2022,
+      "value": 186.730872630574,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2023,
+      "value": 337.225516894068,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "VEN",
+      "country_name": "Venezuela, RB",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2025,
+      "value": 252.040194942073,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "ZWE",
+      "country_name": "Zimbabwe",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2019,
+      "value": 255.304990757855,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "ZWE",
+      "country_name": "Zimbabwe",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2020,
+      "value": 557.20181736205,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "ZWE",
+      "country_name": "Zimbabwe",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "year": 2022,
+      "value": 104.705170628667,
+      "unit": "%",
+      "classification": "extreme_inflation",
+      "reason": "Potential genuine economic shock. Assess model influence.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "DOM",
+      "country_name": "Dominican Republic",
+      "indicator_code": "GC.DOD.TOTL.GD.ZS",
+      "year": 2024,
+      "value": -0.238334288371614,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify debt definition, GDP denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.DOD.TOTL.GD.ZS",
+      "year": 2021,
+      "value": 1220628.25016928,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify debt definition, GDP denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.DOD.TOTL.GD.ZS",
+      "year": 2022,
+      "value": 1152868.42993107,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify debt definition, GDP denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.DOD.TOTL.GD.ZS",
+      "year": 2024,
+      "value": 345062.793087949,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify debt definition, GDP denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "year": 2017,
+      "value": 43399.9259529184,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify fiscal coverage, denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "year": 2018,
+      "value": 54660.5266545576,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify fiscal coverage, denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "year": 2019,
+      "value": 49782.0410477652,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify fiscal coverage, denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "year": 2020,
+      "value": 41304.3011821295,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify fiscal coverage, denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "year": 2021,
+      "value": 44287.266421263,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify fiscal coverage, denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "year": 2022,
+      "value": 47327.929224515,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify fiscal coverage, denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "year": 2023,
+      "value": 54485.7221322947,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify fiscal coverage, denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    },
+    {
+      "country_iso3": "SOM",
+      "country_name": "Somalia, Fed. Rep.",
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "year": 2024,
+      "value": 61004.9260029613,
+      "unit": "% of GDP",
+      "classification": "fiscal_ratio_review",
+      "reason": "Verify fiscal coverage, denominator and reporting units.",
+      "source_observation_preserved": true,
+      "confirmed_source_error": false
+    }
+  ],
+  "fiscal_correlation_sensitivity": [
+    {
+      "year": 2015,
+      "original": {
+        "status": "estimated",
+        "economies": 51,
+        "pearson": 0.05956325691450165,
+        "spearman": 0.05366515837104072
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 51,
+        "pearson": 0.05956325691450165,
+        "spearman": 0.05366515837104072
+      },
+      "screened_economies": [],
+      "absolute_pearson_change": 0.0,
+      "interpretation": "limited_sensitivity_to_screen"
+    },
+    {
+      "year": 2016,
+      "original": {
+        "status": "estimated",
+        "economies": 51,
+        "pearson": 0.2768401535378241,
+        "spearman": 0.24615384615384617
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 51,
+        "pearson": 0.2768401535378241,
+        "spearman": 0.24615384615384617
+      },
+      "screened_economies": [],
+      "absolute_pearson_change": 0.0,
+      "interpretation": "limited_sensitivity_to_screen"
+    },
+    {
+      "year": 2017,
+      "original": {
+        "status": "estimated",
+        "economies": 50,
+        "pearson": 0.09509666642954777,
+        "spearman": 0.1345018007202881
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 50,
+        "pearson": 0.09509666642954777,
+        "spearman": 0.1345018007202881
+      },
+      "screened_economies": [],
+      "absolute_pearson_change": 0.0,
+      "interpretation": "limited_sensitivity_to_screen"
+    },
+    {
+      "year": 2018,
+      "original": {
+        "status": "estimated",
+        "economies": 53,
+        "pearson": 0.009496470222031582,
+        "spearman": 0.030640219319464604
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 53,
+        "pearson": 0.009496470222031582,
+        "spearman": 0.030640219319464604
+      },
+      "screened_economies": [],
+      "absolute_pearson_change": 0.0,
+      "interpretation": "limited_sensitivity_to_screen"
+    },
+    {
+      "year": 2019,
+      "original": {
+        "status": "estimated",
+        "economies": 56,
+        "pearson": 0.006279164005262269,
+        "spearman": 0.042173615857826384
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 56,
+        "pearson": 0.006279164005262269,
+        "spearman": 0.042173615857826384
+      },
+      "screened_economies": [],
+      "absolute_pearson_change": 0.0,
+      "interpretation": "limited_sensitivity_to_screen"
+    },
+    {
+      "year": 2020,
+      "original": {
+        "status": "estimated",
+        "economies": 50,
+        "pearson": -0.07654818098434345,
+        "spearman": -0.01234093637454982
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 50,
+        "pearson": -0.07654818098434345,
+        "spearman": -0.01234093637454982
+      },
+      "screened_economies": [],
+      "absolute_pearson_change": 0.0,
+      "interpretation": "limited_sensitivity_to_screen"
+    },
+    {
+      "year": 2021,
+      "original": {
+        "status": "estimated",
+        "economies": 45,
+        "pearson": 0.9999997644652553,
+        "spearman": 0.18221343873517787
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 44,
+        "pearson": 0.15574994558959435,
+        "spearman": 0.12515856236786468
+      },
+      "screened_economies": [
+        "SOM"
+      ],
+      "absolute_pearson_change": 0.844249818875661,
+      "interpretation": "high_sensitivity_withhold_headline"
+    },
+    {
+      "year": 2022,
+      "original": {
+        "status": "estimated",
+        "economies": 44,
+        "pearson": 0.9999997810674344,
+        "spearman": 0.2014094432699084
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 43,
+        "pearson": 0.13684901944121702,
+        "spearman": 0.1443672606463304
+      },
+      "screened_economies": [
+        "SOM"
+      ],
+      "absolute_pearson_change": 0.8631507616262173,
+      "interpretation": "high_sensitivity_withhold_headline"
+    },
+    {
+      "year": 2023,
+      "original": {
+        "status": "estimated",
+        "economies": 40,
+        "pearson": 0.06201706172447988,
+        "spearman": 0.058348968105065666
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 40,
+        "pearson": 0.06201706172447988,
+        "spearman": 0.058348968105065666
+      },
+      "screened_economies": [],
+      "absolute_pearson_change": 0.0,
+      "interpretation": "limited_sensitivity_to_screen"
+    },
+    {
+      "year": 2024,
+      "original": {
+        "status": "estimated",
+        "economies": 36,
+        "pearson": 0.999999713895451,
+        "spearman": 0.10115830115830116
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 34,
+        "pearson": -0.008056120830954746,
+        "spearman": -0.023682200152788387
+      },
+      "screened_economies": [
+        "DOM",
+        "SOM"
+      ],
+      "absolute_pearson_change": 1.0080558347264057,
+      "interpretation": "high_sensitivity_withhold_headline"
+    },
+    {
+      "year": 2025,
+      "original": {
+        "status": "estimated",
+        "economies": 13,
+        "pearson": 0.11978739372217877,
+        "spearman": 0.02197802197802198
+      },
+      "alternative": {
+        "status": "estimated",
+        "economies": 13,
+        "pearson": 0.11978739372217877,
+        "spearman": 0.02197802197802198
+      },
+      "screened_economies": [],
+      "absolute_pearson_change": 0.0,
+      "interpretation": "limited_sensitivity_to_screen"
+    }
+  ],
+  "inflation_model_sensitivity": {
+    "interpretation": "Sensitivity specifications are exploratory. Different samples and nonlinear transformations are not directly equivalent estimands.",
+    "extreme_observations": [
+      {
+        "country": "ARG",
+        "year": 2023,
+        "inflation": 133.488935594175
+      },
+      {
+        "country": "ARG",
+        "year": 2024,
+        "inflation": 219.883929014578
+      },
+      {
+        "country": "LBN",
+        "year": 2021,
+        "inflation": 154.756096023393
+      },
+      {
+        "country": "LBN",
+        "year": 2022,
+        "inflation": 171.205491336641
+      },
+      {
+        "country": "LBN",
+        "year": 2023,
+        "inflation": 221.341644023365
+      },
+      {
+        "country": "SDN",
+        "year": 2020,
+        "inflation": 163.257782355457
+      },
+      {
+        "country": "SDN",
+        "year": 2021,
+        "inflation": 359.093040778998
+      },
+      {
+        "country": "SDN",
+        "year": 2022,
+        "inflation": 138.80846024176
+      },
+      {
+        "country": "VEN",
+        "year": 2015,
+        "inflation": 121.738085297504
+      },
+      {
+        "country": "VEN",
+        "year": 2016,
+        "inflation": 254.948534781814
+      },
+      {
+        "country": "VEN",
+        "year": 2017,
+        "inflation": 438.117206802154
+      },
+      {
+        "country": "VEN",
+        "year": 2018,
+        "inflation": 65374.0820842087
+      },
+      {
+        "country": "VEN",
+        "year": 2019,
+        "inflation": 19906.0243150965
+      },
+      {
+        "country": "VEN",
+        "year": 2020,
+        "inflation": 2355.14724271515
+      },
+      {
+        "country": "VEN",
+        "year": 2021,
+        "inflation": 1588.51314279235
+      },
+      {
+        "country": "VEN",
+        "year": 2022,
+        "inflation": 186.730872630574
+      },
+      {
+        "country": "VEN",
+        "year": 2023,
+        "inflation": 337.225516894068
+      },
+      {
+        "country": "VEN",
+        "year": 2025,
+        "inflation": 252.040194942073
+      },
+      {
+        "country": "ZWE",
+        "year": 2019,
+        "inflation": 255.304990757855
+      },
+      {
+        "country": "ZWE",
+        "year": 2020,
+        "inflation": 557.20181736205
+      },
+      {
+        "country": "ZWE",
+        "year": 2022,
+        "inflation": 104.705170628667
+      }
+    ],
+    "models": [
+      {
+        "status": "estimated_exploratory_model",
+        "specification": "raw_inflation_full_sample",
+        "observations": 1661,
+        "economies": 159,
+        "years": 11,
+        "first_year": 2015,
+        "last_year": 2025,
+        "covariance": "country_cluster_robust",
+        "condition_number": 411467.472121816,
+        "r_squared": 0.4042034443782224,
+        "inflation_term": {
+          "variable": "inflation",
+          "coefficient": -0.00028766443257415215,
+          "standard_error": 8.14750751486594e-06,
+          "p_value_unadjusted": 7.329033300944684e-77,
+          "confidence_interval_95": [
+            -0.000303756510079126,
+            -0.0002715723550691783
+          ]
+        }
+      },
+      {
+        "status": "estimated_exploratory_model",
+        "specification": "asinh_inflation_full_sample",
+        "observations": 1661,
+        "economies": 159,
+        "years": 11,
+        "first_year": 2015,
+        "last_year": 2025,
+        "covariance": "country_cluster_robust",
+        "condition_number": 15243.314575842547,
+        "r_squared": 0.4034606710786999,
+        "inflation_term": {
+          "variable": "inflation_asinh",
+          "coefficient": -0.5733109310620079,
+          "standard_error": 0.32450581039351284,
+          "p_value_unadjusted": 0.07920599186706895,
+          "confidence_interval_95": [
+            -1.2142397847192459,
+            0.06761792259523003
+          ],
+          "marginal_effect_at_5_percent": -0.11243552403235486
+        }
+      },
+      {
+        "status": "estimated_exploratory_model",
+        "specification": "raw_inflation_screened_sample",
+        "observations": 1639,
+        "economies": 158,
+        "years": 11,
+        "first_year": 2015,
+        "last_year": 2025,
+        "covariance": "country_cluster_robust",
+        "condition_number": 15291.366966510692,
+        "r_squared": 0.39644629575512436,
+        "inflation_term": {
+          "variable": "inflation",
+          "coefficient": -0.10743892578736317,
+          "standard_error": 0.03625729264508025,
+          "p_value_unadjusted": 0.003518505397156793,
+          "confidence_interval_95": [
+            -0.17905393730242228,
+            -0.03582391427230405
+          ]
+        }
+      }
+    ]
+  },
+  "publication_policy": [
+    "Preserve original source observations.",
+    "Label flagged values in analytical applications.",
+    "Withhold highly sensitive headline correlations.",
+    "Do not interpret exploratory regression as causal.",
+    "Verify source definitions before correcting observations.",
+    "Do not suppress genuine historical economic shocks."
+  ],
+  "provenance": {
+    "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scipy": "1.17.1",
+    "statsmodels": "0.14.6",
+    "paid_api_calls": 0
+  },
+  "limitations": [
+    "Screening covers three selected indicators.",
+    "Flags do not establish that source data are erroneous.",
+    "Panel models use complete cases.",
+    "P-values are not adjusted for multiple testing.",
+    "Clustered errors do not ensure robustness to all cross-country dependence."
+  ]
+}

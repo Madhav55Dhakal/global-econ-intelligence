@@ -1,29 +1,56 @@
 # Global Economic Intelligence
-> Autonomous economic, financial markets, digital value creation, and frontier-tech intelligence platform created by Madhav Dhakal.
-> Last Updated: 2027-01-02 08:38 NPT
 
-## Machine-Readable Endpoints
-- Full State JSON: https://madhav55dhakal.github.io/global-econ-intelligence/api/state.json
-- Sovereign Indicators (217 economies, 50 series): https://madhav55dhakal.github.io/global-econ-intelligence/data/portal_data.json
-- Markets & News Wire: https://madhav55dhakal.github.io/global-econ-intelligence/data/markets_news.json
-- Economics & Frontier-Tech Atlas: https://madhav55dhakal.github.io/global-econ-intelligence/data/knowledge_atlas.json
+> Research and policy intelligence platform by Madhav Dhakal.
 
-## Official World Aggregates (World Bank WLD)
-- World Nominal GDP: 118618878739043 USD (2025)
-- World Real GDP Growth: 2.94930181793272 % (2025)
-- World Population: 8216360214 People (2025)
-- World Internet Users: 74.1 % of population (2025)
-- World Mobile Subscriptions: 112.6 per 100 people (2025)
+Endpoint generation: 2027-01-02 13:47 NPT
 
-## Key Market Benchmarks
-- Gold Futures (GC=F): 3596.699951171875 (+1.79%)
-- Silver Futures (SI=F): 42.44200134277344 (+5.38%)
-- Copper Futures (HG=F): 5.981500148773193 (+10.11%)
-- WTI Crude Oil (CL=F): 80.87000274658203 (+5.91%)
-- Bitcoin (BTC) (BTC-USD): 47179.05078125 (-4.35%)
-- Ethereum (ETH) (ETH-USD): 1541.3599853515625 (-3.52%)
+## Validated economic coverage
+- Economies and territories: 217
+- Economic indicators: 50
+- Observations: 92126
 
-## Browser WebMCP Tools
-- `get_live_metrics`: Returns current World Bank WLD aggregates and key market benchmarks.
-- `compare_economies`: Compares 2 to 5 economies by ISO3 code on any World Bank indicator.
-- `search_economics_atlas`: Searches the Economics, Digital/AI, Quantum/PQC, and 2050 Encyclopedia.
+## Machine-readable endpoints
+- state_json: https://madhav55dhakal.github.io/global-econ-intelligence/api/state.json
+- portal_data: https://madhav55dhakal.github.io/global-econ-intelligence/data/portal_data.json
+- markets_news: https://madhav55dhakal.github.io/global-econ-intelligence/data/markets_news.json
+- knowledge_atlas: https://madhav55dhakal.github.io/global-econ-intelligence/data/knowledge_atlas.json
+- llms_txt: https://madhav55dhakal.github.io/global-econ-intelligence/llms.txt
+- official_world_aggregates: https://madhav55dhakal.github.io/global-econ-intelligence/data/world.json
+- ai_insights: https://madhav55dhakal.github.io/global-econ-intelligence/data/ai_insights.json
+- provider_register: https://madhav55dhakal.github.io/global-econ-intelligence/data/provider_register.json
+- economics_dictionary: https://madhav55dhakal.github.io/global-econ-intelligence/data/economics_dictionary.json
+- research_intelligence: https://madhav55dhakal.github.io/global-econ-intelligence/data/research_intelligence.json
+- econometric_intelligence: https://madhav55dhakal.github.io/global-econ-intelligence/data/econometric_intelligence.json
+- scientific_quality: https://madhav55dhakal.github.io/global-econ-intelligence/data/scientific_quality.json
+- supplementary_wdi: https://madhav55dhakal.github.io/global-econ-intelligence/data/wdi_extended.json
+- high_frequency_macro: https://madhav55dhakal.github.io/global-econ-intelligence/data/highfreq_macro.json
+
+## Official World Bank global aggregates
+- World Nominal GDP: 118618878739043 USD (observation year 2025; source edition 2026-12-16).
+- World Real GDP Growth: 2.94930181793272 % (observation year 2025; source edition 2026-12-16).
+- World Population: 8216360214 People (observation year 2025; source edition 2026-12-16).
+- World Internet Users: 74.1 % of population (observation year 2025; source edition 2026-12-16).
+- World Mobile Subscriptions: 112.6 per 100 people (observation year 2025; source edition 2026-12-16).
+
+## Provenance
+- Source: World Bank WDI.
+- Dataset SHA-256: e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25
+- Economist mode: Deterministic Verified Economist
+
+## Scientific limitations
+- Observation dates differ from retrieval dates.
+- Official WLD aggregates differ from country subtotals.
+- Missing observations are not zero.
+- Historical comparisons do not establish causality.
+- Market information is not independently qualified.
+- An entry in the provider registry does not imply integration.
+
+## Market information
+- Consult the market endpoint for source-reported quotes.
+- Market records have not been independently qualified.
+
+## Browser tools documented by the existing portal
+- get_live_metrics
+- compare_economies
+- search_economics_atlas
+- Browser tool availability requires runtime verification.

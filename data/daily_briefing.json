@@ -1,18 +1,1589 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "executive_pulse": [
-    "Global economic output shows massive polarization, led by the United States with a GDP of 30,769,700,000,000.00 USD (2025) and China at 19,498,039,388,042.60 USD (2025), contrasted against a global median GDP of 42,451,085,899.51 USD.",
-    "Labor productivity and output per employed person exhibit extreme structural dispersion, peaking in Luxembourg at 262,746.90 USD (2025) while bottoming out in Burundi at 2,456.03 USD (2025) against a global median of 46,256.93 USD.",
-    "Technological and intellectual property generation remains heavily concentrated among top-tier economies, spearheaded by the United States with 195,270,000,000.00 USD in intellectual property receipts (2025)."
+    "Real GDP Growth (Annual %): unweighted median 3.52 % in 2025, among 198 reporting economies (World Bank WDI: NY.GDP.MKTP.KD.ZG).",
+    "Inflation, Consumer Prices (Annual %): unweighted median 3.17 % in 2025, among 169 reporting economies (World Bank WDI: FP.CPI.TOTL.ZG).",
+    "Unemployment Rate (% of Labor Force): unweighted median 5.08 % in 2025, among 182 reporting economies (World Bank WDI: SL.UEM.TOTL.ZS)."
   ],
   "domains": {
-    "Macroeconomics": "Global macroeconomic performance highlights the dominance of the United States with a GDP of 30,769,700,000,000.00 USD (2025) and China with 19,498,039,388,042.60 USD (2025) compared to a global median GDP of 42,451,085,899.51 USD. Real GDP growth recorded a global median of 3.49 %, led by extremes such as Guyana at 19.31 % (2025) and South Sudan at -10.79 % (2015). Meanwhile, consumer price inflation carried a global median of 3.19 %, with severe outliers like Venezuela, RB reaching 252.04 % (2025) and Afghanistan experiencing deflation at -6.60 % (2024).",
-    "Microeconomics & Labor": "Microeconomic labor indicators demonstrate a global median labor force participation rate of 61.50 %, with Qatar reaching a high of 87.01 % (2025) and Sao Tome and Principe recording the lowest at 23.34 % (2025). Labor productivity, measured as GDP per person employed, registered a global median of 46,256.93 USD, anchored by Luxembourg at 262,746.90 USD (2025) and Burundi at the low end with 2,456.03 USD (2025). Unemployment rates showed a global median of 5.16 %, though structural youth unemployment pressures remain acute in nations like Djibouti, which hit 76.77 % (2025).",
-    "International Trade": "International trade openness remains a defining characteristic for micro-states and major financial hubs, with exports of goods and services posting a global median of 36.85 % of GDP and imports at a global median of 43.42 % of GDP. Hong Kong SAR, China leads trade dependence globally, registering exports at 199.93 % of GDP (2025) and imports at 197.01 % of GDP (2025). Conversely, Sudan records the lowest trade integration with exports at 1.10 % of GDP (2025) and imports at 1.28 % of GDP (2025).",
-    "Development & Value Creation": "Economic value creation shows stark structural divides, underscored by a global median manufacturing value added of 9.96 % of GDP and a services value added global median of 58.04 % of GDP. Intellectual property receipts are heavily skewed toward advanced economies, led by the United States at 195,270,000,000.00 USD (2025) down to nominal figures in nations like Sudan with 1.94 USD (2024). Access to electricity achieves a 100.00 % global median baseline across top nations like Albania and Andorra (2024), but lags severely in South Sudan at 5.40 % (2024).",
-    "Agriculture": "Global agricultural output and efficiency metrics reflect considerable geographic variance, featuring a global median agriculture value added of 6.01 % of GDP. Niger leads reliance on the sector at 45.91 % of GDP (2025), whereas San Marino registers just 0.02 % of GDP (2023). Cereal yields maintain a global median of 3,075.05 kg/ha, with Oman achieving an intensive high of 27,671.80 kg/ha (2024) compared to Cabo Verde at 40.30 kg/ha (2024).",
-    "Digital Economy": "The digital and innovation landscape is characterized by deep technological divides, where the global median for internet penetration stands at 81.96 %, reaching full coverage in the United Arab Emirates, Bahrain, and Kuwait (2024-2025) while trailing in South Sudan at 6.67 % (2019). Patent application output is led decisively by China with 1,672,001.00 resident applications (2024), dwarfing the global median of 85.50 counts. Fixed broadband subscriptions register a global median of 14.34 per 100 people, led by Gibraltar at 60.97 per 100 (2022)."
+    "Macroeconomics": "Real GDP Growth (Annual %): unweighted median 3.52 % in 2025, among 198 reporting economies (World Bank WDI: NY.GDP.MKTP.KD.ZG). Inflation, Consumer Prices (Annual %): unweighted median 3.17 % in 2025, among 169 reporting economies (World Bank WDI: FP.CPI.TOTL.ZG). Central Government Debt (% of GDP): unweighted median 53.22 % of GDP in 2024, among 36 reporting economies (World Bank WDI: GC.DOD.TOTL.GD.ZS).",
+    "Microeconomics & Labor": "Unemployment Rate (% of Labor Force): unweighted median 5.08 % in 2025, among 182 reporting economies (World Bank WDI: SL.UEM.TOTL.ZS). Youth Unemployment, Modeled ILO (%): unweighted median 12.83 % in 2025, among 182 reporting economies (World Bank WDI: SL.UEM.1524.ZS). Labor Force Participation Rate (%): unweighted median 61.66 % in 2025, among 182 reporting economies (World Bank WDI: SL.TLF.CACT.ZS).",
+    "International Trade": "Exports of Goods & Services (% of GDP): unweighted median 36.76 % of GDP in 2025, among 162 reporting economies (World Bank WDI: NE.EXP.GNFS.ZS). Imports of Goods & Services (% of GDP): unweighted median 42.56 % of GDP in 2025, among 162 reporting economies (World Bank WDI: NE.IMP.GNFS.ZS). Current Account Balance (% of GDP): unweighted median -1.01 % of GDP in 2025, among 157 reporting economies (World Bank WDI: BN.CAB.XOKA.GD.ZS).",
+    "Development & Value Creation": "GDP per Capita, PPP (Current Intl $): unweighted median 22,087.09 Intl $ in 2025, among 194 reporting economies (World Bank WDI: NY.GDP.PCAP.PP.CD). Services Value Added (% of GDP): unweighted median 57.04 % of GDP in 2025, among 175 reporting economies (World Bank WDI: NV.SRV.TOTL.ZS). Life Expectancy at Birth (Years): unweighted median 74.71 Years in 2024, among 217 reporting economies (World Bank WDI: SP.DYN.LE00.IN).",
+    "Agriculture": "Agriculture Value Added (% of GDP): unweighted median 6.78 % of GDP in 2025, among 174 reporting economies (World Bank WDI: NV.AGR.TOTL.ZS). Cereal Yield (kg per Hectare): unweighted median 3,239.80 kg/ha in 2024, among 176 reporting economies (World Bank WDI: AG.YLD.CREL.KG). Crop Production Index (2014-2016 = 100): unweighted median 106.46 Index in 2024, among 192 reporting economies (World Bank WDI: AG.PRD.CROP.XD).",
+    "Digital Economy": "Internet Users (% of Population): unweighted median 82.44 % in 2024, among 181 reporting economies (World Bank WDI: IT.NET.USER.ZS). Fixed Broadband Subscriptions (per 100 People): unweighted median 21.65 per 100 in 2025, among 142 reporting economies (World Bank WDI: IT.NET.BBND.P2). R&D Expenditure (% of GDP): unweighted median 0.82 % of GDP in 2023, among 85 reporting economies (World Bank WDI: GB.XPD.RSDV.GD.ZS)."
   },
-  "generated_utc": "2027-01-01 09:04:49 UTC",
-  "source": "World Bank (WDI) \u2014 Verified Automated Pipeline"
+  "generated_utc": "2027-01-02 06:41:24 UTC",
+  "source": "World Bank (WDI) - validated data snapshot",
+  "schema_version": "1.1",
+  "generation_method": "deterministic_stats",
+  "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+  "config_sha256": "3571d6cb18d0d65d9f8acdc59f8ce404b613f57b13c3f0676f944c5c0bfe722d",
+  "dataset_fetched_utc": "2027-01-02 06:40:56 UTC",
+  "ingestion_audit_hash_present": true,
+  "paid_api_calls": 0,
+  "coverage": {
+    "records": 92126,
+    "economies": 217,
+    "indicators": 50,
+    "domains": 8
+  },
+  "methodology": {
+    "year_rule": "Latest year with at least 50% of historical reporting economies; otherwise the year with most reporting economies.",
+    "aggregation": "Unweighted cross-sectional statistics; not official world aggregates.",
+    "missing_data": "No imputation; absent observations excluded.",
+    "interpretation": "Descriptive evidence only; no causal or forecasting claims."
+  },
+  "domain_coverage": {
+    "Agriculture & Energy": {
+      "indicators": 5,
+      "observations": 9408,
+      "indicator_codes": [
+        "AG.LND.AGRI.ZS",
+        "AG.PRD.CROP.XD",
+        "AG.YLD.CREL.KG",
+        "EG.ELC.ACCS.ZS",
+        "EG.ELC.RNEW.ZS"
+      ]
+    },
+    "Digital & AI Economy": {
+      "indicators": 6,
+      "observations": 10087,
+      "indicator_codes": [
+        "BX.GSR.CCIS.ZS",
+        "GB.XPD.RSDV.GD.ZS",
+        "IP.PAT.RESD",
+        "IT.CEL.SETS.P2",
+        "IT.NET.BBND.P2",
+        "IT.NET.USER.ZS"
+      ]
+    },
+    "Fiscal, Debt & Finance": {
+      "indicators": 5,
+      "observations": 5746,
+      "indicator_codes": [
+        "FM.LBL.BMNY.ZG",
+        "FR.INR.LEND",
+        "FR.INR.RINR",
+        "GC.DOD.TOTL.GD.ZS",
+        "GC.TAX.TOTL.GD.ZS"
+      ]
+    },
+    "Human Development": {
+      "indicators": 6,
+      "observations": 7322,
+      "indicator_codes": [
+        "SE.ADT.1524.LT.ZS",
+        "SE.ADT.LITR.ZS",
+        "SE.TER.ENRR",
+        "SI.POV.GINI",
+        "SP.DYN.IMRT.IN",
+        "SP.DYN.LE00.IN"
+      ]
+    },
+    "Labor & Remittances": {
+      "indicators": 6,
+      "observations": 11928,
+      "indicator_codes": [
+        "BM.TRF.PWKR.CD.DT",
+        "BX.TRF.PWKR.CD.DT",
+        "BX.TRF.PWKR.DT.GD.ZS",
+        "SL.TLF.CACT.ZS",
+        "SL.UEM.1524.ZS",
+        "SL.UEM.TOTL.ZS"
+      ]
+    },
+    "Macroeconomics & Population": {
+      "indicators": 10,
+      "observations": 22480,
+      "indicator_codes": [
+        "FP.CPI.TOTL.ZG",
+        "NY.GDP.MKTP.CD",
+        "NY.GDP.MKTP.KD",
+        "NY.GDP.MKTP.KD.ZG",
+        "NY.GDP.PCAP.CD",
+        "NY.GDP.PCAP.PP.CD",
+        "NY.GNP.MKTP.CD",
+        "NY.GNP.PCAP.CD",
+        "SP.POP.GROW",
+        "SP.POP.TOTL"
+      ]
+    },
+    "Sector Output": {
+      "indicators": 6,
+      "observations": 12982,
+      "indicator_codes": [
+        "NV.AGR.TOTL.CD",
+        "NV.AGR.TOTL.ZS",
+        "NV.IND.TOTL.CD",
+        "NV.IND.TOTL.ZS",
+        "NV.SRV.TOTL.CD",
+        "NV.SRV.TOTL.ZS"
+      ]
+    },
+    "Trade, Reserves & Capital": {
+      "indicators": 6,
+      "observations": 12173,
+      "indicator_codes": [
+        "BN.CAB.XOKA.GD.ZS",
+        "BX.KLT.DINV.CD.WD",
+        "BX.KLT.DINV.WD.GD.ZS",
+        "FI.RES.TOTL.CD",
+        "NE.EXP.GNFS.ZS",
+        "NE.IMP.GNFS.ZS"
+      ]
+    }
+  },
+  "evidence": {
+    "AG.LND.AGRI.ZS": {
+      "indicator_code": "AG.LND.AGRI.ZS",
+      "name": "Agricultural Land (% of Land Area)",
+      "domain": "Agriculture & Energy",
+      "unit": "%",
+      "year": 2024,
+      "latest_available_year": 2024,
+      "reporting_economies": 208,
+      "historical_reporting_economies": 210,
+      "coverage_rule_met": true,
+      "coverage_percent": 99.05,
+      "median": 37.264276369705954,
+      "q25": 17.6672222300086,
+      "q75": 53.9931458620702,
+      "lowest_observation": {
+        "country_iso3": "SUR",
+        "country_name": "Suriname",
+        "year": 2024,
+        "value": 0.473497798640202
+      },
+      "highest_observation": {
+        "country_iso3": "TUV",
+        "country_name": "Tuvalu",
+        "year": 2024,
+        "value": 100.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS"
+    },
+    "AG.PRD.CROP.XD": {
+      "indicator_code": "AG.PRD.CROP.XD",
+      "name": "Crop Production Index (2014-2016 = 100)",
+      "domain": "Agriculture & Energy",
+      "unit": "Index",
+      "year": 2024,
+      "latest_available_year": 2024,
+      "reporting_economies": 192,
+      "historical_reporting_economies": 195,
+      "coverage_rule_met": true,
+      "coverage_percent": 98.46,
+      "median": 106.46000000000001,
+      "q25": 93.5675,
+      "q75": 122.805,
+      "lowest_observation": {
+        "country_iso3": "GRD",
+        "country_name": "Grenada",
+        "year": 2024,
+        "value": 39.68
+      },
+      "highest_observation": {
+        "country_iso3": "OMN",
+        "country_name": "Oman",
+        "year": 2024,
+        "value": 204.95
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/AG.PRD.CROP.XD"
+    },
+    "AG.YLD.CREL.KG": {
+      "indicator_code": "AG.YLD.CREL.KG",
+      "name": "Cereal Yield (kg per Hectare)",
+      "domain": "Agriculture & Energy",
+      "unit": "kg/ha",
+      "year": 2024,
+      "latest_available_year": 2024,
+      "reporting_economies": 176,
+      "historical_reporting_economies": 180,
+      "coverage_rule_met": true,
+      "coverage_percent": 97.78,
+      "median": 3239.8,
+      "q25": 1681.425,
+      "q75": 4987.0,
+      "lowest_observation": {
+        "country_iso3": "CPV",
+        "country_name": "Cabo Verde",
+        "year": 2024,
+        "value": 40.3
+      },
+      "highest_observation": {
+        "country_iso3": "OMN",
+        "country_name": "Oman",
+        "year": 2024,
+        "value": 27671.8
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/AG.YLD.CREL.KG"
+    },
+    "BM.TRF.PWKR.CD.DT": {
+      "indicator_code": "BM.TRF.PWKR.CD.DT",
+      "name": "Remittance Outflows Paid (Current US$)",
+      "domain": "Labor & Remittances",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 154,
+      "historical_reporting_economies": 190,
+      "coverage_rule_met": true,
+      "coverage_percent": 81.05,
+      "median": 461918670.6764635,
+      "q25": 108432905.78949,
+      "q75": 1865538274.7740276,
+      "lowest_observation": {
+        "country_iso3": "PSE",
+        "country_name": "West Bank and Gaza",
+        "year": 2025,
+        "value": 840342.956103588
+      },
+      "highest_observation": {
+        "country_iso3": "USA",
+        "country_name": "United States",
+        "year": 2025,
+        "value": 106528000000.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/BM.TRF.PWKR.CD.DT"
+    },
+    "BN.CAB.XOKA.GD.ZS": {
+      "indicator_code": "BN.CAB.XOKA.GD.ZS",
+      "name": "Current Account Balance (% of GDP)",
+      "domain": "Trade, Reserves & Capital",
+      "unit": "% of GDP",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 157,
+      "historical_reporting_economies": 193,
+      "coverage_rule_met": true,
+      "coverage_percent": 81.35,
+      "median": -1.01116216316972,
+      "q25": -5.04328394445105,
+      "q75": 3.76972243689338,
+      "lowest_observation": {
+        "country_iso3": "SUR",
+        "country_name": "Suriname",
+        "year": 2025,
+        "value": -52.6883302852754
+      },
+      "highest_observation": {
+        "country_iso3": "MAC",
+        "country_name": "Macao SAR, China",
+        "year": 2025,
+        "value": 39.9254498524045
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS"
+    },
+    "BX.GSR.CCIS.ZS": {
+      "indicator_code": "BX.GSR.CCIS.ZS",
+      "name": "ICT Service Exports (% of Service Exports)",
+      "domain": "Digital & AI Economy",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 151,
+      "historical_reporting_economies": 186,
+      "coverage_rule_met": true,
+      "coverage_percent": 81.18,
+      "median": 6.30732934780748,
+      "q25": 2.1591374367712097,
+      "q75": 12.42925719220695,
+      "lowest_observation": {
+        "country_iso3": "MAC",
+        "country_name": "Macao SAR, China",
+        "year": 2025,
+        "value": 0.0372026291879592
+      },
+      "highest_observation": {
+        "country_iso3": "ISR",
+        "country_name": "Israel",
+        "year": 2025,
+        "value": 64.6326756924189
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/BX.GSR.CCIS.ZS"
+    },
+    "BX.KLT.DINV.CD.WD": {
+      "indicator_code": "BX.KLT.DINV.CD.WD",
+      "name": "FDI Net Inflows (Current US$)",
+      "domain": "Trade, Reserves & Capital",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 200,
+      "historical_reporting_economies": 203,
+      "coverage_rule_met": true,
+      "coverage_percent": 98.52,
+      "median": 933961886.3992624,
+      "q25": 94087398.95045882,
+      "q75": 4964084338.317352,
+      "lowest_observation": {
+        "country_iso3": "HUN",
+        "country_name": "Hungary",
+        "year": 2025,
+        "value": -74657460477.6492
+      },
+      "highest_observation": {
+        "country_iso3": "USA",
+        "country_name": "United States",
+        "year": 2025,
+        "value": 307018000000.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD"
+    },
+    "BX.KLT.DINV.WD.GD.ZS": {
+      "indicator_code": "BX.KLT.DINV.WD.GD.ZS",
+      "name": "FDI Net Inflows (% of GDP)",
+      "domain": "Trade, Reserves & Capital",
+      "unit": "% of GDP",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 194,
+      "historical_reporting_economies": 200,
+      "coverage_rule_met": true,
+      "coverage_percent": 97.0,
+      "median": 2.1919290563229747,
+      "q25": 0.9430831322572625,
+      "q75": 4.25156560033568,
+      "lowest_observation": {
+        "country_iso3": "LUX",
+        "country_name": "Luxembourg",
+        "year": 2025,
+        "value": -32.6792847309028
+      },
+      "highest_observation": {
+        "country_iso3": "CYM",
+        "country_name": "Cayman Islands",
+        "year": 2025,
+        "value": 440.864847117352
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS"
+    },
+    "BX.TRF.PWKR.CD.DT": {
+      "indicator_code": "BX.TRF.PWKR.CD.DT",
+      "name": "Remittance Inflows Received (Current US$)",
+      "domain": "Labor & Remittances",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 151,
+      "historical_reporting_economies": 187,
+      "coverage_rule_met": true,
+      "coverage_percent": 80.75,
+      "median": 1443051827.80288,
+      "q25": 270472891.5916185,
+      "q75": 5330230451.462135,
+      "lowest_observation": {
+        "country_iso3": "PLW",
+        "country_name": "Palau",
+        "year": 2025,
+        "value": 2721000.0
+      },
+      "highest_observation": {
+        "country_iso3": "IND",
+        "country_name": "India",
+        "year": 2025,
+        "value": 150711596171.493
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT"
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+      "indicator_code": "BX.TRF.PWKR.DT.GD.ZS",
+      "name": "Remittance Inflows (% of GDP)",
+      "domain": "Labor & Remittances",
+      "unit": "% of GDP",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 151,
+      "historical_reporting_economies": 187,
+      "coverage_rule_met": true,
+      "coverage_percent": 80.75,
+      "median": 2.16207309167848,
+      "q25": 0.5800624900386665,
+      "q75": 6.863479743030725,
+      "lowest_observation": {
+        "country_iso3": "KWT",
+        "country_name": "Kuwait",
+        "year": 2025,
+        "value": 0.0152218774761316
+      },
+      "highest_observation": {
+        "country_iso3": "TJK",
+        "country_name": "Tajikistan",
+        "year": 2025,
+        "value": 57.6647676849178
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+    },
+    "EG.ELC.ACCS.ZS": {
+      "indicator_code": "EG.ELC.ACCS.ZS",
+      "name": "Access to Electricity (% of Population)",
+      "domain": "Agriculture & Energy",
+      "unit": "%",
+      "year": 2024,
+      "latest_available_year": 2024,
+      "reporting_economies": 215,
+      "historical_reporting_economies": 215,
+      "coverage_rule_met": true,
+      "coverage_percent": 100.0,
+      "median": 100.0,
+      "q25": 89.75,
+      "q75": 100.0,
+      "lowest_observation": {
+        "country_iso3": "SSD",
+        "country_name": "South Sudan",
+        "year": 2024,
+        "value": 5.4
+      },
+      "highest_observation": {
+        "country_iso3": "ABW",
+        "country_name": "Aruba",
+        "year": 2024,
+        "value": 100.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+    },
+    "EG.ELC.RNEW.ZS": {
+      "indicator_code": "EG.ELC.RNEW.ZS",
+      "name": "Renewable Electricity Output (% of Total)",
+      "domain": "Agriculture & Energy",
+      "unit": "%",
+      "year": 2021,
+      "latest_available_year": 2021,
+      "reporting_economies": 204,
+      "historical_reporting_economies": 207,
+      "coverage_rule_met": true,
+      "coverage_percent": 98.55,
+      "median": 22.80122529881815,
+      "q25": 6.342171780444623,
+      "q75": 61.4223918825962,
+      "lowest_observation": {
+        "country_iso3": "COM",
+        "country_name": "Comoros",
+        "year": 2021,
+        "value": 0.0
+      },
+      "highest_observation": {
+        "country_iso3": "BTN",
+        "country_name": "Bhutan",
+        "year": 2021,
+        "value": 100.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/EG.ELC.RNEW.ZS"
+    },
+    "FI.RES.TOTL.CD": {
+      "indicator_code": "FI.RES.TOTL.CD",
+      "name": "Total Reserves Including Gold (US$)",
+      "domain": "Trade, Reserves & Capital",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 138,
+      "historical_reporting_economies": 177,
+      "coverage_rule_met": true,
+      "coverage_percent": 77.97,
+      "median": 14089644644.9466,
+      "q25": 2970728500.79705,
+      "q75": 75566354759.56561,
+      "lowest_observation": {
+        "country_iso3": "STP",
+        "country_name": "Sao Tome and Principe",
+        "year": 2025,
+        "value": 77672546.3045549
+      },
+      "highest_observation": {
+        "country_iso3": "CHN",
+        "country_name": "China",
+        "year": 2025,
+        "value": 3748744952817.94
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD"
+    },
+    "FM.LBL.BMNY.ZG": {
+      "indicator_code": "FM.LBL.BMNY.ZG",
+      "name": "Broad Money Growth (Annual %)",
+      "domain": "Fiscal, Debt & Finance",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 86,
+      "historical_reporting_economies": 157,
+      "coverage_rule_met": true,
+      "coverage_percent": 54.78,
+      "median": 10.575086986832702,
+      "q25": 6.123931831600555,
+      "q75": 15.656173097588251,
+      "lowest_observation": {
+        "country_iso3": "COD",
+        "country_name": "Congo, Dem. Rep.",
+        "year": 2025,
+        "value": -9.63088713070705
+      },
+      "highest_observation": {
+        "country_iso3": "GRD",
+        "country_name": "Grenada",
+        "year": 2025,
+        "value": 1169.17931077531
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/FM.LBL.BMNY.ZG"
+    },
+    "FP.CPI.TOTL.ZG": {
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "name": "Inflation, Consumer Prices (Annual %)",
+      "domain": "Macroeconomics & Population",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 169,
+      "historical_reporting_economies": 190,
+      "coverage_rule_met": true,
+      "coverage_percent": 88.95,
+      "median": 3.17253034260247,
+      "q25": 1.41835151429016,
+      "q75": 4.42141364166485,
+      "lowest_observation": {
+        "country_iso3": "LKA",
+        "country_name": "Sri Lanka",
+        "year": 2025,
+        "value": -4.76386036960982
+      },
+      "highest_observation": {
+        "country_iso3": "VEN",
+        "country_name": "Venezuela, RB",
+        "year": 2025,
+        "value": 252.040194942073
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+    },
+    "FR.INR.LEND": {
+      "indicator_code": "FR.INR.LEND",
+      "name": "Commercial Lending Interest Rate (%)",
+      "domain": "Fiscal, Debt & Finance",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 74,
+      "historical_reporting_economies": 136,
+      "coverage_rule_met": true,
+      "coverage_percent": 54.41,
+      "median": 8.704583333333328,
+      "q25": 6.336115124999997,
+      "q75": 13.589145880288726,
+      "lowest_observation": {
+        "country_iso3": "CHE",
+        "country_name": "Switzerland",
+        "year": 2025,
+        "value": 2.82202913833333
+      },
+      "highest_observation": {
+        "country_iso3": "MDG",
+        "country_name": "Madagascar",
+        "year": 2025,
+        "value": 60.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/FR.INR.LEND"
+    },
+    "FR.INR.RINR": {
+      "indicator_code": "FR.INR.RINR",
+      "name": "Real Interest Rate (%)",
+      "domain": "Fiscal, Debt & Finance",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 73,
+      "historical_reporting_economies": 136,
+      "coverage_rule_met": true,
+      "coverage_percent": 53.68,
+      "median": 5.20776362516778,
+      "q25": 2.08790704616359,
+      "q75": 7.84513875650339,
+      "lowest_observation": {
+        "country_iso3": "SSD",
+        "country_name": "South Sudan",
+        "year": 2025,
+        "value": -54.0290483504687
+      },
+      "highest_observation": {
+        "country_iso3": "MDG",
+        "country_name": "Madagascar",
+        "year": 2025,
+        "value": 48.7052788740969
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/FR.INR.RINR"
+    },
+    "GB.XPD.RSDV.GD.ZS": {
+      "indicator_code": "GB.XPD.RSDV.GD.ZS",
+      "name": "R&D Expenditure (% of GDP)",
+      "domain": "Digital & AI Economy",
+      "unit": "% of GDP",
+      "year": 2023,
+      "latest_available_year": 2025,
+      "reporting_economies": 85,
+      "historical_reporting_economies": 135,
+      "coverage_rule_met": true,
+      "coverage_percent": 62.96,
+      "median": 0.81961,
+      "q25": 0.23942,
+      "q75": 1.78046,
+      "lowest_observation": {
+        "country_iso3": "GTM",
+        "country_name": "Guatemala",
+        "year": 2023,
+        "value": 0.0061
+      },
+      "highest_observation": {
+        "country_iso3": "ISR",
+        "country_name": "Israel",
+        "year": 2023,
+        "value": 6.33094
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS"
+    },
+    "GC.DOD.TOTL.GD.ZS": {
+      "indicator_code": "GC.DOD.TOTL.GD.ZS",
+      "name": "Central Government Debt (% of GDP)",
+      "domain": "Fiscal, Debt & Finance",
+      "unit": "% of GDP",
+      "year": 2024,
+      "latest_available_year": 2025,
+      "reporting_economies": 36,
+      "historical_reporting_economies": 66,
+      "coverage_rule_met": true,
+      "coverage_percent": 54.55,
+      "median": 53.2185524410634,
+      "q25": 40.07046330607447,
+      "q75": 73.46195600662837,
+      "lowest_observation": {
+        "country_iso3": "DOM",
+        "country_name": "Dominican Republic",
+        "year": 2024,
+        "value": -0.238334288371614
+      },
+      "highest_observation": {
+        "country_iso3": "SOM",
+        "country_name": "Somalia, Fed. Rep.",
+        "year": 2024,
+        "value": 345062.793087949
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS"
+    },
+    "GC.TAX.TOTL.GD.ZS": {
+      "indicator_code": "GC.TAX.TOTL.GD.ZS",
+      "name": "Tax Revenue (% of GDP)",
+      "domain": "Fiscal, Debt & Finance",
+      "unit": "% of GDP",
+      "year": 2024,
+      "latest_available_year": 2025,
+      "reporting_economies": 94,
+      "historical_reporting_economies": 150,
+      "coverage_rule_met": true,
+      "coverage_percent": 62.67,
+      "median": 18.141873363986,
+      "q25": 13.4848847580703,
+      "q75": 22.8862520886898,
+      "lowest_observation": {
+        "country_iso3": "ARE",
+        "country_name": "United Arab Emirates",
+        "year": 2024,
+        "value": 0.615601399122551
+      },
+      "highest_observation": {
+        "country_iso3": "SOM",
+        "country_name": "Somalia, Fed. Rep.",
+        "year": 2024,
+        "value": 61004.9260029613
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS"
+    },
+    "IP.PAT.RESD": {
+      "indicator_code": "IP.PAT.RESD",
+      "name": "Patent Applications (Residents)",
+      "domain": "Digital & AI Economy",
+      "unit": "Count",
+      "year": 2024,
+      "latest_available_year": 2024,
+      "reporting_economies": 121,
+      "historical_reporting_economies": 148,
+      "coverage_rule_met": true,
+      "coverage_percent": 81.76,
+      "median": 194.0,
+      "q25": 15.0,
+      "q75": 987.0,
+      "lowest_observation": {
+        "country_iso3": "AND",
+        "country_name": "Andorra",
+        "year": 2024,
+        "value": 1.0
+      },
+      "highest_observation": {
+        "country_iso3": "CHN",
+        "country_name": "China",
+        "year": 2024,
+        "value": 1672001.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/IP.PAT.RESD"
+    },
+    "IT.CEL.SETS.P2": {
+      "indicator_code": "IT.CEL.SETS.P2",
+      "name": "Mobile Cellular Subscriptions (per 100 People)",
+      "domain": "Digital & AI Economy",
+      "unit": "per 100",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 146,
+      "historical_reporting_economies": 210,
+      "coverage_rule_met": true,
+      "coverage_percent": 69.52,
+      "median": 121.69386785336951,
+      "q25": 105.68458345348024,
+      "q75": 138.3376151419365,
+      "lowest_observation": {
+        "country_iso3": "PNG",
+        "country_name": "Papua New Guinea",
+        "year": 2025,
+        "value": 49.2436134517571
+      },
+      "highest_observation": {
+        "country_iso3": "HKG",
+        "country_name": "Hong Kong SAR, China",
+        "year": 2025,
+        "value": 448.058051323431
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2"
+    },
+    "IT.NET.BBND.P2": {
+      "indicator_code": "IT.NET.BBND.P2",
+      "name": "Fixed Broadband Subscriptions (per 100 People)",
+      "domain": "Digital & AI Economy",
+      "unit": "per 100",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 142,
+      "historical_reporting_economies": 208,
+      "coverage_rule_met": true,
+      "coverage_percent": 68.27,
+      "median": 21.652553912408102,
+      "q25": 5.943852704303468,
+      "q75": 35.409021131759324,
+      "lowest_observation": {
+        "country_iso3": "SSD",
+        "country_name": "South Sudan",
+        "year": 2025,
+        "value": 0.00164085223239587
+      },
+      "highest_observation": {
+        "country_iso3": "MCO",
+        "country_name": "Monaco",
+        "year": 2025,
+        "value": 56.9729532354398
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2"
+    },
+    "IT.NET.USER.ZS": {
+      "indicator_code": "IT.NET.USER.ZS",
+      "name": "Internet Users (% of Population)",
+      "domain": "Digital & AI Economy",
+      "unit": "%",
+      "year": 2024,
+      "latest_available_year": 2025,
+      "reporting_economies": 181,
+      "historical_reporting_economies": 208,
+      "coverage_rule_met": true,
+      "coverage_percent": 87.02,
+      "median": 82.438955,
+      "q25": 60.22140121,
+      "q75": 92.0,
+      "lowest_observation": {
+        "country_iso3": "BDI",
+        "country_name": "Burundi",
+        "year": 2024,
+        "value": 8.595999718
+      },
+      "highest_observation": {
+        "country_iso3": "ARE",
+        "country_name": "United Arab Emirates",
+        "year": 2024,
+        "value": 100.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    "NE.EXP.GNFS.ZS": {
+      "indicator_code": "NE.EXP.GNFS.ZS",
+      "name": "Exports of Goods & Services (% of GDP)",
+      "domain": "Trade, Reserves & Capital",
+      "unit": "% of GDP",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 162,
+      "historical_reporting_economies": 188,
+      "coverage_rule_met": true,
+      "coverage_percent": 86.17,
+      "median": 36.76358583922135,
+      "q25": 21.559421796248724,
+      "q75": 52.66397950290525,
+      "lowest_observation": {
+        "country_iso3": "SDN",
+        "country_name": "Sudan",
+        "year": 2025,
+        "value": 1.10304202692064
+      },
+      "highest_observation": {
+        "country_iso3": "HKG",
+        "country_name": "Hong Kong SAR, China",
+        "year": 2025,
+        "value": 199.925101573858
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS"
+    },
+    "NE.IMP.GNFS.ZS": {
+      "indicator_code": "NE.IMP.GNFS.ZS",
+      "name": "Imports of Goods & Services (% of GDP)",
+      "domain": "Trade, Reserves & Capital",
+      "unit": "% of GDP",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 162,
+      "historical_reporting_economies": 188,
+      "coverage_rule_met": true,
+      "coverage_percent": 86.17,
+      "median": 42.55709123618945,
+      "q25": 28.15127947279785,
+      "q75": 63.8275926543782,
+      "lowest_observation": {
+        "country_iso3": "SDN",
+        "country_name": "Sudan",
+        "year": 2025,
+        "value": 1.27888825694166
+      },
+      "highest_observation": {
+        "country_iso3": "HKG",
+        "country_name": "Hong Kong SAR, China",
+        "year": 2025,
+        "value": 197.013733079908
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS"
+    },
+    "NV.AGR.TOTL.CD": {
+      "indicator_code": "NV.AGR.TOTL.CD",
+      "name": "Agriculture Value Added (Current US$)",
+      "domain": "Sector Output",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 174,
+      "historical_reporting_economies": 202,
+      "coverage_rule_met": true,
+      "coverage_percent": 86.14,
+      "median": 4360710775.723135,
+      "q25": 833090357.2438908,
+      "q75": 12675172523.4207,
+      "lowest_observation": {
+        "country_iso3": "PLW",
+        "country_name": "Palau",
+        "year": 2025,
+        "value": 9163685.05859375
+      },
+      "highest_observation": {
+        "country_iso3": "CHN",
+        "country_name": "China",
+        "year": 2025,
+        "value": 1298314136587.33
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.CD"
+    },
+    "NV.AGR.TOTL.ZS": {
+      "indicator_code": "NV.AGR.TOTL.ZS",
+      "name": "Agriculture Value Added (% of GDP)",
+      "domain": "Sector Output",
+      "unit": "% of GDP",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 174,
+      "historical_reporting_economies": 202,
+      "coverage_rule_met": true,
+      "coverage_percent": 86.14,
+      "median": 6.778993777372465,
+      "q25": 2.6009267744969673,
+      "q75": 16.120825529473525,
+      "lowest_observation": {
+        "country_iso3": "SGP",
+        "country_name": "Singapore",
+        "year": 2025,
+        "value": 0.0246222685620747
+      },
+      "highest_observation": {
+        "country_iso3": "NER",
+        "country_name": "Niger",
+        "year": 2025,
+        "value": 45.9107717622208
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+    },
+    "NV.IND.TOTL.CD": {
+      "indicator_code": "NV.IND.TOTL.CD",
+      "name": "Industry Value Added (Current US$)",
+      "domain": "Sector Output",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 175,
+      "historical_reporting_economies": 205,
+      "coverage_rule_met": true,
+      "coverage_percent": 85.37,
+      "median": 16040021416.9947,
+      "q25": 3525934056.355155,
+      "q75": 92276404514.7317,
+      "lowest_observation": {
+        "country_iso3": "STP",
+        "country_name": "Sao Tome and Principe",
+        "year": 2025,
+        "value": 21647659.5762033
+      },
+      "highest_observation": {
+        "country_iso3": "CHN",
+        "country_name": "China",
+        "year": 2025,
+        "value": 6949424653959.95
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NV.IND.TOTL.CD"
+    },
+    "NV.IND.TOTL.ZS": {
+      "indicator_code": "NV.IND.TOTL.ZS",
+      "name": "Industry Value Added (% of GDP)",
+      "domain": "Sector Output",
+      "unit": "% of GDP",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 175,
+      "historical_reporting_economies": 205,
+      "coverage_rule_met": true,
+      "coverage_percent": 85.37,
+      "median": 24.3470725880876,
+      "q25": 17.9700833031649,
+      "q75": 31.81992112477235,
+      "lowest_observation": {
+        "country_iso3": "LBN",
+        "country_name": "Lebanon",
+        "year": 2025,
+        "value": 2.12353507004492
+      },
+      "highest_observation": {
+        "country_iso3": "GUY",
+        "country_name": "Guyana",
+        "year": 2025,
+        "value": 75.292156191991
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS"
+    },
+    "NV.SRV.TOTL.CD": {
+      "indicator_code": "NV.SRV.TOTL.CD",
+      "name": "Services Value Added (Current US$)",
+      "domain": "Sector Output",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 175,
+      "historical_reporting_economies": 204,
+      "coverage_rule_met": true,
+      "coverage_percent": 85.78,
+      "median": 29994235666.221,
+      "q25": 7546284578.296995,
+      "q75": 174909491403.271,
+      "lowest_observation": {
+        "country_iso3": "MHL",
+        "country_name": "Marshall Islands",
+        "year": 2025,
+        "value": 196433100.0
+      },
+      "highest_observation": {
+        "country_iso3": "CHN",
+        "country_name": "China",
+        "year": 2025,
+        "value": 11250299206645.1
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NV.SRV.TOTL.CD"
+    },
+    "NV.SRV.TOTL.ZS": {
+      "indicator_code": "NV.SRV.TOTL.ZS",
+      "name": "Services Value Added (% of GDP)",
+      "domain": "Sector Output",
+      "unit": "% of GDP",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 175,
+      "historical_reporting_economies": 204,
+      "coverage_rule_met": true,
+      "coverage_percent": 85.78,
+      "median": 57.0366010804743,
+      "q25": 49.09461072374065,
+      "q75": 63.84551467918985,
+      "lowest_observation": {
+        "country_iso3": "GUY",
+        "country_name": "Guyana",
+        "year": 2025,
+        "value": 15.0300573910074
+      },
+      "highest_observation": {
+        "country_iso3": "MCO",
+        "country_name": "Monaco",
+        "year": 2025,
+        "value": 91.3599003500958
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS"
+    },
+    "NY.GDP.MKTP.CD": {
+      "indicator_code": "NY.GDP.MKTP.CD",
+      "name": "GDP (Current US$)",
+      "domain": "Macroeconomics & Population",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 198,
+      "historical_reporting_economies": 213,
+      "coverage_rule_met": true,
+      "coverage_percent": 92.96,
+      "median": 48864724514.97385,
+      "q25": 12388834358.32595,
+      "q75": 289853577653.518,
+      "lowest_observation": {
+        "country_iso3": "TUV",
+        "country_name": "Tuvalu",
+        "year": 2025,
+        "value": 70232049.2681047
+      },
+      "highest_observation": {
+        "country_iso3": "USA",
+        "country_name": "United States",
+        "year": 2025,
+        "value": 30769700000000.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+    },
+    "NY.GDP.MKTP.KD": {
+      "indicator_code": "NY.GDP.MKTP.KD",
+      "name": "Real GDP (Constant 2015 US$)",
+      "domain": "Macroeconomics & Population",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 197,
+      "historical_reporting_economies": 212,
+      "coverage_rule_met": true,
+      "coverage_percent": 92.92,
+      "median": 36537085383.278,
+      "q25": 9417999786.00817,
+      "q75": 231616947637.901,
+      "lowest_observation": {
+        "country_iso3": "TUV",
+        "country_name": "Tuvalu",
+        "year": 2025,
+        "value": 47194789.8493061
+      },
+      "highest_observation": {
+        "country_iso3": "USA",
+        "country_name": "United States",
+        "year": 2025,
+        "value": 23222782186839.4
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD"
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "name": "Real GDP Growth (Annual %)",
+      "domain": "Macroeconomics & Population",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 198,
+      "historical_reporting_economies": 212,
+      "coverage_rule_met": true,
+      "coverage_percent": 93.4,
+      "median": 3.524453052413775,
+      "q25": 1.8121026891444025,
+      "q75": 5.042737535948115,
+      "lowest_observation": {
+        "country_iso3": "GNQ",
+        "country_name": "Equatorial Guinea",
+        "year": 2025,
+        "value": -5.84678505700693
+      },
+      "highest_observation": {
+        "country_iso3": "GUY",
+        "country_name": "Guyana",
+        "year": 2025,
+        "value": 19.3095097204126
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+    },
+    "NY.GDP.PCAP.CD": {
+      "indicator_code": "NY.GDP.PCAP.CD",
+      "name": "GDP per Capita (Current US$)",
+      "domain": "Macroeconomics & Population",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 198,
+      "historical_reporting_economies": 213,
+      "coverage_rule_met": true,
+      "coverage_percent": 92.96,
+      "median": 8558.655599741105,
+      "q25": 3122.576887494065,
+      "q75": 30222.440014935077,
+      "lowest_observation": {
+        "country_iso3": "BDI",
+        "country_name": "Burundi",
+        "year": 2025,
+        "value": 253.803119388947
+      },
+      "highest_observation": {
+        "country_iso3": "MCO",
+        "country_name": "Monaco",
+        "year": 2025,
+        "value": 312316.953230325
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+    },
+    "NY.GDP.PCAP.PP.CD": {
+      "indicator_code": "NY.GDP.PCAP.PP.CD",
+      "name": "GDP per Capita, PPP (Current Intl $)",
+      "domain": "Macroeconomics & Population",
+      "unit": "Intl $",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 194,
+      "historical_reporting_economies": 200,
+      "coverage_rule_met": true,
+      "coverage_percent": 97.0,
+      "median": 22087.08538845705,
+      "q25": 8376.800549733705,
+      "q75": 51055.71110528757,
+      "lowest_observation": {
+        "country_iso3": "BDI",
+        "country_name": "Burundi",
+        "year": 2025,
+        "value": 1248.3048181681
+      },
+      "highest_observation": {
+        "country_iso3": "SGP",
+        "country_name": "Singapore",
+        "year": 2025,
+        "value": 163353.990260152
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+    },
+    "NY.GNP.MKTP.CD": {
+      "indicator_code": "NY.GNP.MKTP.CD",
+      "name": "Gross National Income / GNI (Current US$)",
+      "domain": "Macroeconomics & Population",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 194,
+      "historical_reporting_economies": 205,
+      "coverage_rule_met": true,
+      "coverage_percent": 94.63,
+      "median": 47796209945.165146,
+      "q25": 12925640821.693975,
+      "q75": 283597946818.32227,
+      "lowest_observation": {
+        "country_iso3": "TUV",
+        "country_name": "Tuvalu",
+        "year": 2025,
+        "value": 93345182.4456359
+      },
+      "highest_observation": {
+        "country_iso3": "USA",
+        "country_name": "United States",
+        "year": 2025,
+        "value": 30722110000000.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NY.GNP.MKTP.CD"
+    },
+    "NY.GNP.PCAP.CD": {
+      "indicator_code": "NY.GNP.PCAP.CD",
+      "name": "Per Capita Income / GNI per Capita (Atlas US$)",
+      "domain": "Macroeconomics & Population",
+      "unit": "USD",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 194,
+      "historical_reporting_economies": 204,
+      "coverage_rule_met": true,
+      "coverage_percent": 95.1,
+      "median": 7950.0,
+      "q25": 2892.5,
+      "q75": 27060.0,
+      "lowest_observation": {
+        "country_iso3": "BDI",
+        "country_name": "Burundi",
+        "year": 2025,
+        "value": 250.0
+      },
+      "highest_observation": {
+        "country_iso3": "BMU",
+        "country_name": "Bermuda",
+        "year": 2025,
+        "value": 149760.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD"
+    },
+    "SE.ADT.1524.LT.ZS": {
+      "indicator_code": "SE.ADT.1524.LT.ZS",
+      "name": "Youth Literacy Rate (% of Ages 15-24)",
+      "domain": "Human Development",
+      "unit": "%",
+      "year": 2022,
+      "latest_available_year": 2025,
+      "reporting_economies": 60,
+      "historical_reporting_economies": 135,
+      "coverage_rule_met": false,
+      "coverage_percent": 44.44,
+      "median": 98.5538444519043,
+      "q25": 93.14499771118165,
+      "q75": 99.36750030517581,
+      "lowest_observation": {
+        "country_iso3": "NER",
+        "country_name": "Niger",
+        "year": 2022,
+        "value": 53.9099998474121
+      },
+      "highest_observation": {
+        "country_iso3": "SMR",
+        "country_name": "San Marino",
+        "year": 2022,
+        "value": 100.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SE.ADT.1524.LT.ZS"
+    },
+    "SE.ADT.LITR.ZS": {
+      "indicator_code": "SE.ADT.LITR.ZS",
+      "name": "Adult Literacy Rate (% of Ages 15+)",
+      "domain": "Human Development",
+      "unit": "%",
+      "year": 2019,
+      "latest_available_year": 2025,
+      "reporting_economies": 53,
+      "historical_reporting_economies": 130,
+      "coverage_rule_met": false,
+      "coverage_percent": 40.77,
+      "median": 92.4744491577148,
+      "q25": 74.6800003051758,
+      "q75": 97.379997253418,
+      "lowest_observation": {
+        "country_iso3": "BFA",
+        "country_name": "Burkina Faso",
+        "year": 2019,
+        "value": 29.6599998474121
+      },
+      "highest_observation": {
+        "country_iso3": "UZB",
+        "country_name": "Uzbekistan",
+        "year": 2019,
+        "value": 100.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS"
+    },
+    "SE.TER.ENRR": {
+      "indicator_code": "SE.TER.ENRR",
+      "name": "Tertiary Education Enrollment (%)",
+      "domain": "Human Development",
+      "unit": "%",
+      "year": 2024,
+      "latest_available_year": 2025,
+      "reporting_economies": 127,
+      "historical_reporting_economies": 183,
+      "coverage_rule_met": true,
+      "coverage_percent": 69.4,
+      "median": 54.3849296569824,
+      "q25": 27.67157194,
+      "q75": 78.43528747558595,
+      "lowest_observation": {
+        "country_iso3": "TZA",
+        "country_name": "Tanzania",
+        "year": 2024,
+        "value": 4.01880979537964
+      },
+      "highest_observation": {
+        "country_iso3": "GRC",
+        "country_name": "Greece",
+        "year": 2024,
+        "value": 165.364883422852
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SE.TER.ENRR"
+    },
+    "SI.POV.GINI": {
+      "indicator_code": "SI.POV.GINI",
+      "name": "Gini Index (Income Inequality)",
+      "domain": "Human Development",
+      "unit": "0-100",
+      "year": 2021,
+      "latest_available_year": 2025,
+      "reporting_economies": 81,
+      "historical_reporting_economies": 151,
+      "coverage_rule_met": true,
+      "coverage_percent": 53.64,
+      "median": 34.2,
+      "q25": 31.1,
+      "q75": 38.7,
+      "lowest_observation": {
+        "country_iso3": "SVK",
+        "country_name": "Slovak Republic",
+        "year": 2021,
+        "value": 24.1
+      },
+      "highest_observation": {
+        "country_iso3": "COL",
+        "country_name": "Colombia",
+        "year": 2021,
+        "value": 55.1
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SI.POV.GINI"
+    },
+    "SL.TLF.CACT.ZS": {
+      "indicator_code": "SL.TLF.CACT.ZS",
+      "name": "Labor Force Participation Rate (%)",
+      "domain": "Labor & Remittances",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 182,
+      "historical_reporting_economies": 187,
+      "coverage_rule_met": true,
+      "coverage_percent": 97.33,
+      "median": 61.6565,
+      "q25": 55.405499999999996,
+      "q75": 66.9075,
+      "lowest_observation": {
+        "country_iso3": "STP",
+        "country_name": "Sao Tome and Principe",
+        "year": 2025,
+        "value": 23.342
+      },
+      "highest_observation": {
+        "country_iso3": "QAT",
+        "country_name": "Qatar",
+        "year": 2025,
+        "value": 87.013
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS"
+    },
+    "SL.UEM.1524.ZS": {
+      "indicator_code": "SL.UEM.1524.ZS",
+      "name": "Youth Unemployment, Modeled ILO (%)",
+      "domain": "Labor & Remittances",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 182,
+      "historical_reporting_economies": 187,
+      "coverage_rule_met": true,
+      "coverage_percent": 97.33,
+      "median": 12.8295,
+      "q25": 7.662000000000001,
+      "q75": 20.2435,
+      "lowest_observation": {
+        "country_iso3": "NER",
+        "country_name": "Niger",
+        "year": 2025,
+        "value": 0.457
+      },
+      "highest_observation": {
+        "country_iso3": "DJI",
+        "country_name": "Djibouti",
+        "year": 2025,
+        "value": 76.766
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS"
+    },
+    "SL.UEM.TOTL.ZS": {
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "name": "Unemployment Rate (% of Labor Force)",
+      "domain": "Labor & Remittances",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 182,
+      "historical_reporting_economies": 187,
+      "coverage_rule_met": true,
+      "coverage_percent": 97.33,
+      "median": 5.084,
+      "q25": 3.1879999999999997,
+      "q75": 8.48,
+      "lowest_observation": {
+        "country_iso3": "QAT",
+        "country_name": "Qatar",
+        "year": 2025,
+        "value": 0.13
+      },
+      "highest_observation": {
+        "country_iso3": "SWZ",
+        "country_name": "Eswatini",
+        "year": 2025,
+        "value": 34.202
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+    },
+    "SP.DYN.IMRT.IN": {
+      "indicator_code": "SP.DYN.IMRT.IN",
+      "name": "Infant Mortality (per 1,000 Live Births)",
+      "domain": "Human Development",
+      "unit": "per 1,000",
+      "year": 2024,
+      "latest_available_year": 2024,
+      "reporting_economies": 196,
+      "historical_reporting_economies": 196,
+      "coverage_rule_met": true,
+      "coverage_percent": 100.0,
+      "median": 12.4,
+      "q25": 4.775,
+      "q75": 28.75,
+      "lowest_observation": {
+        "country_iso3": "SMR",
+        "country_name": "San Marino",
+        "year": 2024,
+        "value": 1.2
+      },
+      "highest_observation": {
+        "country_iso3": "SSD",
+        "country_name": "South Sudan",
+        "year": 2024,
+        "value": 71.9
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN"
+    },
+    "SP.DYN.LE00.IN": {
+      "indicator_code": "SP.DYN.LE00.IN",
+      "name": "Life Expectancy at Birth (Years)",
+      "domain": "Human Development",
+      "unit": "Years",
+      "year": 2024,
+      "latest_available_year": 2024,
+      "reporting_economies": 217,
+      "historical_reporting_economies": 217,
+      "coverage_rule_met": true,
+      "coverage_percent": 100.0,
+      "median": 74.71,
+      "q25": 68.739,
+      "q75": 79.775,
+      "lowest_observation": {
+        "country_iso3": "NGA",
+        "country_name": "Nigeria",
+        "year": 2024,
+        "value": 54.635
+      },
+      "highest_observation": {
+        "country_iso3": "MCO",
+        "country_name": "Monaco",
+        "year": 2024,
+        "value": 86.497
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+    },
+    "SP.POP.GROW": {
+      "indicator_code": "SP.POP.GROW",
+      "name": "Population Growth (Annual %)",
+      "domain": "Macroeconomics & Population",
+      "unit": "%",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 217,
+      "historical_reporting_economies": 217,
+      "coverage_rule_met": true,
+      "coverage_percent": 100.0,
+      "median": 0.887183543977214,
+      "q25": 0.168506412185747,
+      "q75": 1.84568216276921,
+      "lowest_observation": {
+        "country_iso3": "QAT",
+        "country_name": "Qatar",
+        "year": 2025,
+        "value": -8.9837620171952
+      },
+      "highest_observation": {
+        "country_iso3": "ARE",
+        "country_name": "United Arab Emirates",
+        "year": 2025,
+        "value": 4.68316292656212
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SP.POP.GROW"
+    },
+    "SP.POP.TOTL": {
+      "indicator_code": "SP.POP.TOTL",
+      "name": "Total Population",
+      "domain": "Macroeconomics & Population",
+      "unit": "People",
+      "year": 2025,
+      "latest_available_year": 2025,
+      "reporting_economies": 217,
+      "historical_reporting_economies": 217,
+      "coverage_rule_met": true,
+      "coverage_percent": 100.0,
+      "median": 6549901.0,
+      "q25": 838645.0,
+      "q75": 27611026.0,
+      "lowest_observation": {
+        "country_iso3": "TUV",
+        "country_name": "Tuvalu",
+        "year": 2025,
+        "value": 9492.0
+      },
+      "highest_observation": {
+        "country_iso3": "IND",
+        "country_name": "India",
+        "year": 2025,
+        "value": 1463865525.0
+      },
+      "source": "World Bank (WDI)",
+      "source_url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+    }
+  }
 }

@@ -2,13 +2,129 @@
   "platform": "Global Economic Intelligence",
   "creator": "Madhav Dhakal",
   "url": "https://madhav55dhakal.github.io/global-econ-intelligence/",
-  "schema_version": "1.0",
-  "updated_npt": "2027-01-02 08:38 NPT",
+  "schema_version": "1.1",
+  "updated_npt": "2027-01-02 13:47 NPT",
   "meta": {
     "total_records": 92126,
     "total_countries": 217,
     "total_indicators": 50,
-    "last_updated_utc": "2027-01-01 19:32:46 UTC"
+    "last_updated_utc": "2027-01-02 06:40:56 UTC",
+    "schema_version": "1.2",
+    "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+    "config_sha256": "3571d6cb18d0d65d9f8acdc59f8ce404b613f57b13c3f0676f944c5c0bfe722d",
+    "briefing_sha256": "13092e8ef0b3a571a1e34718117b22ba1ddce4cfd53100ed0ef4da32adfb04d1",
+    "audit_sha256": "55a8e359b7cf465ca0af34ee4fe3129c6e3c27e601e56042cc02f7b9c33c33ae",
+    "first_year": 2015,
+    "last_year": 2025,
+    "previous_value_definition": "pv is the prior calendar year's value or null",
+    "market_or_forecast_data_included": false,
+    "paid_api_calls": 0
+  },
+  "coverage": {
+    "records": 92126,
+    "economies": 217,
+    "indicators": 50,
+    "domains": 8
+  },
+  "world_coverage": {
+    "indicators": 5,
+    "observations": 267,
+    "earliest_year": 1960,
+    "latest_years": {
+      "NY.GDP.MKTP.CD": 2025,
+      "NY.GDP.MKTP.KD.ZG": 2025,
+      "SP.POP.TOTL": 2025,
+      "IT.NET.USER.ZS": 2025,
+      "IT.CEL.SETS.P2": 2025
+    }
+  },
+  "research_intelligence": {
+    "jel_principal_categories": 20,
+    "jel_categories_with_mapped_indicators": 10,
+    "economies": 217,
+    "indicators": 50,
+    "observations": 92126,
+    "association_analyses": 8,
+    "forecast_benchmarks": 546,
+    "experimental_estimates_retained": 504
+  },
+  "econometric_intelligence": {
+    "models_attempted": 4,
+    "models_estimated": 4,
+    "models_withheld": 0,
+    "cross_section_models": 2,
+    "panel_models": 2,
+    "interpretation": "exploratory_not_causal",
+    "quality_report": "data/scientific_quality.json"
+  },
+  "supplementary_wdi": {
+    "indicators": 19,
+    "observations": 106732,
+    "economies": 217,
+    "withheld_indicators": 1,
+    "withheld_observations": 6800,
+    "retrieved_utc": "2027-01-02T07:57:23.675547+00:00",
+    "publication_status": "locally_qualified_candidate_pending_release_approval",
+    "quality_status": "no_flags_under_current_rules",
+    "source_terms": "https://data.worldbank.org/summary-terms-of-use",
+    "endpoint": "data/wdi_extended.json"
+  },
+  "scientific_quality": {
+    "observations": 92126,
+    "economies": 217,
+    "indicators": 50,
+    "flagged_observations": 35,
+    "fiscal_observations_requiring_review": 12,
+    "extreme_inflation_observations": 23,
+    "high_sensitivity_fiscal_years": [
+      2021,
+      2022,
+      2024
+    ],
+    "publication_status": "scientific_review_required",
+    "release_readiness": "review_and_frontend_disclosure_required",
+    "analysis_controls": [
+      {
+        "analysis": "tax_revenue_and_government_debt",
+        "year": 2021,
+        "indicator_codes": [
+          "GC.TAX.TOTL.GD.ZS",
+          "GC.DOD.TOTL.GD.ZS"
+        ],
+        "status": "withhold_unqualified_headline",
+        "reason": "Material sensitivity to flagged observations",
+        "scientific_evidence_preserved": true
+      },
+      {
+        "analysis": "tax_revenue_and_government_debt",
+        "year": 2022,
+        "indicator_codes": [
+          "GC.TAX.TOTL.GD.ZS",
+          "GC.DOD.TOTL.GD.ZS"
+        ],
+        "status": "withhold_unqualified_headline",
+        "reason": "Material sensitivity to flagged observations",
+        "scientific_evidence_preserved": true
+      },
+      {
+        "analysis": "tax_revenue_and_government_debt",
+        "year": 2024,
+        "indicator_codes": [
+          "GC.TAX.TOTL.GD.ZS",
+          "GC.DOD.TOTL.GD.ZS"
+        ],
+        "status": "withhold_unqualified_headline",
+        "reason": "Material sensitivity to flagged observations",
+        "scientific_evidence_preserved": true
+      },
+      {
+        "analysis": "growth_inflation_remittances",
+        "status": "exploratory_robustness_disclosure_required",
+        "reason": "Alternative functional forms and sample screens can affect statistical inference.",
+        "causal_interpretation_permitted": false
+      }
+    ],
+    "reader_notice": "Raw statistical estimates remain available for research reproducibility. Flagged results must not be presented as unqualified headlines or causal findings."
   },
   "world_aggregates": {
     "NY.GDP.MKTP.CD": {
@@ -17,7 +133,13 @@
         2025,
         118618878739043
       ],
-      "unit": "USD"
+      "unit": "USD",
+      "edition": "2026-12-16",
+      "retrieved_utc": "2027-01-02T06:53:43.637674+00:00",
+      "source": "World Bank WDI — WLD",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "stale": false,
+      "observation_class": "source_reported_observation"
     },
     "NY.GDP.MKTP.KD.ZG": {
       "name": "World Real GDP Growth",
@@ -25,7 +147,13 @@
         2025,
         2.94930181793272
       ],
-      "unit": "%"
+      "unit": "%",
+      "edition": "2026-12-16",
+      "retrieved_utc": "2027-01-02T06:53:44.844513+00:00",
+      "source": "World Bank WDI — WLD",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+      "stale": false,
+      "observation_class": "source_reported_observation"
     },
     "SP.POP.TOTL": {
       "name": "World Population",
@@ -33,7 +161,13 @@
         2025,
         8216360214
       ],
-      "unit": "People"
+      "unit": "People",
+      "edition": "2026-12-16",
+      "retrieved_utc": "2027-01-02T06:53:45.672170+00:00",
+      "source": "World Bank WDI — WLD",
+      "source_url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "stale": false,
+      "observation_class": "source_reported_observation"
     },
     "IT.NET.USER.ZS": {
       "name": "World Internet Users",
@@ -41,7 +175,13 @@
         2025,
         74.1
       ],
-      "unit": "% of population"
+      "unit": "% of population",
+      "edition": "2026-12-16",
+      "retrieved_utc": "2027-01-02T06:53:46.939322+00:00",
+      "source": "World Bank WDI — WLD",
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "stale": false,
+      "observation_class": "source_reported_observation"
     },
     "IT.CEL.SETS.P2": {
       "name": "World Mobile Subscriptions",
@@ -49,7 +189,13 @@
         2025,
         112.6
       ],
-      "unit": "per 100 people"
+      "unit": "per 100 people",
+      "edition": "2026-12-16",
+      "retrieved_utc": "2027-01-02T06:53:48.360094+00:00",
+      "source": "World Bank WDI — WLD",
+      "source_url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2",
+      "stale": false,
+      "observation_class": "source_reported_observation"
     }
   },
   "markets_summary": {
@@ -58,97 +204,133 @@
         "symbol": "GC=F",
         "name": "Gold Futures",
         "price": 3596.699951171875,
-        "pct_change": 1.78571009089222,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
         "unit": "$/oz",
-        "asof": "2026-12-31"
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 1.78571009089222
       },
       {
         "symbol": "SI=F",
         "name": "Silver Futures",
         "price": 42.44200134277344,
-        "pct_change": 5.383133475480713,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
         "unit": "$/oz",
-        "asof": "2026-12-31"
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 5.383133475480713
       },
       {
         "symbol": "HG=F",
         "name": "Copper Futures",
         "price": 5.981500148773193,
-        "pct_change": 10.105849512735173,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
         "unit": "$/lb",
-        "asof": "2026-12-31"
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 10.105849512735173
       },
       {
         "symbol": "CL=F",
         "name": "WTI Crude Oil",
         "price": 80.87000274658203,
-        "pct_change": 5.906236380541727,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
         "unit": "$/bbl",
-        "asof": "2026-12-31"
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 5.906236380541727
       },
       {
         "symbol": "BZ=F",
         "name": "Brent Crude Oil",
         "price": 90.33000183105469,
-        "pct_change": 3.7917994921801994,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
         "unit": "$/bbl",
-        "asof": "2026-12-31"
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 3.7917994921801994
       },
       {
         "symbol": "NG=F",
         "name": "Natural Gas",
         "price": 2.688999891281128,
-        "pct_change": -2.1470166399342285,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
         "unit": "$/MMBtu",
-        "asof": "2026-12-31"
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -2.1470166399342285
       },
       {
         "symbol": "RB=F",
         "name": "RBOB Gasoline Futures",
         "price": 2.4995999336242676,
-        "pct_change": 4.215133183393542,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
         "unit": "$/gal",
-        "asof": "2026-12-31"
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 4.215133183393542
       },
       {
         "symbol": "HO=F",
         "name": "Heating Oil Futures",
         "price": 3.1285998821258545,
-        "pct_change": 4.719500262670615,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
         "unit": "$/gal",
-        "asof": "2026-12-31"
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 4.719500262670615
       },
       {
         "symbol": "ZW=F",
         "name": "Wheat Futures",
         "price": 547.75,
-        "pct_change": -0.5898366606170599,
-        "unit": "\u00a2/bu",
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "¢/bu",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.5898366606170599
       },
       {
         "symbol": "ZC=F",
         "name": "Corn Futures",
         "price": 442.0,
-        "pct_change": -0.45045045045045046,
-        "unit": "\u00a2/bu",
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "¢/bu",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.45045045045045046
       },
       {
         "symbol": "ZS=F",
         "name": "Soybeans Futures",
         "price": 1278.5,
-        "pct_change": 0.9674234945705824,
-        "unit": "\u00a2/bu",
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "¢/bu",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 0.9674234945705824
       },
       {
         "symbol": "KC=F",
         "name": "Coffee Futures",
         "price": 282.0,
-        "pct_change": -0.6167400881057269,
-        "unit": "\u00a2/lb",
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "¢/lb",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.6167400881057269
       }
     ],
     "crypto": [
@@ -156,36 +338,56 @@
         "symbol": "BTC-USD",
         "name": "Bitcoin (BTC)",
         "price": 47179.05078125,
-        "pct_change": -4.347117101363329,
-        "asof": "2027-01-02"
+        "asof": "2027-01-02",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -4.347117101363329
       },
       {
         "symbol": "ETH-USD",
         "name": "Ethereum (ETH)",
         "price": 1541.3599853515625,
-        "pct_change": -3.5208474943030112,
-        "asof": "2027-01-02"
+        "asof": "2027-01-02",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -3.5208474943030112
       },
       {
         "symbol": "SOL-USD",
         "name": "Solana (SOL)",
         "price": 57.810001373291016,
-        "pct_change": -3.2654245374250532,
-        "asof": "2027-01-02"
+        "asof": "2027-01-02",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -3.2654245374250532
       },
       {
         "symbol": "BNB-USD",
         "name": "BNB",
         "price": 448.0,
-        "pct_change": -3.2430698810039953,
-        "asof": "2027-01-02"
+        "asof": "2027-01-02",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -3.2430698810039953
       },
       {
         "symbol": "XRP-USD",
         "name": "XRP",
         "price": 0.7202000021934509,
-        "pct_change": -2.5582219605771694,
-        "asof": "2027-01-02"
+        "asof": "2027-01-02",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -2.5582219605771694
       }
     ],
     "indices": [
@@ -193,108 +395,504 @@
         "symbol": "^NSEI",
         "name": "NIFTY 50",
         "price": 25275.5,
-        "pct_change": -0.13591673651051664,
-        "asof": "2027-01-01"
+        "asof": "2027-01-01",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.13591673651051664
       },
       {
         "symbol": "^BSESN",
         "name": "BSE SENSEX",
         "price": 82154.546875,
-        "pct_change": -0.11506572633316287,
-        "asof": "2027-01-01"
+        "asof": "2027-01-01",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.11506572633316287
       },
       {
         "symbol": "^GSPC",
         "name": "S&P 500",
         "price": 7265.60986328125,
-        "pct_change": -0.8979147159510533,
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.8979147159510533
       },
       {
         "symbol": "^IXIC",
         "name": "NASDAQ Composite",
         "price": 24493.169921875,
-        "pct_change": -0.9569434295702588,
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.9569434295702588
       },
       {
         "symbol": "^DJI",
         "name": "Dow Jones",
         "price": 49520.78125,
-        "pct_change": -0.884123823150842,
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.884123823150842
       },
       {
         "symbol": "^FTSE",
         "name": "FTSE 100",
         "price": 10960.2998046875,
-        "pct_change": 0.10686476563159208,
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 0.10686476563159208
       },
       {
         "symbol": "^GDAXI",
         "name": "DAX",
         "price": 26585.060546875,
-        "pct_change": 0.34506364440051357,
-        "asof": "2026-12-30"
+        "asof": "2026-12-30",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 0.34506364440051357
       },
       {
         "symbol": "^FCHI",
         "name": "CAC 40",
         "price": 8377.919921875,
-        "pct_change": -0.3223059164165717,
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.3223059164165717
       },
       {
         "symbol": "^N225",
         "name": "Nikkei 225",
         "price": 61060.4609375,
-        "pct_change": 0.5014373947141242,
-        "asof": "2026-12-30"
+        "asof": "2026-12-30",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 0.5014373947141242
       },
       {
         "symbol": "^HSI",
         "name": "Hang Seng",
         "price": 22773.48046875,
-        "pct_change": 0.21858095398454488,
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 0.21858095398454488
       },
       {
         "symbol": "000001.SS",
         "name": "Shanghai Composite",
         "price": 3610.971923828125,
-        "pct_change": 0.7646798855916479,
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 0.7646798855916479
       },
       {
         "symbol": "^KS11",
         "name": "KOSPI",
         "price": 5177.7998046875,
-        "pct_change": -1.1575991592350157,
-        "asof": "2026-12-30"
+        "asof": "2026-12-30",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -1.1575991592350157
       },
       {
         "symbol": "^AXJO",
         "name": "ASX 200",
         "price": 8994.5,
-        "pct_change": -0.8957866682505491,
-        "asof": "2026-12-31"
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.8957866682505491
       },
       {
         "symbol": "^BVSP",
         "name": "Bovespa",
         "price": 168104.0,
-        "pct_change": -0.07192747807995245,
-        "asof": "2026-12-30"
+        "asof": "2026-12-30",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.07192747807995245
+      }
+    ],
+    "forex_bonds": [
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "US Dollar Index (DXY)",
+        "price": 107.44000244140625,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "Index",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 0.41121723495911217
+      },
+      {
+        "symbol": "EURUSD=X",
+        "name": "EUR / USD",
+        "price": 1.0551862716674805,
+        "asof": "2027-01-01",
+        "qualification": "source_reported_unqualified",
+        "stale": true,
+        "unit": "Rate",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.4273452834923949
+      },
+      {
+        "symbol": "GBPUSD=X",
+        "name": "GBP / USD",
+        "price": 1.266688585281372,
+        "asof": "2027-01-01",
+        "qualification": "source_reported_unqualified",
+        "stale": true,
+        "unit": "Rate",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.2672741249250298
+      },
+      {
+        "symbol": "JPY=X",
+        "name": "USD / JPY",
+        "price": 162.5500030517578,
+        "asof": "2027-01-01",
+        "qualification": "source_reported_unqualified",
+        "stale": true,
+        "unit": "Rate",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 0.07572700176311173
+      },
+      {
+        "symbol": "INR=X",
+        "name": "USD / INR",
+        "price": 93.55500030517578,
+        "asof": "2027-01-01",
+        "qualification": "source_reported_unqualified",
+        "stale": true,
+        "unit": "Rate",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.13481559362146495
+      },
+      {
+        "symbol": "CNY=X",
+        "name": "USD / CNY",
+        "price": 6.654300212860107,
+        "asof": "2027-01-02",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "Rate",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.7591120469151086
+      },
+      {
+        "symbol": "^TNX",
+        "name": "US 10-Year Treasury Yield",
+        "price": 5.199999809265137,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "%",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 2.848092759912785
+      },
+      {
+        "symbol": "^TYX",
+        "name": "US 30-Year Treasury Yield",
+        "price": 5.580999851226807,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "%",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": 2.010595005769372
+      }
+    ],
+    "frontier_tech": [
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA (AI Compute)",
+        "price": 134.85000610351562,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -1.3316690493987533
+      },
+      {
+        "symbol": "TSM",
+        "name": "TSMC (Foundry)",
+        "price": 339.0899963378906,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.6708092191011538
+      },
+      {
+        "symbol": "ASML",
+        "name": "ASML (Lithography)",
+        "price": 1354.2900390625,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.9783064959304988
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ (Quantum)",
+        "price": 32.4900016784668,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -4.21579176790085
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti (Quantum)",
+        "price": 9.899999618530273,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -5.444132129523725
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave (Quantum)",
+        "price": 8.449999809265137,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -4.086272340577541
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks (Cyber)",
+        "price": 514.1699829101562,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -1.673296161164939
+      },
+      {
+        "symbol": "CRWD",
+        "name": "CrowdStrike (Cyber)",
+        "price": 269.57000732421875,
+        "asof": "2026-12-31",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "$",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.9298047491900393
       }
     ]
   },
-  "ai_executive_brief": "Global macroeconomic aggregates, 217 reporting economies across 50 World Bank indicators, and global market benchmarks are synchronized. Automated Gemini synthesis runs in GitHub Actions whenever GEMINI_API_KEY is configured in repository secrets.",
+  "markets_qualification": {
+    "status": "cache_unqualified",
+    "independently_verified": false,
+    "source_reported_refresh_time": "2027-01-02 02:52 UTC",
+    "excluded_records": {
+      "commodities": 0,
+      "crypto": 0,
+      "indices": 0,
+      "forex_bonds": 0,
+      "frontier_tech": 0
+    },
+    "warning": "Market information is source-reported and may be delayed, stale or unqualified for reuse."
+  },
+  "ai_executive_brief": "Real GDP Growth (Annual %): unweighted median 3.52 % in 2025, among 198 reporting economies (World Bank WDI: NY.GDP.MKTP.KD.ZG). Inflation, Consumer Prices (Annual %): unweighted median 3.17 % in 2025, among 169 reporting economies (World Bank WDI: FP.CPI.TOTL.ZG). Unemployment Rate (% of Labor Force): unweighted median 5.08 % in 2025, among 182 reporting economies (World Bank WDI: SL.UEM.TOTL.ZS).",
+  "economist": {
+    "mode": "Deterministic Verified Economist",
+    "generated_npt": "2027-01-02 12:31 NPT",
+    "comparisons": [
+      {
+        "indicator": "NY.GDP.MKTP.KD.ZG",
+        "label": "Real GDP growth (%)",
+        "year": 2025,
+        "values": {
+          "NPL": 4.43073194983359,
+          "IND": 7.81882437165595
+        },
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+        "method": "Latest common historical observation year"
+      },
+      {
+        "indicator": "FP.CPI.TOTL.ZG",
+        "label": "Consumer price inflation (%)",
+        "year": 2016,
+        "values": {
+          "NPL": 8.7903433200464,
+          "IND": 4.94821634062134
+        },
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+        "method": "Latest common historical observation year"
+      },
+      {
+        "indicator": "SL.UEM.TOTL.ZS",
+        "label": "Unemployment rate (%)",
+        "year": 2025,
+        "values": {
+          "NPL": 10.465,
+          "IND": 4.219
+        },
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
+        "method": "Latest common historical observation year"
+      },
+      {
+        "indicator": "BX.TRF.PWKR.DT.GD.ZS",
+        "label": "Remittance inflows (% of GDP)",
+        "year": 2025,
+        "values": {
+          "NPL": 32.3122082502615,
+          "IND": 3.85553890578974
+        },
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
+        "method": "Latest common historical observation year"
+      },
+      {
+        "indicator": "NY.GDP.PCAP.CD",
+        "label": "GDP per capita (current US$)",
+        "year": 2025,
+        "values": {
+          "NPL": 1535.87781246307,
+          "IND": 2670.30209540351
+        },
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+        "method": "Latest common historical observation year"
+      }
+    ],
+    "risk_assessment": {
+      "status": "not_assessed",
+      "reason": "Formal risk classifications require validated risk models and thresholds."
+    },
+    "paid_api_calls": 0
+  },
+  "provider_coverage": {
+    "registered_providers": 22,
+    "status_counts": {
+      "verified_snapshot": 1,
+      "validated_local_pilot": 1,
+      "cache_unqualified": 2,
+      "not_available": 1,
+      "reference_only": 1,
+      "planned": 16
+    }
+  },
+  "provenance": {
+    "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+    "scientific_inputs_verified": true,
+    "public_input_manifest": {
+      "portal_data": {
+        "path": "data/portal_data.json",
+        "sha256": "d83d86330d442d6e4c8f8428b519e338cb07774d4224f4cede7143b429560df5",
+        "bytes": 3880009
+      },
+      "world": {
+        "path": "data/world.json",
+        "sha256": "ff83d026dca8c3ab5d177d1c61ce4be57954eeccf74a440d0b35859113ee9e30",
+        "bytes": 16550
+      },
+      "markets_news": {
+        "path": "data/markets_news.json",
+        "sha256": "1dab1e87ee1ac53362d122e7cddf3a5a32723667b90de214877df9e83cb013db",
+        "bytes": 421000
+      },
+      "ai_insights": {
+        "path": "data/ai_insights.json",
+        "sha256": "3ba7b417fa720201932730523ea3e9c5caeab27b66267a14127ca98d51d149b8",
+        "bytes": 4176
+      },
+      "provider_register": {
+        "path": "data/provider_register.json",
+        "sha256": "3a71518d37a9ec6d8d1b404298ba819f264da8cc7f0a8bcb0f3885897c97cdae",
+        "bytes": 11905
+      },
+      "knowledge_atlas": {
+        "path": "data/knowledge_atlas.json",
+        "sha256": "ee55d48d2bb3688a192581bc0c0094b2d27a372c3792249f4c211f517a0fc2ad",
+        "bytes": 22530
+      },
+      "economics_dictionary": {
+        "path": "data/economics_dictionary.json",
+        "sha256": "64d32a53adf31b72cd322114f3b0f53a29e6af0422be51fe52694f9920cb57de",
+        "bytes": 104113
+      },
+      "research_intelligence": {
+        "path": "data/research_intelligence.json",
+        "sha256": "a809cb819e5d117b30ce29612471fc1182b4bc3b7dc2a31da729be794dcd5278",
+        "bytes": 1231659
+      },
+      "econometric_intelligence": {
+        "path": "data/econometric_intelligence.json",
+        "sha256": "e0e60c55ba8366cbb01c1e950438633230c55544336ebcfb687088044f9348ee",
+        "bytes": 10504
+      },
+      "scientific_quality": {
+        "path": "data/scientific_quality.json",
+        "sha256": "7e577c7713da8ec388bb3d09649595ac73f1dc72c372d069f0d4ba78df287941",
+        "bytes": 28803
+      },
+      "supplementary_wdi": {
+        "path": "data/wdi_extended.json",
+        "sha256": "9ab5b907ce4926d63fc25753eaf2040675bca4365625e0187b6d5957ff2fc22a",
+        "bytes": 6471118
+      }
+    },
+    "hash_algorithm": "SHA-256"
+  },
+  "limitations": [
+    "Observation dates differ from retrieval dates.",
+    "Official WLD aggregates differ from country subtotals.",
+    "Missing observations are not zero.",
+    "Historical comparisons do not establish causality.",
+    "Market information is not independently qualified.",
+    "An entry in the provider registry does not imply integration."
+  ],
   "endpoints": {
     "state_json": "api/state.json",
     "portal_data": "data/portal_data.json",
     "markets_news": "data/markets_news.json",
     "knowledge_atlas": "data/knowledge_atlas.json",
-    "llms_txt": "llms.txt"
+    "llms_txt": "llms.txt",
+    "official_world_aggregates": "data/world.json",
+    "ai_insights": "data/ai_insights.json",
+    "provider_register": "data/provider_register.json",
+    "economics_dictionary": "data/economics_dictionary.json",
+    "research_intelligence": "data/research_intelligence.json",
+    "econometric_intelligence": "data/econometric_intelligence.json",
+    "scientific_quality": "data/scientific_quality.json",
+    "supplementary_wdi": "data/wdi_extended.json",
+    "high_frequency_macro": "data/highfreq_macro.json"
   }
 }

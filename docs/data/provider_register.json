@@ -1,45 +1,339 @@
 {
-  "updated_utc": "2027-01-02 02:52 UTC",
+  "schema_version": "2.0",
+  "updated_utc": "2027-01-02 07:00 UTC",
   "providers": [
     {
+      "id": "WDI",
       "provider": "World Bank Group",
-      "dataset": "World Development Indicators (WDI & WLD)",
-      "license": "CC BY 4.0",
-      "status": "Integrated and verified",
-      "frequency": "Annual",
-      "url": "https://data.worldbank.org/"
+      "dataset": "World Development Indicators",
+      "url": "https://data.worldbank.org/",
+      "status_code": "verified_snapshot",
+      "status": "Validated local WDI snapshot",
+      "frequency": "Annual observations; daily refresh target",
+      "license": "World Bank data terms; dataset-specific exceptions apply",
+      "access": "automated",
+      "observations": 92126,
+      "evidence": {
+        "economies": 217,
+        "indicators": 50,
+        "first_year": 2015,
+        "last_year": 2025,
+        "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+        "retrieved_utc": "2027-01-02 06:40:56 UTC",
+        "retrieval_age_hours": 0.33,
+        "observation_status": "source_reported_observation"
+      }
     },
     {
+      "id": "IMF_WEO",
+      "provider": "International Monetary Fund",
+      "dataset": "World Economic Outlook (SDMX 3.0 pilot)",
+      "url": "https://data.imf.org/Datasets/WEO",
+      "status_code": "validated_local_pilot",
+      "status": "Validated local pilot; not public data integration",
+      "frequency": "Semiannual dataset; weekly retrieval check target",
+      "license": "IMF statistical data terms; automated bulk download requires permission",
+      "access": "targeted_automated",
+      "observations": 81,
+      "evidence": {
+        "economies": 3,
+        "indicators": 3,
+        "observation_status_counts": {
+          "unclassified_weo": 81
+        },
+        "retrieved_utc": "2027-01-02T06:29:26.104812+00:00",
+        "retrieval_age_hours": 0.52,
+        "last_attempt_status": "success",
+        "last_http_status": 200,
+        "last_attempt_utc": "2027-01-02T06:29:26.104812+00:00",
+        "source_sha256": "1d7910ba24f79777e124588dbedcec135f375f48850ce6473184e4811bf38242",
+        "publication_status": "local_only_pending_review"
+      }
+    },
+    {
+      "id": "YAHOO",
       "provider": "Yahoo Finance (yfinance)",
-      "dataset": "Equities, Futures, Forex, Yields, Crypto & Frontier Tech",
-      "license": "Non-commercial / Research Prototype",
-      "status": "Integrated (delayed daily snapshots)",
-      "frequency": "6-hour sync",
-      "url": "https://finance.yahoo.com/"
+      "dataset": "Market snapshots",
+      "url": "https://finance.yahoo.com/",
+      "status_code": "cache_unqualified",
+      "status": "Cached market data; redistribution and freshness not qualified",
+      "frequency": "Market-dependent",
+      "license": "Redistribution rights review required",
+      "access": "existing_adapter",
+      "observations": 47,
+      "evidence": {
+        "quotes": 47,
+        "stale_flagged": 4,
+        "latest_reported_asof": "2027-01-02",
+        "cache_state": "present"
+      }
     },
     {
-      "provider": "Nepal Stock Exchange (NEPSE)",
-      "dataset": "NEPSE Benchmark Index",
-      "license": "Official Exchange Reference",
-      "status": "Reference-only link (no fabricated quote)",
-      "frequency": "Daily",
-      "url": "https://www.nepalstock.com/"
-    },
-    {
-      "provider": "IMF / OECD / BIS / FAOSTAT",
-      "dataset": "Forecasts, Policy Rates & Food Price Index",
-      "license": "Official Institutional Portals",
-      "status": "Directory linked (SDMX API expansion planned)",
-      "frequency": "Periodic",
-      "url": "https://data.imf.org/"
-    },
-    {
+      "id": "GOOGLE_NEWS",
       "provider": "Google News RSS",
-      "dataset": "Global Economics, AI, AgTech & Quantum Wire",
-      "license": "Headline links to original publishers",
-      "status": "Integrated and verified",
-      "frequency": "6-hour sync",
-      "url": "https://news.google.com/"
+      "dataset": "News headline and publisher links",
+      "url": "https://news.google.com/",
+      "status_code": "cache_unqualified",
+      "status": "Cached headline links; not independent fact verification",
+      "frequency": "Periodic",
+      "license": "Link attribution; publisher content rights apply",
+      "access": "existing_adapter",
+      "observations": 30,
+      "evidence": {
+        "headlines": 30,
+        "cache_state": "present"
+      }
+    },
+    {
+      "id": "FRED",
+      "provider": "Federal Reserve Bank of St. Louis (FRED)",
+      "dataset": "High-frequency macro indicators",
+      "url": "https://fred.stlouisfed.org/",
+      "status_code": "not_available",
+      "status": "Existing adapter; coverage and series rights not qualified",
+      "frequency": "Series-dependent",
+      "license": "Series-specific terms and source attribution required",
+      "access": "existing_adapter",
+      "observations": 0,
+      "evidence": {
+        "series": 0,
+        "cache_state": "present"
+      }
+    },
+    {
+      "id": "NEPSE",
+      "provider": "Nepal Stock Exchange",
+      "dataset": "Exchange reference",
+      "url": "https://www.nepalstock.com/",
+      "status_code": "reference_only",
+      "status": "Reference link only; no quote claimed",
+      "frequency": "Market-dependent",
+      "license": "Permission review required",
+      "access": "reference",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "ILOSTAT",
+      "provider": "International Labour Organization",
+      "dataset": "Employment, wages and labor statistics",
+      "url": "https://ilostat.ilo.org/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "FAOSTAT",
+      "provider": "Food and Agriculture Organization",
+      "dataset": "Agricultural and food-system statistics",
+      "url": "https://www.fao.org/faostat/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "UN_SDG",
+      "provider": "United Nations Statistics Division",
+      "dataset": "SDG indicators",
+      "url": "https://unstats.un.org/sdgs/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "UN_COMTRADE",
+      "provider": "UN Comtrade",
+      "dataset": "Bilateral merchandise trade",
+      "url": "https://comtradeplus.un.org/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "WTO",
+      "provider": "World Trade Organization",
+      "dataset": "Trade and policy statistics",
+      "url": "https://stats.wto.org/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "OECD",
+      "provider": "OECD",
+      "dataset": "Economic policy, productivity and innovation",
+      "url": "https://data-explorer.oecd.org/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "BIS",
+      "provider": "Bank for International Settlements",
+      "dataset": "Banking and financial statistics",
+      "url": "https://data.bis.org/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "UNESCO_UIS",
+      "provider": "UNESCO Institute for Statistics",
+      "dataset": "Education and science statistics",
+      "url": "https://uis.unesco.org/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "ITU",
+      "provider": "International Telecommunication Union",
+      "dataset": "Connectivity and telecommunications",
+      "url": "https://datahub.itu.int/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "WIPO",
+      "provider": "World Intellectual Property Organization",
+      "dataset": "Intellectual property statistics",
+      "url": "https://www.wipo.int/ipstats/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "IRENA",
+      "provider": "International Renewable Energy Agency",
+      "dataset": "Renewable energy statistics",
+      "url": "https://www.irena.org/Data",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "OPENALEX",
+      "provider": "OpenAlex",
+      "dataset": "Scholarly metadata",
+      "url": "https://openalex.org/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "CROSSREF",
+      "provider": "Crossref",
+      "dataset": "Publication and DOI metadata",
+      "url": "https://www.crossref.org/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "VDEM",
+      "provider": "Varieties of Democracy",
+      "dataset": "Governance and institutions",
+      "url": "https://www.v-dem.net/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "NRB",
+      "provider": "Nepal Rastra Bank",
+      "dataset": "Nepal monetary, banking and macroeconomic statistics",
+      "url": "https://www.nrb.org.np/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
+    },
+    {
+      "id": "RBI",
+      "provider": "Reserve Bank of India",
+      "dataset": "India monetary and financial statistics",
+      "url": "https://www.rbi.org.in/",
+      "status_code": "planned",
+      "status": "Planned; not connected or validated",
+      "frequency": "Dataset-dependent",
+      "license": "Terms and API review required",
+      "access": "not_qualified",
+      "observations": null,
+      "evidence": {}
     }
-  ]
+  ],
+  "observation_ontology": {
+    "source_reported_observation": "Published source value; not necessarily final or independently verified.",
+    "historical_at_or_before_actual_cutoff": "WEO observation at or before provider latest-actual-year cutoff.",
+    "estimate_or_projection": "WEO value after provider cutoff; do not label as confirmed actual.",
+    "unclassified_weo": "WEO observation lacking a usable actual-year cutoff.",
+    "missing": "No observation available; never substitute zero.",
+    "retrieval_age": "Age of downloaded snapshot, not the age of each economic observation."
+  },
+  "policy": {
+    "paid_api_required": false,
+    "bulk_access_requires_provider_permission": true,
+    "planned_sources_are_not_operational": true,
+    "unclassified_weo_excluded_from_historical_aggregates": true
+  }
 }

@@ -1,5 +1,7 @@
 {
-  "run_utc": "2027-01-01 19:32:46 UTC",
+  "run_utc": "2027-01-02 06:40:56 UTC",
+  "schema_version": "1.1",
+  "validation_status": "passed",
   "indicators_processed": 50,
   "errors": [],
   "total_verified_rows": 92126,
@@ -7,5 +9,213 @@
   "total_indicators": 50,
   "sources": [
     "World Bank (WDI)"
-  ]
+  ],
+  "coverage_by_indicator": {
+    "NY.GDP.MKTP.CD": {
+      "records": 2287,
+      "status": "success"
+    },
+    "NY.GDP.MKTP.KD": {
+      "records": 2270,
+      "status": "success"
+    },
+    "NY.GDP.PCAP.CD": {
+      "records": 2287,
+      "status": "success"
+    },
+    "NY.GDP.PCAP.PP.CD": {
+      "records": 2177,
+      "status": "success"
+    },
+    "NY.GNP.MKTP.CD": {
+      "records": 2213,
+      "status": "success"
+    },
+    "NY.GNP.PCAP.CD": {
+      "records": 2200,
+      "status": "success"
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+      "records": 2283,
+      "status": "success"
+    },
+    "SP.POP.TOTL": {
+      "records": 2387,
+      "status": "success"
+    },
+    "SP.POP.GROW": {
+      "records": 2386,
+      "status": "success"
+    },
+    "FP.CPI.TOTL.ZG": {
+      "records": 1990,
+      "status": "success"
+    },
+    "GC.DOD.TOTL.GD.ZS": {
+      "records": 489,
+      "status": "success"
+    },
+    "GC.TAX.TOTL.GD.ZS": {
+      "records": 1319,
+      "status": "success"
+    },
+    "FR.INR.LEND": {
+      "records": 1213,
+      "status": "success"
+    },
+    "FR.INR.RINR": {
+      "records": 1211,
+      "status": "success"
+    },
+    "FM.LBL.BMNY.ZG": {
+      "records": 1514,
+      "status": "success"
+    },
+    "NV.AGR.TOTL.ZS": {
+      "records": 2147,
+      "status": "success"
+    },
+    "NV.AGR.TOTL.CD": {
+      "records": 2143,
+      "status": "success"
+    },
+    "NV.IND.TOTL.ZS": {
+      "records": 2176,
+      "status": "success"
+    },
+    "NV.IND.TOTL.CD": {
+      "records": 2172,
+      "status": "success"
+    },
+    "NV.SRV.TOTL.ZS": {
+      "records": 2174,
+      "status": "success"
+    },
+    "NV.SRV.TOTL.CD": {
+      "records": 2170,
+      "status": "success"
+    },
+    "NE.EXP.GNFS.ZS": {
+      "records": 1983,
+      "status": "success"
+    },
+    "NE.IMP.GNFS.ZS": {
+      "records": 1983,
+      "status": "success"
+    },
+    "BN.CAB.XOKA.GD.ZS": {
+      "records": 1997,
+      "status": "success"
+    },
+    "FI.RES.TOTL.CD": {
+      "records": 1860,
+      "status": "success"
+    },
+    "BX.KLT.DINV.CD.WD": {
+      "records": 2203,
+      "status": "success"
+    },
+    "BX.KLT.DINV.WD.GD.ZS": {
+      "records": 2147,
+      "status": "success"
+    },
+    "SL.UEM.TOTL.ZS": {
+      "records": 2043,
+      "status": "success"
+    },
+    "SL.UEM.1524.ZS": {
+      "records": 2043,
+      "status": "success"
+    },
+    "SL.TLF.CACT.ZS": {
+      "records": 2043,
+      "status": "success"
+    },
+    "BX.TRF.PWKR.CD.DT": {
+      "records": 1929,
+      "status": "success"
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+      "records": 1920,
+      "status": "success"
+    },
+    "BM.TRF.PWKR.CD.DT": {
+      "records": 1950,
+      "status": "success"
+    },
+    "SE.ADT.LITR.ZS": {
+      "records": 469,
+      "status": "success"
+    },
+    "SE.ADT.1524.LT.ZS": {
+      "records": 521,
+      "status": "success"
+    },
+    "SE.TER.ENRR": {
+      "records": 1469,
+      "status": "success"
+    },
+    "SP.DYN.LE00.IN": {
+      "records": 2170,
+      "status": "success"
+    },
+    "SP.DYN.IMRT.IN": {
+      "records": 1960,
+      "status": "success"
+    },
+    "SI.POV.GINI": {
+      "records": 733,
+      "status": "success"
+    },
+    "IT.NET.USER.ZS": {
+      "records": 1925,
+      "status": "success"
+    },
+    "IT.CEL.SETS.P2": {
+      "records": 2115,
+      "status": "success"
+    },
+    "IT.NET.BBND.P2": {
+      "records": 2056,
+      "status": "success"
+    },
+    "BX.GSR.CCIS.ZS": {
+      "records": 1920,
+      "status": "success"
+    },
+    "GB.XPD.RSDV.GD.ZS": {
+      "records": 870,
+      "status": "success"
+    },
+    "IP.PAT.RESD": {
+      "records": 1201,
+      "status": "success"
+    },
+    "AG.LND.AGRI.ZS": {
+      "records": 2096,
+      "status": "success"
+    },
+    "AG.YLD.CREL.KG": {
+      "records": 1790,
+      "status": "success"
+    },
+    "AG.PRD.CROP.XD": {
+      "records": 1945,
+      "status": "success"
+    },
+    "EG.ELC.ACCS.ZS": {
+      "records": 2150,
+      "status": "success"
+    },
+    "EG.ELC.RNEW.ZS": {
+      "records": 1427,
+      "status": "success"
+    }
+  },
+  "coverage_retention_threshold": 0.95,
+  "first_observation_year": 2015,
+  "last_observation_year": 2025,
+  "paid_api_calls": 0,
+  "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+  "config_sha256": "3571d6cb18d0d65d9f8acdc59f8ce404b613f57b13c3f0676f944c5c0bfe722d"
 }
