@@ -1,6 +1,7 @@
-"""Build a 3,100+ term A-Z Economics, Digital Economy & Frontier-AI Dictionary (26 lazy-loaded letter files)."""
+"""Build a 3,100+ term A-Z Economics, Digital Economy & Frontier-AI Dictionary (26 lazy-loaded A-Z files)."""
 import json
 import re
+import time
 from pathlib import Path
 import requests
 
@@ -8,8 +9,8 @@ DICT_DIR = Path("docs/data/dict")
 SUMMARY_PATH = Path("docs/data/economics_dictionary.json")
 REVIEW_DATE = "2027-01-01"
 TARGET_TOTAL = 3100
+HEADERS = {"User-Agent": "GlobalEconomicIntelligence/1.0 (https://madhav55dhakal.github.io/global-econ-intelligence/)"}
 
-# Frontier AI (ANI/AGI/ASI), Digital Economy & Core Theory Pack added on top of your existing curated entries
 FRONTIER_AND_CORE_PACK = [
   {"term": "Artificial Narrow Intelligence (ANI)", "jel": "O33", "cat": "AI & Frontier Tech Economics", "def": "AI systems specialized in bounded domains (language, vision, coding, forecasting) that cannot autonomously generalize across unrelated cognitive or physical tasks without retraining.", "plain": "Today's specialized AI—including frontier LLMs and coding agents—that excels at defined tasks but lacks general human-wide adaptability.", "formula": "Domain-Specific Optimization: max E[Reward | Task T]", "app": "Enterprise workflow automation, financial risk scoring, and econometric forecasting.", "ref": "OECD AI Observatory; Stanford AI Index"},
   {"term": "Artificial General Intelligence (AGI)", "jel": "O33", "cat": "AI & Frontier Tech Economics", "def": "AI matching or exceeding human cognitive flexibility across virtually all intellectual domains, capable of autonomous cross-domain learning, causal reasoning, and long-horizon planning.", "plain": "AI that can learn and perform almost any intellectual job a human can do without needing to be retrained for every new task.", "formula": "Cognitive Substitution across Tasks → Potential TFP Inflection", "app": "Macroeconomic modeling of labor-share shifts, compute demand, and sovereign AI competitiveness.", "ref": "Stanford AI Index; IMF AI Preparedness"},
@@ -42,41 +43,89 @@ FRONTIER_AND_CORE_PACK = [
   {"term": "Zero Marginal Cost Economy", "jel": "D24", "cat": "Digital Economy", "def": "Economic sector where digital goods—software, AI queries, media, translations—can be replicated for additional users at near-zero incremental cost after upfront R&D/compute investment.", "plain": "When copying software or AI services for one more customer costs almost nothing, pushing economic value toward energy, land, and human trust.", "formula": "MC → 0  ⇒  High Fixed Cost / Near-Zero Variable Cost Pricing", "app": "Explains freemium business models, digital natural monopolies, and 2050 scarcity shifts.", "ref": "Digital Economics Literature"}
 ]
 
+WIKI_CATEGORIES = [
+    ("Category:Economics_terminology", "Economics Terminology"),
+    ("Category:Macroeconomics", "Macroeconomics"),
+    ("Category:Microeconomics", "Microeconomics"),
+    ("Category:Monetary_economics", "Monetary Economics"),
+    ("Category:International_trade", "International Trade"),
+    ("Category:Financial_markets", "Financial Economics"),
+    ("Category:Development_economics", "Development Economics"),
+    ("Category:Econometrics", "Econometrics & Statistics"),
+    ("Category:Public_economics", "Public Finance & Economics"),
+    ("Category:Behavioral_economics", "Behavioral Economics"),
+    ("Category:Digital_economy", "Digital Economy"),
+    ("Category:Artificial_intelligence", "AI & Frontier Tech Economics"),
+]
 
 def build_explanation_and_app(name, cat, note, org):
-    # Extract the first clean sentence for a concise plain-language summary
-    first_sent = re.split(r"(?<=[.!?])\s+", note)[0].strip()
-    if len(first_sent) > 220:
-        first_sent = first_sent[:217].rsplit(" ", 1)[0] + "..."
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", note) if s.strip()]
+    first = sents[0] if sents else note
+    if len(first) > 220:
+        first = first[:217].rsplit(" ", 1)[0] + "..."
     plain = (
-        f"In practical terms, {name} tracks a measurable dimension of {cat.lower()}. "
-        f"{first_sent} Economists compare changes over time and across countries to separate "
-        f"structural trends from short-term shocks."
+        f"In plain terms, {name} is a core concept in {cat.lower()}. "
+        f"{first} Economists and analysts use it to interpret market behavior, compare economies, and evaluate policy trade-offs."
     )
     app = (
-        f"Used by policymakers, central banks, development agencies, and investors to benchmark "
-        f"national performance in {cat}, evaluate fiscal or regulatory reforms, and ground "
-        f"cross-country econometric comparisons (Source: {org[:120]})."
+        f"Applied by policymakers, central banks, researchers, and market participants in {cat} "
+        f"to benchmark performance, diagnose structural trends, and support evidence-based decisions (Reference: {org[:120]})."
     )
     return plain, app
 
-def clean_term_name(raw_name):
-    # Clean indicator titles into crisp dictionary headwords while preserving clarity
-    name = re.sub(r"\s+", " ", raw_name).strip()
-    return name
+def fetch_wikipedia_concepts(existing_keys, max_terms=1400):
+    terms = []
+    api = "https://en.wikipedia.org/w/api.php"
+    for cat_slug, cat_label in WIKI_CATEGORIES:
+        if len(terms) >= max_terms:
+            break
+        try:
+            params = {
+                "action": "query", "format": "json", "generator": "categorymembers",
+                "gcmtitle": cat_slug, "gcmtype": "page", "gcmlimit": 200,
+                "prop": "extracts", "exintro": 1, "explaintext": 1, "exsentences": 3, "exlimit": "max"
+            }
+            r = requests.get(api, params=params, headers=HEADERS, timeout=15)
+            r.raise_for_status()
+            pages = (r.json().get("query") or {}).get("pages") or {}
+            added = 0
+            for p in pages.values():
+                title = re.sub(r"\s*\([^)]*\)$", "", (p.get("title") or "")).strip()
+                ext = re.sub(r"\s+", " ", (p.get("extract") or "")).strip()
+                if not title or not title[0].isalpha() or len(ext) < 60:
+                    continue
+                if any(title.lower().startswith(x) for x in ("list of ", "index of ", "outline of ", "category:", "portal:", "template:")):
+                    continue
+                key = title.lower()
+                if key in existing_keys:
+                    continue
+                existing_keys.add(key)
+                plain, app = build_explanation_and_app(title, cat_label, ext, "Encyclopedic Economics Reference")
+                terms.append({
+                    "term": title, "cat": cat_label, "def": ext, "plain": plain, "app": app,
+                    "ref": f"Wikipedia Economics Archive · {cat_label}", "reviewed": REVIEW_DATE, "type": "concept"
+                })
+                added += 1
+                if len(terms) >= max_terms:
+                    break
+            print(f"Concepts [{cat_label}]: +{added} (running total: {len(terms)})")
+            time.sleep(0.15)
+        except Exception as e:
+            print(f"Skipped {cat_label}: {type(e).__name__}")
+    return terms
 
-def fetch_worldbank_dictionary_terms(existing_keys, needed):
+def fetch_worldbank_terms(existing_keys, needed):
     terms = []
     page = 1
-    while len(terms) < needed and page <= 18:
+    while len(terms) < needed and page <= 20:
         url = f"https://api.worldbank.org/v2/indicator?format=json&per_page=1000&page={page}"
-        r = requests.get(url, timeout=25, headers={"User-Agent": "GlobalEconomicIntelligence/1.0"})
+        r = requests.get(url, timeout=25, headers=HEADERS)
         r.raise_for_status()
         payload = r.json()
         if not isinstance(payload, list) or len(payload) < 2 or not payload[1]:
             break
         for row in payload[1]:
-            name = clean_term_name(row.get("name", ""))
+            name = re.sub(r"\s+", " ", (row.get("name") or "")).strip()
             note = re.sub(r"\s+", " ", (row.get("sourceNote") or "")).strip()
             org = re.sub(r"\s+", " ", (row.get("sourceOrganization") or "World Bank Open Data")).strip()
             ind_id = row.get("id", "")
@@ -90,29 +139,21 @@ def fetch_worldbank_dictionary_terms(existing_keys, needed):
             existing_keys.add(key)
             plain, app = build_explanation_and_app(name, cat, note, org)
             terms.append({
-                "term": name,
-                "cat": cat,
-                "def": note,
-                "plain": plain,
-                "app": app,
-                "ind": ind_id,
-                "ref": org[:180],
-                "reviewed": REVIEW_DATE,
-                "type": "official_indicator"
+                "term": name, "cat": cat, "def": note, "plain": plain, "app": app,
+                "ind": ind_id, "ref": org[:180], "reviewed": REVIEW_DATE, "type": "official_indicator"
             })
             if len(terms) >= needed:
                 break
-        print(f"Page {page}: accumulated {len(terms)} official institutional definitions...")
+        print(f"World Bank Page {page}: accumulated {len(terms)} institutional terms...")
         page += 1
     return terms
 
 def main():
-    # 1. Load existing rich curated entries
     curated = []
     if SUMMARY_PATH.exists():
         old = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
         for t in old.get("terms", []):
-            if t.get("type") != "official_indicator":
+            if t.get("type") not in ("official_indicator", "concept"):
                 t["reviewed"] = REVIEW_DATE
                 curated.append(t)
 
@@ -123,15 +164,14 @@ def main():
             curated.append(item)
             seen.add(item["term"].lower())
 
-    print(f"Curated core + Digital/AI/AGI/ASI entries: {len(curated)}")
+    print(f"1. Curated deep theory + Digital/AI/AGI/ASI entries: {len(curated)}")
+    wiki_terms = fetch_wikipedia_concepts(seen, max_terms=1400)
+    needed = max(0, TARGET_TOTAL - len(curated) - len(wiki_terms))
+    wb_terms = fetch_worldbank_terms(seen, needed)
 
-    # 2. Fetch official World Bank institutional definitions to exceed 3,000+ headwords
-    needed = max(0, TARGET_TOTAL - len(curated))
-    wb_terms = fetch_worldbank_dictionary_terms(seen, needed)
-    all_terms = curated + wb_terms
+    all_terms = curated + wiki_terms + wb_terms
     all_terms.sort(key=lambda x: x["term"].lower())
 
-    # 3. Split into 26 lazy-loaded letter files (a.json ... z.json) + compact search index
     DICT_DIR.mkdir(parents=True, exist_ok=True)
     buckets = {ch: [] for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}
     for t in all_terms:
@@ -139,8 +179,7 @@ def main():
         if ch in buckets:
             buckets[ch].append(t)
 
-    index_rows = []
-    counts = {}
+    index_rows, counts = [], {}
     for ch, items in buckets.items():
         counts[ch] = len(items)
         out_p = DICT_DIR / f"{ch.lower()}.json"
@@ -148,33 +187,26 @@ def main():
         tmp.write_text(json.dumps({"letter": ch, "count": len(items), "terms": items}, separators=(",", ":")), encoding="utf-8")
         tmp.replace(out_p)
         for i, it in enumerate(items):
-            # Compact index tuple: [term, category, letter, index_in_letter_file, is_curated]
-            index_rows.append([it["term"], it["cat"], ch, i, 0 if it.get("type") == "official_indicator" else 1])
+            tier = 2 if it.get("type") not in ("official_indicator", "concept") else (1 if it.get("type") == "concept" else 0)
+            index_rows.append([it["term"], it["cat"], ch, i, tier])
 
     idx_path = DICT_DIR / "index.json"
     tmp_idx = idx_path.with_suffix(".tmp")
     tmp_idx.write_text(json.dumps({
-        "total": len(all_terms),
-        "curated_count": len(curated),
-        "reviewed": REVIEW_DATE,
-        "counts": counts,
-        "items": index_rows
+        "total": len(all_terms), "curated_count": len(curated),
+        "reviewed": REVIEW_DATE, "counts": counts, "items": index_rows
     }, separators=(",", ":")), encoding="utf-8")
     tmp_idx.replace(idx_path)
 
-    # 4. Keep docs/data/economics_dictionary.json as lightweight manifest + curated core (keeps check_portal.py & AI fast)
     tmp_sum = SUMMARY_PATH.with_suffix(".tmp")
     tmp_sum.write_text(json.dumps({
-        "count": len(all_terms),
-        "curated_count": len(curated),
-        "reviewed": REVIEW_DATE,
-        "sharded": True,
-        "terms": curated
+        "count": len(all_terms), "curated_count": len(curated),
+        "reviewed": REVIEW_DATE, "sharded": True, "terms": curated
     }, separators=(",", ":")), encoding="utf-8")
     tmp_sum.replace(SUMMARY_PATH)
 
     non_empty = "".join(ch for ch, n in counts.items() if n > 0)
-    print(f"SUCCESS: Built {len(all_terms):,} A-Z dictionary terms across {len(non_empty)} letters ({non_empty}) in docs/data/dict/!")
+    print(f"SUCCESS: Built {len(all_terms):,} A-Z economic vocabulary terms across {len(non_empty)} letters ({non_empty})!")
 
 if __name__ == "__main__":
     main()
