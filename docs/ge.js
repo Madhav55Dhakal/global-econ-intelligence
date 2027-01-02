@@ -28,7 +28,7 @@ const box = $("content"), panel = $("panel");
 function openView(title) { box.replaceChildren(el("h2", title)); if (!panel.open) panel.showModal(); panel.scrollTop = 0; }
 $("close").onclick = () => panel.close();
 
-let data, worldData = {}, aiData = {}, ind, rows = [], catalog = [], assets = [], articles = [], mapVersion = 0, lastTplJson = "";
+let data, worldData = {}, aiData = {}, dictTerms = [], conflictAlerts = [], ind, rows = [], catalog = [], assets = [], articles = [], mapVersion = 0, lastTplJson = "";
 let watchlist = JSON.parse(localStorage.getItem("gei_watchlist") || "[]");
 
 // THEME & NAVIGATION
@@ -343,6 +343,18 @@ function markets(m) {
     const pct = Number.isFinite(a.pct_change) ? `${a.pct_change >= 0 ? "+" : ""}${a.pct_change.toFixed(2)}%` : "";
     $("tape").append(btn(`${a.name} ${a.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${pct}`, () => asset(a), ""));
   }
+  conflictAlerts = m.geopolitics_conflicts || [];
+  $("conflictSync").textContent = `Last Kathmandu Sync: ${m.updated_npt || m.updated_utc} · Automated hourly refresh for conflicts, shipping chokepoints, and shock commodities.`;
+  const shockSyms = new Set(["CL=F", "BZ=F", "GC=F", "NG=F", "ZW=F", "DX-Y.NYB"]);
+  renderAssetGrid("conflictMarkets", assets.filter(a => shockSyms.has(a.symbol)));
+  options("conflictFilter", "All Conflict Channels", conflictAlerts.map(c => c.channel));
+  $("conflictFilter").onchange = () => {
+    const f = $("conflictFilter").value;
+    $("conflictFeed").replaceChildren(...conflictAlerts.filter(c => !f || c.channel === f).map(c =>
+      link(`[${c.impact}] ${c.title} — ${c.source} (${c.published || "Recent"})`, c.link)
+    ));
+  };
+  $("conflictFilter").onchange();
   articles = m.news || [];
   options("topic", "All topics", articles.map(n => n.topic));
   $("topic").onchange = () => $("news").replaceChildren(...articles.filter(n => !$("topic").value || n.topic === $("topic").value).map(n => link(`[${n.topic}] ${n.title} · ${n.source || ""}`, n.link)));
@@ -389,6 +401,39 @@ $("tplGenBtn").onclick = () => {
 };
 $("tplDlBtn").onclick = () => { if (!lastTplJson) $("tplGenBtn").click(); download("new_economic_topic.json", lastTplJson, "application/json"); };
 
+
+// A-Z ECONOMICS DICTIONARY
+let activeLetter = "ALL";
+function renderDictionary() {
+  const q = $("dictSearch").value.trim().toLowerCase();
+  const list = dictTerms.filter(t => {
+    const matchL = activeLetter === "ALL" || t.term.toUpperCase().startsWith(activeLetter);
+    const matchQ = !q || (t.term + " " + t.cat + " " + t.def + " " + (t.formula || "") + " " + (t.app || "")).toLowerCase().includes(q);
+    return matchL && matchQ;
+  });
+  $("dictCount").textContent = `${list.length} of ${dictTerms.length} terms`;
+  const root = $("dictList"); root.replaceChildren();
+  for (const t of list) {
+    const det = el("details"); det.open = Boolean(q);
+    det.append(
+      el("summary", `${t.term}  —  [${t.cat}]`),
+      el("p", t.def),
+      el("p", `Formula / Mechanism: ${t.formula}`),
+      el("p", `Real-World Application: ${t.app}`),
+      el("p", `Primary Reference: ${t.ref}`, "muted"),
+      btn("Ask Hybrid AI Economist", () => openAiWith("Explain " + t.term))
+    );
+    root.append(det);
+  }
+}
+function loadDictionary(d) {
+  dictTerms = d.terms || [];
+  const letters = ["ALL", ...new Set(dictTerms.map(t => t.term[0].toUpperCase()))].sort((a, b) => a === "ALL" ? -1 : b === "ALL" ? 1 : a.localeCompare(b));
+  $("dictAlpha").replaceChildren(...letters.map(L => btn(L, () => { activeLetter = L; renderDictionary(); })));
+  $("dictSearch").oninput = renderDictionary;
+  renderDictionary();
+}
+
 // HYBRID AI ECONOMIST (FIXED — NO CRASH)
 function buildLocalEvidence(q) {
   const ql = q.toLowerCase(), lines = [];
@@ -419,6 +464,15 @@ function buildLocalEvidence(q) {
   if (scored.length) {
     lines.push("\nECONOMICS & FRONTIER-TECH REFERENCE:");
     for (const { it } of scored) lines.push(`• ${it.name}: ${it.desc}` + (it.formula ? ` Formula: ${it.formula}.` : ""));
+  }
+  const dHits = dictTerms.filter(t => ql.includes(t.term.toLowerCase()) || words.some(w => t.term.toLowerCase().includes(w))).slice(0, 3);
+  if (dHits.length) {
+    lines.push("\nECONOMICS DICTIONARY (SCIENTIFIC DEFINITION):");
+    for (const t of dHits) lines.push(`• ${t.term} [${t.cat}]: ${t.def} | Mechanism: ${t.formula} | Application: ${t.app} (Ref: ${t.ref})`);
+  }
+  if (["war", "conflict", "attack", "missile", "sanction", "hormuz", "geopolitic"].some(k => ql.includes(k)) && conflictAlerts.length) {
+    lines.push("\nLATEST CONFLICT & GEOPOLITICAL SHOCK ALERTS:");
+    for (const c of conflictAlerts.slice(0, 4)) lines.push(`• [${c.impact}] ${c.title} (${c.source})`);
   }
   if (!lines.length && aiData.executive_brief) {
     lines.push("EXECUTIVE GLOBAL BRIEF:\n" + aiData.executive_brief + "\n\nSOUTH ASIA PULSE:\n" + (aiData.south_asia_pulse || ""));
@@ -503,3 +557,5 @@ load("ai_insights", aiInsights, "aiBriefText");
 load("markets_news", markets, "marketDate");
 load("knowledge_atlas", atlas, "atlas");
 load("provider_register", providers, "providers");
+
+load("economics_dictionary", loadDictionary, "dictCount");
