@@ -114,42 +114,30 @@
 
       <!-- 2. EMBEDDED HYBRID AI ECONOMIST -->
       <section id="p-ai" class="page">
-        <span class="eyebrow">Hybrid AI Economist · Deterministic Evidence + Optional Generative Synthesis</span>
-        <h1>What would you like to ask the Hybrid AI Economist?</h1>
-        <p class="muted" id="aiStatusLine" style="margin:4px 0 10px">Mode: Local Grounded Engine (217 economies, 50 WDI series, FRED, markets, conflicts &amp; 3,100+ dictionary shards).</p>
+        <h1 style="margin:0 0 12px">What would you like to ask?</h1>
 
-        <div class="dict-hero" style="padding:12px 14px;margin:0 0 12px">
-          <div class="row" style="margin:0">
-            <input id="aiWorkerUrl" type="text" placeholder="Optional Cloudflare Worker URL (https://...workers.dev)" style="flex:1;min-width:220px">
-            <input id="aiRamKey" type="password" autocomplete="off" placeholder="Optional Gemini Key (RAM only — never saved)" style="width:240px">
-            <button id="aiSaveBridge" class="btn">Apply Session Bridge</button>
-            <button id="aiForgetBridge" class="btn">Clear RAM Key</button>
-          </div>
-          <div class="row" style="margin:8px 0 0">
-            <select id="aiCountryCtx" aria-label="Country context"></select>
-            <select id="aiIndicatorCtx" aria-label="Indicator context"></select>
-            <input id="aiCorpusSearch" type="search" placeholder="Deep corpus filter (e.g., inflation, debt, lithium, quantum, Nepal)..." style="flex:1;min-width:200px">
-            <button id="aiRunCorpusSearch" class="btn">Search All Layers</button>
-          </div>
-          <div id="aiCorpusHits" class="muted" style="font-size:12.5px;margin-top:6px"></div>
+        <div class="ai-composer" style="margin-bottom:10px">
+          <select id="aiMode" aria-label="Mode">
+            <option value="auto">Quick</option>
+            <option value="compare">Compare</option>
+            <option value="policy">Policy</option>
+            <option value="scenario">Scenario</option>
+            <option value="concept">Concept</option>
+          </select>
+          <input id="aiInput" type="text" data-testid="ai-input" placeholder="Search economies, indicators, markets, or concepts...">
+          <button id="aiSubmit" class="btn btn-primary" data-testid="ai-submit" type="button">Search</button>
+          <button id="aiStop" class="btn" type="button">Stop</button>
+          <button id="aiExportMd" class="btn" type="button">.md</button>
+          <button id="aiClear" class="btn" type="button">Clear</button>
         </div>
 
-        <div class="row" id="aiSamples"></div>
-        <div id="aiThread" class="chat-box" aria-live="polite"></div>
-        <div class="row">
-          <select id="aiMode" aria-label="Response mode">
-            <option value="auto">Quick Answer</option>
-            <option value="compare">Comparative Analysis</option>
-            <option value="policy">Policy Brief</option>
-            <option value="scenario">Scenario Simulation</option>
-            <option value="concept">Academic Explanation</option>
-            <option value="research">Research Assistant</option>
-          </select>
-          <input id="aiInput" type="text" data-testid="ai-input" placeholder="Ask any question: compare economies, simulate a 50 bps rate hike during an oil shock, look up terms..." style="flex:1;min-width:260px">
-          <button id="aiSubmit" class="btn btn-primary" data-testid="ai-submit">Check with Hybrid AI Economist</button>
-          <button id="aiStop" class="btn">Stop</button>
-          <button id="aiExportMd" class="btn">Export Session (.md)</button>
-          <button id="aiClear" class="btn">Clear</button>
+        <div class="ai-samples" id="aiSamples"></div>
+        <div id="aiThread" class="chat-box ai-thread-lg" aria-live="polite"></div>
+
+        <div hidden>
+          <select id="aiCountryCtx"></select>
+          <select id="aiIndicatorCtx"></select>
+          <span id="aiStatusLine"></span>
         </div>
       </section>
 

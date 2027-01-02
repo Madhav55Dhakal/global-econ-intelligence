@@ -695,12 +695,7 @@ function loadHighFreq(d) {
 }
 
 // HYBRID AI ECONOMIST (DEEP MULTI-LAYER SEARCH + DETERMINISTIC ENGINE + SESSION BRIDGE)
-function updateAiStatusLine() {
-  if (!$("aiStatusLine")) return;
-  const bridge = aiRamKey
-    ? "Live Gemini (Browser RAM Key — not persisted)"
-    : aiWorkerUrl
-      ? `Live Worker Bridge (${aiWorkerUrl})`
+function updateAiStatusLine() { if ($("aiStatusLine")) $("aiStatusLine").textContent = ""; })`
       : "Deterministic Local Engine (no API key required; grounded in WDI, FRED, markets, conflicts & 3,100+ dictionary shards)";
   $("aiStatusLine").textContent = `Active Engine: ${bridge}`;
 }
@@ -824,7 +819,9 @@ async function buildLocalEvidence(q) {
 
 function appendWelcome() {
   const t = $("aiThread");
-  if (!t.childElementCount) t.append(el("div", "Hybrid AI Economist ready. Ask any question across 217 economies, 50 WDI indicators, FRED, live markets, war/conflict shocks, or the 3,100+ A–Z Economics Dictionary. Use 'Search All Layers' for instant corpus lookup, or attach a Cloudflare Worker / session RAM key for live generative synthesis.", "msg-ai"));
+  if (t && !t.childElementCount) {
+    t.append(el("div", "Ask any question about economies, indicators, markets, or economic concepts.", "msg-ai"));
+  }
 }
 appendWelcome();
 
@@ -1007,3 +1004,19 @@ if ($("heroLaunchAi")) $("heroLaunchAi").onclick = () => openAiWith();
 if ($("heroOpenMap")) $("heroOpenMap").onclick = () => switchTab("p-indicators");
 if ($("heroOpenConflicts")) $("heroOpenConflicts").onclick = () => switchTab("p-conflicts");
 if ($("heroOpenDict")) $("heroOpenDict").onclick = () => switchTab("p-dictionary");
+
+if ($("aiBridgeToggle") && $("aiBridgeDrawer")) {
+  $("aiBridgeToggle").onclick = () => {
+    const open = $("aiBridgeDrawer").hasAttribute("hidden");
+    if (open) $("aiBridgeDrawer").removeAttribute("hidden");
+    else $("aiBridgeDrawer").setAttribute("hidden", "");
+    $("aiBridgeToggle").setAttribute("aria-expanded", String(open));
+  };
+}
+const _origUpdateAiStatus = typeof updateAiStatusLine === "function" ? updateAiStatusLine : null;
+updateAiStatusLine = function() {
+  if (_origUpdateAiStatus) _origUpdateAiStatus();
+  if ($("aiEnginePill")) {
+    $("aiEnginePill").textContent = aiRamKey ? "Gemini RAM Key" : aiWorkerUrl ? "Worker Bridge" : "Local Grounded · $0";
+  }
+};
