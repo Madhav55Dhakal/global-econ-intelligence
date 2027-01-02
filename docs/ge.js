@@ -1,4 +1,5 @@
 "use strict";
+const AI_PROXY_URL = "";
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
 const btn = (t, f, cls = "btn") => { const n = el("button", t, cls); n.onclick = f; return n; };
@@ -28,7 +29,7 @@ const box = $("content"), panel = $("panel");
 function openView(title) { box.replaceChildren(el("h2", title)); if (!panel.open) panel.showModal(); panel.scrollTop = 0; }
 $("close").onclick = () => panel.close();
 
-let data, worldData = {}, aiData = {}, dictTerms = [], conflictAlerts = [], ind, rows = [], catalog = [], assets = [], articles = [], mapVersion = 0, lastTplJson = "";
+let data, worldData = {}, aiData = {}, dictTerms = [], conflictAlerts = [], highFreq = [], ind, rows = [], catalog = [], assets = [], articles = [], mapVersion = 0, lastTplJson = "";
 let watchlist = JSON.parse(localStorage.getItem("gei_watchlist") || "[]");
 
 // THEME & NAVIGATION
@@ -402,36 +403,52 @@ $("tplGenBtn").onclick = () => {
 $("tplDlBtn").onclick = () => { if (!lastTplJson) $("tplGenBtn").click(); download("new_economic_topic.json", lastTplJson, "application/json"); };
 
 
-// A-Z ECONOMICS DICTIONARY
-let activeLetter = "ALL";
+// A-Z ECONOMICS DICTIONARY (MERRIAM-WEBSTER STYLE)
+let activeLetter = "ALL", activeTerm = null;
+function showDictEntry(t) {
+  activeTerm = t;
+  const root = $("dictEntry"); root.replaceChildren();
+  if (!t) { root.append(el("p", "Select a term from the A–Z list to read its full scientific definition.")); return; }
+  const related = dictTerms.filter(x => x.term !== t.term && x.cat === t.cat).slice(0, 4);
+  root.append(el("span", t.cat, "badge"), el("h2", t.term), el("p", `1. Scientific Definition: ${t.def}`, "dict-def"), el("div", `Formula / Mechanism: ${t.formula}`, "dict-box"), el("div", `Real-World Policy & Market Application: ${t.app}`, "dict-box"), el("p", `Authoritative Source / Citation: ${t.ref}`, "muted"));
+  const act = el("div", null, "row"); act.append(btn("Ask Hybrid AI Economist to Explain Deeper", () => openAiWith("Explain " + t.term), "btn btn-primary")); root.append(act);
+  if (related.length) {
+    root.append(el("h3", "Related Terms in " + t.cat));
+    const rRow = el("div", null, "row"); for (const r of related) rRow.append(btn(r.term, () => { showDictEntry(r); renderDictionary(); })); root.append(rRow);
+  }
+}
 function renderDictionary() {
   const q = $("dictSearch").value.trim().toLowerCase();
-  const list = dictTerms.filter(t => {
-    const matchL = activeLetter === "ALL" || t.term.toUpperCase().startsWith(activeLetter);
-    const matchQ = !q || (t.term + " " + t.cat + " " + t.def + " " + (t.formula || "") + " " + (t.app || "")).toLowerCase().includes(q);
-    return matchL && matchQ;
-  });
-  $("dictCount").textContent = `${list.length} of ${dictTerms.length} terms`;
-  const root = $("dictList"); root.replaceChildren();
+  const list = dictTerms.filter(t => (activeLetter === "ALL" || t.term.toUpperCase().startsWith(activeLetter)) && (!q || (t.term + " " + t.cat + " " + t.def + " " + (t.formula || "") + " " + (t.app || "")).toLowerCase().includes(q)));
+  $("dictCount").textContent = `${list.length} of ${dictTerms.length} entries`;
+  const idx = $("dictIndex"); idx.replaceChildren();
   for (const t of list) {
-    const det = el("details"); det.open = Boolean(q);
-    det.append(
-      el("summary", `${t.term}  —  [${t.cat}]`),
-      el("p", t.def),
-      el("p", `Formula / Mechanism: ${t.formula}`),
-      el("p", `Real-World Application: ${t.app}`),
-      el("p", `Primary Reference: ${t.ref}`, "muted"),
-      btn("Ask Hybrid AI Economist", () => openAiWith("Explain " + t.term))
-    );
-    root.append(det);
+    const b = el("button", t.term, "dict-item" + (activeTerm && activeTerm.term === t.term ? " active" : ""));
+    b.onclick = () => { showDictEntry(t); renderDictionary(); }; idx.append(b);
   }
+  if (!list.length) $("dictEntry").replaceChildren(el("p", `No exact match for "${q}".`), btn(`Ask Hybrid AI Economist about "${q}"`, () => openAiWith(q), "btn btn-primary"));
+  else if (!activeTerm || !list.some(x => x.term === activeTerm.term)) showDictEntry(list[0]);
 }
 function loadDictionary(d) {
   dictTerms = d.terms || [];
-  const letters = ["ALL", ...new Set(dictTerms.map(t => t.term[0].toUpperCase()))].sort((a, b) => a === "ALL" ? -1 : b === "ALL" ? 1 : a.localeCompare(b));
-  $("dictAlpha").replaceChildren(...letters.map(L => btn(L, () => { activeLetter = L; renderDictionary(); })));
-  $("dictSearch").oninput = renderDictionary;
-  renderDictionary();
+  const allLetters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"], alpha = $("dictAlpha");
+  function drawAlpha() { alpha.replaceChildren(...allLetters.map(L => btn(L, () => { activeLetter = L; drawAlpha(); renderDictionary(); }, "btn" + (activeLetter === L ? " active" : "")))); }
+  drawAlpha();
+  if (dictTerms.length) {
+    const wotd = dictTerms[new Date().getDate() % dictTerms.length];
+    $("dictWotd").replaceChildren("Featured Term of the Day: ", btn(wotd.term, () => { activeLetter = "ALL"; drawAlpha(); showDictEntry(wotd); renderDictionary(); }));
+  }
+  $("dictSearch").oninput = renderDictionary; renderDictionary();
+}
+function loadHighFreq(d) {
+  highFreq = d.indicators || [];
+  $("hfSync").textContent = highFreq.length ? `Updated ${d.updated_npt || ""} · Official FRED Series` : "Syncing via cloud runner (10-min schedule)…";
+  const g = $("hfGrid"); g.replaceChildren();
+  for (const x of highFreq) {
+    g.append(makeCard(`${x.name} [${x.timing}]`, `${fmt(x.latest_val)} ${x.unit === "%" ? "%" : ""}`, `${x.change >= 0 ? "+" : ""}${x.change.toFixed(2)} · As of ${x.latest_date}`, () => {
+      openView(`${x.name} (${x.id})`); box.append(el("p", `${x.cat} · Timing: ${x.timing} · Unit: ${x.unit} · Latest: ${x.latest_date}`), link("Official FRED Series ↗", x.source, "btn")); graph([{ name: x.name, hist: x.hist }], box);
+    }));
+  }
 }
 
 // HYBRID AI ECONOMIST (FIXED — NO CRASH)
@@ -559,3 +576,6 @@ load("knowledge_atlas", atlas, "atlas");
 load("provider_register", providers, "providers");
 
 load("economics_dictionary", loadDictionary, "dictCount");
+
+load("highfreq_macro", loadHighFreq, "hfSync");
+setInterval(() => { load("markets_news", markets, "marketDate"); load("highfreq_macro", loadHighFreq, "hfSync"); load("ai_insights", aiInsights, "aiBriefText"); }, 300000);

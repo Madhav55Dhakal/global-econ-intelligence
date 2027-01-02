@@ -19,7 +19,7 @@
         <div class="brand-sub">Autonomous Intelligence Hub</div>
       </div>
     </div>
-    <button class="nav-btn active" data-tab="p-overview" data-testid="nav-overview">Command Center</button>
+    <button class="nav-btn active" data-tab="p-overview" data-testid="nav-overview">Home</button>
     <button class="nav-btn" data-tab="p-ai" data-testid="nav-ai">Hybrid AI Economist <span class="badge">AI</span></button>
     <button class="nav-btn" data-tab="p-indicators" data-testid="nav-indicators">Indicators &amp; Map</button>
     <button class="nav-btn" data-tab="p-countries" data-testid="nav-countries">Countries (217)</button>
@@ -45,7 +45,7 @@
         <div id="matches" aria-live="polite"></div>
       </div>
       <div class="top-actions">
-        <span class="badge" id="telemetryBadge" data-testid="telemetry-status">SYNCED · HOURLY AUTO</span>
+        <span class="badge" id="telemetryBadge" data-testid="telemetry-status">AUTO-SYNC · 10M</span>
         <button id="themeBtn" class="btn" data-testid="theme-toggle">Light / Dark</button>
         <button id="launch" class="btn btn-primary" data-testid="launch-ai">Launch AI Economist</button>
       </div>
@@ -61,6 +61,12 @@
         <p class="muted" id="status" aria-live="polite">Loading verified global datasets…</p>
 
         <div id="world" class="grid" data-testid="world-aggregates"></div>
+
+        <div class="row" style="justify-content:space-between;margin-top:18px">
+          <h3 style="margin:0">High-Frequency Macro Indicators (CPI, Core CPI, PCE, PPI, U-3/U-6, NFP, M2 &amp; Yield Curve)</h3>
+          <span id="hfSync" class="muted"></span>
+        </div>
+        <div id="hfGrid" class="grid"></div>
 
         <div class="grid-2">
           <div class="card">
@@ -183,16 +189,22 @@
         <div id="conflictFeed"></div>
       </section>
 
-      <!-- COMPLETE A-Z ECONOMICS DICTIONARY -->
+      <!-- MERRIAM-WEBSTER STYLE A-Z ECONOMICS DICTIONARY -->
       <section id="p-dictionary" class="page">
-        <span class="eyebrow">Scientific Terminology • Formulas • Policy Applications • Citations</span>
-        <h1>A–Z Dictionary of Economics &amp; Frontier Technology</h1>
-        <div class="row">
-          <input id="dictSearch" type="search" placeholder="Search any economic term, formula, or institution (e.g., CPI, Gini, Repo Rate, Stagflation, FIPS 203)..." style="flex:1;min-width:280px">
-          <span id="dictCount" class="muted"></span>
+        <span class="eyebrow">Authoritative Dictionary of Economics • Scientific Definitions • Formulas • Citations</span>
+        <h1>Dictionary of Economics &amp; Frontier Technology</h1>
+        <div class="dict-hero">
+          <div class="row">
+            <input id="dictSearch" type="search" placeholder="Look up any economic term (e.g., Inflation, CPI, Gini Coefficient, Repo Rate, Stagflation, FIPS 203)..." style="flex:1;min-width:260px">
+            <span id="dictCount" class="badge"></span>
+          </div>
+          <div id="dictAlpha" class="alpha-bar"></div>
+          <div id="dictWotd" class="muted" style="font-size:13px;margin-top:6px"></div>
         </div>
-        <div id="dictAlpha" class="row"></div>
-        <div id="dictList"></div>
+        <div class="dict-layout">
+          <aside id="dictIndex" class="dict-index" aria-label="Alphabetical term list"></aside>
+          <article id="dictEntry" class="dict-entry" aria-live="polite"></article>
+        </div>
       </section>
 
       <!-- 6. POLICY & FORECASTS -->

@@ -1,18 +1,20 @@
-name: Hourly Markets, Conflicts & Agent Endpoints Sync
+name: 10-Minute Shock News, Markets & High-Frequency Macro Sync
 
 on:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency: gei-data-refresh
+concurrency:
+  group: gei-data-refresh
+  cancel-in-progress: false
 
 jobs:
-  hourly-refresh:
-    timeout-minutes: 15
+  fast-refresh:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -30,18 +32,22 @@ jobs:
       - name: Install lightweight dependencies
         run: pip install requests yfinance feedparser
 
-      - name: Refresh markets, commodities, crypto & war/conflict wire
+      - name: Refresh markets, commodities, crypto & shock/conflict wire
         run: python scripts/fetch_markets_and_news.py
+
+      - name: Refresh high-frequency FRED macro indicators
+        continue-on-error: true
+        run: python scripts/fetch_fred_highfreq.py
 
       - name: Refresh agent endpoints (llms.txt & api/state.json)
         run: python scripts/build_agent_endpoints.py
 
-      - name: Commit and push hourly snapshot
+      - name: Commit and push updated snapshot
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Econ-Bot"
-          git add docs/data/markets_news.json docs/data/provider_register.json docs/api/state.json docs/llms.txt
-          git diff --quiet && git diff --staged --quiet || git commit -m "Hourly sync: markets, commodities, crypto & conflict alerts"
+          git add docs/data/markets_news.json docs/data/highfreq_macro.json docs/data/provider_register.json docs/api/state.json docs/llms.txt
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-sync: 10-min markets, shock news & high-frequency macro"
           git push origin main

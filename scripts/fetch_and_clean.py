@@ -33,7 +33,7 @@ def fetch_wb_indicator(cfg, valid_countries, now_utc):
     page = 1
     while True:
         url = f"{WB_BASE}/country/all/indicator/{code}"
-        params = {"format": "json", "date": "2015:2026", "per_page": 5000, "page": page}
+        params = {"format": "json", "date": f"2015:{datetime.now(timezone.utc).year}", "per_page": 5000, "page": page}
         r = requests.get(url, params=params, headers=HEADERS, timeout=120)
         r.raise_for_status()
         payload = r.json()
