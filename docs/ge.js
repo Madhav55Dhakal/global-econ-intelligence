@@ -403,26 +403,43 @@ $("tplGenBtn").onclick = () => {
 $("tplDlBtn").onclick = () => { if (!lastTplJson) $("tplGenBtn").click(); download("new_economic_topic.json", lastTplJson, "application/json"); };
 
 
-// A-Z ECONOMICS DICTIONARY (MERRIAM-WEBSTER STYLE)
+// A-Z ECONOMICS DICTIONARY (MERRIAM-WEBSTER FULL ACADEMIC DETAIL EDITION)
 let activeLetter = "ALL", activeTerm = null;
 
 function showDictEntry(t) {
   activeTerm = t;
   const root = $("dictEntry");
   root.replaceChildren();
-  if (!t) { root.append(el("p", "Select a term from the A–Z list to read its full scientific definition.")); return; }
-  const related = dictTerms.filter(x => x.term !== t.term && x.cat === t.cat).slice(0, 4);
-  root.append(
-    el("span", t.cat, "badge"),
-    el("h2", t.term),
-    el("p", `1. Scientific Definition: ${t.def}`, "dict-def"),
-    el("div", `Formula / Mechanism: ${t.formula}`, "dict-box"),
-    el("div", `Real-World Policy & Market Application: ${t.app}`, "dict-box"),
-    el("p", `Authoritative Source / Citation: ${t.ref}`, "muted")
-  );
+  if (!t) { root.append(el("p", "Select a term from the A–Z list to read its complete scientific entry.")); return; }
+
+  const metaRow = el("div", null, "row");
+  metaRow.append(el("span", t.cat, "badge"));
+  if (t.jel) metaRow.append(el("span", "JEL: " + t.jel, "badge"));
+  if (t.reviewed) metaRow.append(el("span", "Reviewed: " + t.reviewed, "muted"));
+
+  root.append(metaRow, el("h2", t.term));
+  root.append(el("p", "Academic Definition: " + t.def, "dict-def"));
+  if (t.plain) root.append(el("div", "Plain-Language Explanation: " + t.plain, "dict-box"));
+  if (t.formula) root.append(el("div", "Core Formula / Mechanism: " + t.formula + (t.vars ? "  |  Variables: " + t.vars : ""), "dict-box"));
+  if (t.example) root.append(el("div", "Worked Numerical Example: " + t.example, "dict-box"));
+  if (t.app) root.append(el("div", "Real-World Policy & Market Application: " + t.app, "dict-box"));
+  if (t.limits) root.append(el("div", "Assumptions & Limitations: " + t.limits, "dict-box"));
+  if (t.misconception) root.append(el("div", "Common Misconception: " + t.misconception, "dict-box"));
+  root.append(el("p", "Verified Institutional Reference: " + (t.ref || "Global Economic Intelligence"), "muted"));
+
   const act = el("div", null, "row");
   act.append(btn("Ask Hybrid AI Economist to Explain Deeper", () => openAiWith("Explain " + t.term), "btn btn-primary"));
+  if (t.ind && data?.series?.[t.ind]) {
+    act.append(btn("Open Live 217-Economy Data on Map →", () => choose(t.ind)));
+  }
+  act.append(btn("Copy Academic Citation", () => {
+    const cite = `${t.term} (${t.cat}). Global Economic Intelligence Dictionary, Madhav Dhakal (Reviewed ${t.reviewed || "2027"}). Primary Reference: ${t.ref}.`;
+    navigator.clipboard?.writeText(cite);
+    alert("Citation copied to clipboard.");
+  }));
   root.append(act);
+
+  const related = dictTerms.filter(x => x.term !== t.term && x.cat === t.cat).slice(0, 5);
   if (related.length) {
     root.append(el("h3", "Related Terms in " + t.cat));
     const rRow = el("div", null, "row");
@@ -433,10 +450,12 @@ function showDictEntry(t) {
 
 function renderDictionary() {
   const q = $("dictSearch").value.trim().toLowerCase();
+  const cat = $("dictCat") ? $("dictCat").value : "";
   const list = dictTerms.filter(t => {
     const matchL = activeLetter === "ALL" || t.term.toUpperCase().startsWith(activeLetter);
-    const matchQ = !q || (t.term + " " + t.cat + " " + t.def + " " + (t.formula || "") + " " + (t.app || "")).toLowerCase().includes(q);
-    return matchL && matchQ;
+    const matchC = !cat || t.cat === cat;
+    const hay = [t.term, t.cat, t.jel, t.def, t.plain, t.formula, t.example, t.app, t.misconception, t.ref].filter(Boolean).join(" ").toLowerCase();
+    return matchL && matchC && (!q || hay.includes(q));
   });
   $("dictCount").textContent = `${list.length} of ${dictTerms.length} entries`;
   const idx = $("dictIndex"); idx.replaceChildren();
@@ -446,7 +465,7 @@ function renderDictionary() {
     idx.append(b);
   }
   if (!list.length) {
-    $("dictEntry").replaceChildren(el("p", `No exact dictionary match for "${q}".`), btn(`Ask Hybrid AI Economist about "${q}"`, () => openAiWith(q), "btn btn-primary"));
+    $("dictEntry").replaceChildren(el("p", `No exact dictionary entry for "${q}".`), btn(`Ask Hybrid AI Economist about "${q}"`, () => openAiWith(q), "btn btn-primary"));
   } else if (!activeTerm || !list.some(x => x.term === activeTerm.term)) {
     showDictEntry(list[0]);
   }
@@ -454,24 +473,23 @@ function renderDictionary() {
 
 function loadDictionary(d) {
   dictTerms = d.terms || [];
-  const allLetters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-  const alpha = $("dictAlpha");
+  if ($("dictCat")) {
+    options("dictCat", "All Economic Branches", dictTerms.map(t => t.cat));
+    $("dictCat").onchange = renderDictionary;
+  }
+  const allLetters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"], alpha = $("dictAlpha");
   function drawAlpha() {
-    alpha.replaceChildren(...allLetters.map(L => {
-      const b = btn(L, () => { activeLetter = L; drawAlpha(); renderDictionary(); }, "btn" + (activeLetter === L ? " active" : ""));
-      return b;
-    }));
+    alpha.replaceChildren(...allLetters.map(L => btn(L, () => { activeLetter = L; drawAlpha(); renderDictionary(); }, "btn" + (activeLetter === L ? " active" : ""))));
   }
   drawAlpha();
   if (dictTerms.length) {
     const wotd = dictTerms[new Date().getDate() % dictTerms.length];
-    $("dictWotd").replaceChildren("Featured Term of the Day: ", btn(wotd.term, () => { activeLetter = "ALL"; drawAlpha(); showDictEntry(wotd); renderDictionary(); }));
+    $("dictWotd").replaceChildren("Featured Term of the Day: ", btn(wotd.term, () => { activeLetter = "ALL"; if ($("dictCat")) $("dictCat").value = ""; drawAlpha(); showDictEntry(wotd); renderDictionary(); }));
   }
   $("dictSearch").oninput = renderDictionary;
   renderDictionary();
 }
 
-// HIGH-FREQUENCY 2026 MACRO INDICATORS (FRED)
 function loadHighFreq(d) {
   highFreq = d.indicators || [];
   $("hfSync").textContent = `Updated ${d.updated_npt || ""} · Official FRED Series`;
