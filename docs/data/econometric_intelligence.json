@@ -32,10 +32,10 @@
         "economies": 111,
         "first_year": 2024,
         "last_year": 2024,
-        "r_squared": 0.7759094069982894,
-        "adjusted_r_squared": 0.7696264931758116,
+        "r_squared": 0.7759094069982895,
+        "adjusted_r_squared": 0.7696264931758117,
         "design_matrix_rank": 4,
-        "condition_number": 459.02092417732797,
+        "condition_number": 459.0209241773283,
         "residual_degrees_of_freedom": 107.0,
         "covariance_estimator": "HC3 heteroskedasticity-robust",
         "country_fixed_effects": false,
@@ -44,31 +44,31 @@
           {
             "variable": "internet",
             "coefficient": 0.034076616396073386,
-            "standard_error": 0.004161986137552151,
-            "p_value_unadjusted": 6.095628670278488e-13,
+            "standard_error": 0.004161986137552157,
+            "p_value_unadjusted": 6.095628670278844e-13,
             "confidence_interval_95": [
-              0.025825964290088245,
-              0.04232726850205853
+              0.025825964290088238,
+              0.042327268502058535
             ]
           },
           {
             "variable": "tertiary",
             "coefficient": 0.008043291477375113,
-            "standard_error": 0.002654073884926408,
-            "p_value_unadjusted": 0.003061500254528253,
+            "standard_error": 0.0026540738849264033,
+            "p_value_unadjusted": 0.0030615002545282036,
             "confidence_interval_95": [
-              0.002781899544679412,
-              0.013304683410070814
+              0.0027818995446794205,
+              0.013304683410070805
             ]
           },
           {
             "variable": "unemployment",
-            "coefficient": -0.0041873178255155685,
-            "standard_error": 0.011284260317698079,
-            "p_value_unadjusted": 0.7113146399048751,
+            "coefficient": -0.004187317825515666,
+            "standard_error": 0.011284260317698094,
+            "p_value_unadjusted": 0.7113146399048691,
             "confidence_interval_95": [
-              -0.026557047824053697,
-              0.01818241217302256
+              -0.026557047824053825,
+              0.018182412173022494
             ]
           }
         ],
@@ -107,7 +107,7 @@
         "r_squared": 0.33120154783556954,
         "adjusted_r_squared": 0.3185028430476372,
         "design_matrix_rank": 4,
-        "condition_number": 604.3452619670669,
+        "condition_number": 604.3452619670668,
         "residual_degrees_of_freedom": 158.0,
         "covariance_estimator": "HC3 heteroskedasticity-robust",
         "country_fixed_effects": false,
@@ -115,32 +115,32 @@
         "coefficients": [
           {
             "variable": "agriculture_land",
-            "coefficient": -0.0027503435118785852,
+            "coefficient": -0.0027503435118785835,
             "standard_error": 0.002633109403355941,
-            "p_value_unadjusted": 0.29783889010602627,
+            "p_value_unadjusted": 0.29783889010602654,
             "confidence_interval_95": [
-              -0.00795097702103055,
-              0.00245028999727338
+              -0.007950977021030549,
+              0.0024502899972733815
             ]
           },
           {
             "variable": "electricity",
-            "coefficient": 0.012174964278906027,
-            "standard_error": 0.0047375104077206215,
-            "p_value_unadjusted": 0.011096798753339118,
+            "coefficient": 0.012174964278905975,
+            "standard_error": 0.00473751040772062,
+            "p_value_unadjusted": 0.011096798753339411,
             "confidence_interval_95": [
-              0.0028179450282260314,
-              0.021531983529586022
+              0.002817945028225983,
+              0.021531983529585966
             ]
           },
           {
             "variable": "internet",
             "coefficient": 0.008399863270935483,
-            "standard_error": 0.003957095809467552,
-            "p_value_unadjusted": 0.035334460722300814,
+            "standard_error": 0.0039570958094675545,
+            "p_value_unadjusted": 0.035334460722300925,
             "confidence_interval_95": [
-              0.0005842347066939129,
-              0.01621549183517705
+              0.0005842347066939077,
+              0.016215491835177058
             ]
           }
         ],
@@ -179,7 +179,7 @@
         "r_squared": 0.4042034443782224,
         "adjusted_r_squared": 0.3357808715029209,
         "design_matrix_rank": 172,
-        "condition_number": 411467.472121755,
+        "condition_number": 411467.4721217542,
         "residual_degrees_of_freedom": 1489.0,
         "covariance_estimator": "Country-clustered robust",
         "country_fixed_effects": true,
@@ -187,32 +187,32 @@
         "coefficients": [
           {
             "variable": "remittances",
-            "coefficient": -0.12832632632360955,
-            "standard_error": 0.07769154446815213,
-            "p_value_unadjusted": 0.10057336738249849,
+            "coefficient": -0.12832632632361063,
+            "standard_error": 0.07769154446815245,
+            "p_value_unadjusted": 0.10057336738249698,
             "confidence_interval_95": [
-              -0.28177427991941517,
-              0.025121627272196106
+              -0.28177427991941695,
+              0.025121627272195662
             ]
           },
           {
             "variable": "inflation",
-            "coefficient": -0.000287664432574271,
-            "standard_error": 8.147507513939535e-06,
-            "p_value_unadjusted": 7.32903318357066e-77,
+            "coefficient": -0.0002876644325742657,
+            "standard_error": 8.147507514012161e-06,
+            "p_value_unadjusted": 7.329033192757553e-77,
             "confidence_interval_95": [
-              -0.0003037565100774151,
-              -0.00027157235507112683
+              -0.0003037565100775533,
+              -0.00027157235507097813
             ]
           },
           {
             "variable": "labor_participation",
-            "coefficient": -0.037850601144189984,
-            "standard_error": 0.10179343516684726,
-            "p_value_unadjusted": 0.7105121588451743,
+            "coefficient": -0.03785060114420142,
+            "standard_error": 0.10179343516684763,
+            "p_value_unadjusted": 0.7105121588450918,
             "confidence_interval_95": [
-              -0.23890200799636152,
-              0.16320080570798157
+              -0.2389020079963737,
+              0.16320080570797088
             ]
           }
         ],
@@ -254,7 +254,7 @@
         "r_squared": 0.9549621297199998,
         "adjusted_r_squared": 0.948804136732654,
         "design_matrix_rank": 154,
-        "condition_number": 14812.004344540597,
+        "condition_number": 14812.004344540614,
         "residual_degrees_of_freedom": 1119.0,
         "covariance_estimator": "Country-clustered robust",
         "country_fixed_effects": true,
@@ -262,22 +262,22 @@
         "coefficients": [
           {
             "variable": "income",
-            "coefficient": 6.158204647759703,
-            "standard_error": 3.408282837916474,
-            "p_value_unadjusted": 0.07292031529385112,
+            "coefficient": 6.158204647759756,
+            "standard_error": 3.4082828379165204,
+            "p_value_unadjusted": 0.07292031529385258,
             "confidence_interval_95": [
-              -0.5797370166890872,
-              12.896146312208494
+              -0.5797370166891271,
+              12.89614631220864
             ]
           },
           {
             "variable": "tertiary",
-            "coefficient": -0.07204873266183093,
-            "standard_error": 0.05694581151624515,
-            "p_value_unadjusted": 0.20788093204037975,
+            "coefficient": -0.07204873266182998,
+            "standard_error": 0.056945811516244914,
+            "p_value_unadjusted": 0.20788093204038366,
             "confidence_interval_95": [
-              -0.18462670059412703,
-              0.040529235270465175
+              -0.18462670059412561,
+              0.04052923527046565
             ]
           }
         ],
@@ -295,7 +295,7 @@
     }
   ],
   "provenance": {
-    "portal_sha256": "065ad3cf7b0f3f0a5bfeff1167659ed56da5e6b28d4726902c79b879a36d980d",
+    "portal_sha256": "f51ce3142a8e717da69999279a19ca51200ebceabebb56bb763270bbccb90312",
     "dataset_sha256": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
     "data_source": "World Bank WDI",
     "software": {
