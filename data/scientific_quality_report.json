@@ -458,13 +458,13 @@
       "original": {
         "status": "estimated",
         "economies": 51,
-        "pearson": 0.05956325691450165,
+        "pearson": 0.05956325691450168,
         "spearman": 0.05366515837104072
       },
       "alternative": {
         "status": "estimated",
         "economies": 51,
-        "pearson": 0.05956325691450165,
+        "pearson": 0.05956325691450168,
         "spearman": 0.05366515837104072
       },
       "screened_economies": [],
@@ -476,13 +476,13 @@
       "original": {
         "status": "estimated",
         "economies": 51,
-        "pearson": 0.2768401535378241,
+        "pearson": 0.27684015353782404,
         "spearman": 0.24615384615384617
       },
       "alternative": {
         "status": "estimated",
         "economies": 51,
-        "pearson": 0.2768401535378241,
+        "pearson": 0.27684015353782404,
         "spearman": 0.24615384615384617
       },
       "screened_economies": [],
@@ -494,13 +494,13 @@
       "original": {
         "status": "estimated",
         "economies": 50,
-        "pearson": 0.09509666642954777,
+        "pearson": 0.09509666642954774,
         "spearman": 0.1345018007202881
       },
       "alternative": {
         "status": "estimated",
         "economies": 50,
-        "pearson": 0.09509666642954777,
+        "pearson": 0.09509666642954774,
         "spearman": 0.1345018007202881
       },
       "screened_economies": [],
@@ -512,13 +512,13 @@
       "original": {
         "status": "estimated",
         "economies": 53,
-        "pearson": 0.009496470222031582,
+        "pearson": 0.009496470222031629,
         "spearman": 0.030640219319464604
       },
       "alternative": {
         "status": "estimated",
         "economies": 53,
-        "pearson": 0.009496470222031582,
+        "pearson": 0.009496470222031629,
         "spearman": 0.030640219319464604
       },
       "screened_economies": [],
@@ -530,13 +530,13 @@
       "original": {
         "status": "estimated",
         "economies": 56,
-        "pearson": 0.006279164005262269,
+        "pearson": 0.006279164005262226,
         "spearman": 0.042173615857826384
       },
       "alternative": {
         "status": "estimated",
         "economies": 56,
-        "pearson": 0.006279164005262269,
+        "pearson": 0.006279164005262226,
         "spearman": 0.042173615857826384
       },
       "screened_economies": [],
@@ -548,13 +548,13 @@
       "original": {
         "status": "estimated",
         "economies": 50,
-        "pearson": -0.07654818098434345,
+        "pearson": -0.07654818098434343,
         "spearman": -0.01234093637454982
       },
       "alternative": {
         "status": "estimated",
         "economies": 50,
-        "pearson": -0.07654818098434345,
+        "pearson": -0.07654818098434343,
         "spearman": -0.01234093637454982
       },
       "screened_economies": [],
@@ -572,13 +572,13 @@
       "alternative": {
         "status": "estimated",
         "economies": 44,
-        "pearson": 0.15574994558959435,
+        "pearson": 0.15574994558959415,
         "spearman": 0.12515856236786468
       },
       "screened_economies": [
         "SOM"
       ],
-      "absolute_pearson_change": 0.844249818875661,
+      "absolute_pearson_change": 0.8442498188756611,
       "interpretation": "high_sensitivity_withhold_headline"
     },
     {
@@ -586,19 +586,19 @@
       "original": {
         "status": "estimated",
         "economies": 44,
-        "pearson": 0.9999997810674344,
+        "pearson": 0.9999997810674343,
         "spearman": 0.2014094432699084
       },
       "alternative": {
         "status": "estimated",
         "economies": 43,
-        "pearson": 0.13684901944121702,
+        "pearson": 0.13684901944121708,
         "spearman": 0.1443672606463304
       },
       "screened_economies": [
         "SOM"
       ],
-      "absolute_pearson_change": 0.8631507616262173,
+      "absolute_pearson_change": 0.8631507616262172,
       "interpretation": "high_sensitivity_withhold_headline"
     },
     {
@@ -606,13 +606,13 @@
       "original": {
         "status": "estimated",
         "economies": 40,
-        "pearson": 0.06201706172447988,
+        "pearson": 0.06201706172447992,
         "spearman": 0.058348968105065666
       },
       "alternative": {
         "status": "estimated",
         "economies": 40,
-        "pearson": 0.06201706172447988,
+        "pearson": 0.06201706172447992,
         "spearman": 0.058348968105065666
       },
       "screened_economies": [],
@@ -630,7 +630,7 @@
       "alternative": {
         "status": "estimated",
         "economies": 34,
-        "pearson": -0.008056120830954746,
+        "pearson": -0.008056120830954772,
         "spearman": -0.023682200152788387
       },
       "screened_economies": [
@@ -645,13 +645,13 @@
       "original": {
         "status": "estimated",
         "economies": 13,
-        "pearson": 0.11978739372217877,
+        "pearson": 0.11978739372217871,
         "spearman": 0.02197802197802198
       },
       "alternative": {
         "status": "estimated",
         "economies": 13,
-        "pearson": 0.11978739372217877,
+        "pearson": 0.11978739372217871,
         "spearman": 0.02197802197802198
       },
       "screened_economies": [],
@@ -778,16 +778,16 @@
         "first_year": 2015,
         "last_year": 2025,
         "covariance": "country_cluster_robust",
-        "condition_number": 411467.472121816,
-        "r_squared": 0.4042034443782224,
+        "condition_number": 411467.47212175257,
+        "r_squared": 0.4042034443782223,
         "inflation_term": {
           "variable": "inflation",
-          "coefficient": -0.00028766443257415215,
-          "standard_error": 8.14750751486594e-06,
-          "p_value_unadjusted": 7.329033300944684e-77,
+          "coefficient": -0.00028766443257465923,
+          "standard_error": 8.147507513982908e-06,
+          "p_value_unadjusted": 7.32903318765786e-77,
           "confidence_interval_95": [
-            -0.000303756510079126,
-            -0.0002715723550691783
+            -0.000303756510077889,
+            -0.00027157235507142943
           ]
         }
       },
@@ -800,18 +800,18 @@
         "first_year": 2015,
         "last_year": 2025,
         "covariance": "country_cluster_robust",
-        "condition_number": 15243.314575842547,
-        "r_squared": 0.4034606710786999,
+        "condition_number": 15243.314575842567,
+        "r_squared": 0.40346067107869976,
         "inflation_term": {
           "variable": "inflation_asinh",
-          "coefficient": -0.5733109310620079,
-          "standard_error": 0.32450581039351284,
-          "p_value_unadjusted": 0.07920599186706895,
+          "coefficient": -0.5733109310620058,
+          "standard_error": 0.32450581039350984,
+          "p_value_unadjusted": 0.07920599186706734,
           "confidence_interval_95": [
-            -1.2142397847192459,
-            0.06761792259523003
+            -1.2142397847192379,
+            0.06761792259522625
           ],
-          "marginal_effect_at_5_percent": -0.11243552403235486
+          "marginal_effect_at_5_percent": -0.11243552403235445
         }
       },
       {
@@ -823,16 +823,16 @@
         "first_year": 2015,
         "last_year": 2025,
         "covariance": "country_cluster_robust",
-        "condition_number": 15291.366966510692,
-        "r_squared": 0.39644629575512436,
+        "condition_number": 15291.366966510715,
+        "r_squared": 0.3964462957551246,
         "inflation_term": {
           "variable": "inflation",
-          "coefficient": -0.10743892578736317,
-          "standard_error": 0.03625729264508025,
-          "p_value_unadjusted": 0.003518505397156793,
+          "coefficient": -0.10743892578736464,
+          "standard_error": 0.03625729264507713,
+          "p_value_unadjusted": 0.003518505397153597,
           "confidence_interval_95": [
-            -0.17905393730242228,
-            -0.03582391427230405
+            -0.1790539373024176,
+            -0.0358239142723117
           ]
         }
       }
@@ -847,10 +847,10 @@
     "Do not suppress genuine historical economic shocks."
   ],
   "provenance": {
-    "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
-    "numpy": "2.4.4",
-    "pandas": "3.0.2",
-    "scipy": "1.17.1",
+    "dataset_sha256": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
     "statsmodels": "0.14.6",
     "paid_api_calls": 0
   },

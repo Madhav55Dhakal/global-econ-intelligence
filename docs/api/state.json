@@ -3,17 +3,17 @@
   "creator": "Madhav Dhakal",
   "url": "https://madhav55dhakal.github.io/global-econ-intelligence/",
   "schema_version": "1.1",
-  "updated_npt": "2027-01-02 14:09 NPT",
+  "updated_npt": "2027-01-02 14:30 NPT",
   "meta": {
     "total_records": 92126,
     "total_countries": 217,
     "total_indicators": 50,
-    "last_updated_utc": "2027-01-02 08:22:49 UTC",
+    "last_updated_utc": "2027-01-02 08:44:11 UTC",
     "schema_version": "1.2",
-    "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
+    "dataset_sha256": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
     "config_sha256": "3571d6cb18d0d65d9f8acdc59f8ce404b613f57b13c3f0676f944c5c0bfe722d",
-    "briefing_sha256": "a23d585728913a7e796f94751dde4e693ff3664abde189c4573b9ac322cdbe91",
-    "audit_sha256": "140119803707d5bf1560a706462f9cc0609e56512678881e549d9e3942da02e3",
+    "briefing_sha256": "cd1703782855a010105e36f091c6555ac189d39ae71778586cd1fa20349d76f0",
+    "audit_sha256": "b43c52783daac1c2cbec1c09f04f68b05ed737d11a92094deb68db2c456944a8",
     "first_year": 2015,
     "last_year": 2025,
     "previous_value_definition": "pv is the prior calendar year's value or null",
@@ -135,7 +135,7 @@
       ],
       "unit": "USD",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T08:23:25.784642+00:00",
+      "retrieved_utc": "2027-01-02T08:44:16.932731+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
       "stale": false,
@@ -149,7 +149,7 @@
       ],
       "unit": "%",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T08:23:26.190665+00:00",
+      "retrieved_utc": "2027-01-02T08:44:17.020265+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
       "stale": false,
@@ -163,7 +163,7 @@
       ],
       "unit": "People",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T08:23:26.578164+00:00",
+      "retrieved_utc": "2027-01-02T08:44:17.061983+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
       "stale": false,
@@ -177,7 +177,7 @@
       ],
       "unit": "% of population",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T08:23:26.983265+00:00",
+      "retrieved_utc": "2027-01-02T08:44:17.125239+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
       "stale": false,
@@ -191,7 +191,7 @@
       ],
       "unit": "per 100 people",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T08:23:27.368804+00:00",
+      "retrieved_utc": "2027-01-02T08:44:17.204922+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2",
       "stale": false,
@@ -729,7 +729,7 @@
   "ai_executive_brief": "Real GDP Growth (Annual %): unweighted median 3.52 % in 2025, among 198 reporting economies (World Bank WDI: NY.GDP.MKTP.KD.ZG). Inflation, Consumer Prices (Annual %): unweighted median 3.17 % in 2025, among 169 reporting economies (World Bank WDI: FP.CPI.TOTL.ZG). Unemployment Rate (% of Labor Force): unweighted median 5.08 % in 2025, among 182 reporting economies (World Bank WDI: SL.UEM.TOTL.ZS).",
   "economist": {
     "mode": "Deterministic Verified Economist",
-    "generated_npt": "2027-01-02 14:08 NPT",
+    "generated_npt": "2027-01-02 14:29 NPT",
     "comparisons": [
       {
         "indicator": "NY.GDP.MKTP.KD.ZG",
@@ -802,25 +802,24 @@
     "registered_providers": 22,
     "status_counts": {
       "verified_snapshot": 1,
-      "validated_local_pilot": 1,
+      "not_available": 2,
       "cache_unqualified": 2,
-      "not_available": 1,
       "reference_only": 1,
       "planned": 16
     }
   },
   "provenance": {
-    "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
+    "dataset_sha256": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
     "scientific_inputs_verified": true,
     "public_input_manifest": {
       "portal_data": {
         "path": "data/portal_data.json",
-        "sha256": "6eba0fcbd517888953103d209b2568a1714963fe2371a886b4bab3059bcf042e",
+        "sha256": "645044a1ecb9a9f84685f7178cf41e7be6e06a7c4755fb86f691030018aef7dd",
         "bytes": 3880009
       },
       "world": {
         "path": "data/world.json",
-        "sha256": "59cbebfd6f9483439f03ac36b972908eb3e41b808baa6bac9a568a8170129385",
+        "sha256": "99242d5f87b09dc0101b5bcc61e854b66382dc855ddd52aed3e545d6e13e0d64",
         "bytes": 16550
       },
       "markets_news": {
@@ -830,13 +829,13 @@
       },
       "ai_insights": {
         "path": "data/ai_insights.json",
-        "sha256": "f7662262e63382841b5a11e7af9b099bd1e986db6fe6beaba531f7da974ae6d0",
+        "sha256": "fd0d801d9e59786dd8608596c2e8efab84ab39dc3f10f04fba5fd15531b2c03d",
         "bytes": 4176
       },
       "provider_register": {
         "path": "data/provider_register.json",
-        "sha256": "7b2fa3be04abcbc2bfe805e54fddbb2be8bce473190677d0dc9346d71a86821f",
-        "bytes": 11904
+        "sha256": "d7c8a3cbf471660bac691b945bce71a0fc2bf0c107e75d5ea1eee5fb73d2c273",
+        "bytes": 11711
       },
       "knowledge_atlas": {
         "path": "data/knowledge_atlas.json",
@@ -850,18 +849,18 @@
       },
       "research_intelligence": {
         "path": "data/research_intelligence.json",
-        "sha256": "48bcab2b350bc5df4eae6b200060a71735c0f469ec0f61ad47e2a3fed5cd49fc",
+        "sha256": "e9ec5859967edea4189411df666f9311093f322997f35d22d14b1a4ba7607b8f",
         "bytes": 1231659
       },
       "econometric_intelligence": {
         "path": "data/econometric_intelligence.json",
-        "sha256": "e5af430b66c94fc39c8e6c2dbf5e4d6dfe8c1090a650c0461955ca2659e739bb",
-        "bytes": 10504
+        "sha256": "6b611d0d2825552fc0981fa8fd92cc0a3873f0ab009114e113081f9a029ac0a2",
+        "bytes": 10513
       },
       "scientific_quality": {
         "path": "data/scientific_quality.json",
-        "sha256": "19853a7e67654bc7d818264b33de6fe586dfe7ac353bbf3c9524e0d056dedb99",
-        "bytes": 28803
+        "sha256": "7be700455390fc28287b8e19b8bae9787986a6a4672c45c87f6e961ad639f433",
+        "bytes": 28807
       },
       "supplementary_wdi": {
         "path": "data/wdi_extended.json",

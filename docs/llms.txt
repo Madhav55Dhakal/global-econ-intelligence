@@ -2,7 +2,7 @@
 
 > Research and policy intelligence platform by Madhav Dhakal.
 
-Endpoint generation: 2027-01-02 14:09 NPT
+Endpoint generation: 2027-01-02 14:30 NPT
 
 ## Validated economic coverage
 - Economies and territories: 217
@@ -34,7 +34,7 @@ Endpoint generation: 2027-01-02 14:09 NPT
 
 ## Provenance
 - Source: World Bank WDI.
-- Dataset SHA-256: 5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17
+- Dataset SHA-256: 6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a
 - Economist mode: Deterministic Verified Economist
 
 ## Scientific limitations

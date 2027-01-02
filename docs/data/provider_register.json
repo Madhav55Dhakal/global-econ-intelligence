@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_utc": "2027-01-02 08:23 UTC",
+  "updated_utc": "2027-01-02 08:44 UTC",
   "providers": [
     {
       "id": "WDI",
@@ -18,8 +18,8 @@
         "indicators": 50,
         "first_year": 2015,
         "last_year": 2025,
-        "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
-        "retrieved_utc": "2027-01-02 08:22:49 UTC",
+        "dataset_sha256": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
+        "retrieved_utc": "2027-01-02 08:44:11 UTC",
         "retrieval_age_hours": 0.01,
         "observation_status": "source_reported_observation"
       }
@@ -29,24 +29,22 @@
       "provider": "International Monetary Fund",
       "dataset": "World Economic Outlook (SDMX 3.0 pilot)",
       "url": "https://data.imf.org/Datasets/WEO",
-      "status_code": "validated_local_pilot",
-      "status": "Validated local pilot; not public data integration",
+      "status_code": "not_available",
+      "status": "No qualified IMF snapshot",
       "frequency": "Semiannual dataset; weekly retrieval check target",
       "license": "IMF statistical data terms; automated bulk download requires permission",
       "access": "targeted_automated",
-      "observations": 81,
+      "observations": null,
       "evidence": {
-        "economies": 3,
-        "indicators": 3,
-        "observation_status_counts": {
-          "unclassified_weo": 81
-        },
-        "retrieved_utc": "2027-01-02T06:29:26.104812+00:00",
-        "retrieval_age_hours": 1.9,
-        "last_attempt_status": "success",
-        "last_http_status": 200,
-        "last_attempt_utc": "2027-01-02T06:29:26.104812+00:00",
-        "source_sha256": "1d7910ba24f79777e124588dbedcec135f375f48850ce6473184e4811bf38242",
+        "economies": 0,
+        "indicators": 0,
+        "observation_status_counts": {},
+        "retrieved_utc": null,
+        "retrieval_age_hours": null,
+        "last_attempt_status": "unknown",
+        "last_http_status": null,
+        "last_attempt_utc": null,
+        "source_sha256": null,
         "publication_status": "local_only_pending_review"
       }
     },

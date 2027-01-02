@@ -1,5 +1,5 @@
 {
-  "run_utc": "2027-01-02 08:22:49 UTC",
+  "run_utc": "2027-01-02 08:44:11 UTC",
   "schema_version": "1.1",
   "validation_status": "passed",
   "indicators_processed": 50,
@@ -216,6 +216,6 @@
   "first_observation_year": 2015,
   "last_observation_year": 2025,
   "paid_api_calls": 0,
-  "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
+  "dataset_sha256": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
   "config_sha256": "3571d6cb18d0d65d9f8acdc59f8ce404b613f57b13c3f0676f944c5c0bfe722d"
 }

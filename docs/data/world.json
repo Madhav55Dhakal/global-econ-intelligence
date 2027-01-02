@@ -274,7 +274,7 @@
     "economy": "WLD",
     "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
     "stale": false,
-    "retrieved_utc": "2027-01-02T08:23:25.784642+00:00",
+    "retrieved_utc": "2027-01-02T08:44:16.932731+00:00",
     "request_url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.CD?format=json&source=2&date=1960%3A2027&per_page=100"
   },
   "NY.GDP.MKTP.KD.ZG": {
@@ -548,7 +548,7 @@
     "economy": "WLD",
     "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
     "stale": false,
-    "retrieved_utc": "2027-01-02T08:23:26.190665+00:00",
+    "retrieved_utc": "2027-01-02T08:44:17.020265+00:00",
     "request_url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&source=2&date=1960%3A2027&per_page=100"
   },
   "SP.POP.TOTL": {
@@ -826,7 +826,7 @@
     "economy": "WLD",
     "source_url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
     "stale": false,
-    "retrieved_utc": "2027-01-02T08:23:26.578164+00:00",
+    "retrieved_utc": "2027-01-02T08:44:17.061983+00:00",
     "request_url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&source=2&date=1960%3A2027&per_page=100"
   },
   "IT.NET.USER.ZS": {
@@ -924,7 +924,7 @@
     "economy": "WLD",
     "source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
     "stale": false,
-    "retrieved_utc": "2027-01-02T08:23:26.983265+00:00",
+    "retrieved_utc": "2027-01-02T08:44:17.125239+00:00",
     "request_url": "https://api.worldbank.org/v2/country/WLD/indicator/IT.NET.USER.ZS?format=json&source=2&date=1960%3A2027&per_page=100"
   },
   "IT.CEL.SETS.P2": {
@@ -1134,7 +1134,7 @@
     "economy": "WLD",
     "source_url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2",
     "stale": false,
-    "retrieved_utc": "2027-01-02T08:23:27.368804+00:00",
+    "retrieved_utc": "2027-01-02T08:44:17.204922+00:00",
     "request_url": "https://api.worldbank.org/v2/country/WLD/indicator/IT.CEL.SETS.P2?format=json&source=2&date=1960%3A2027&per_page=100"
   }
 }
