@@ -1,0 +1,122 @@
+{
+  "updated_npt": "2027-01-02 07:44 NPT",
+  "workflow": {
+    "mode": "Autonomous Ingestion + Human-in-the-Loop Approval",
+    "cadence": "Automated 6-hour GitHub Actions refresh (17 */6 * * *)",
+    "controls": [
+      "Deterministic Python ETL workers fetch and validate official series before atomic file writes.",
+      "Schema, finiteness, and row-drop quarantine checks run via scripts/check_portal.py prior to commit.",
+      "Structural changes (new indicators, topics, policy entries, or UI upgrades) follow Git branch/PR human review by Madhav Dhakal.",
+      "AI agents are restricted to read-only synthesis and never modify permissions, credentials, or published raw observations."
+    ]
+  },
+  "forecasts": [
+    {
+      "institution": "IMF World Economic Outlook (WEO)",
+      "scope": "Global & 190+ economies: Real GDP growth, CPI inflation, fiscal & current account balances",
+      "horizon": "2026\u20132031",
+      "status": "Official Portal Linked",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "institution": "World Bank Global Economic Prospects",
+      "scope": "Global, regional, and developing-economy growth forecasts & downside scenarios",
+      "horizon": "2026\u20132028",
+      "status": "Official Portal Linked",
+      "url": "https://www.worldbank.org/en/publication/global-economic-prospects"
+    },
+    {
+      "institution": "Asian Development Outlook (ADB)",
+      "scope": "Developing Asia, South Asia, India, and Nepal GDP & inflation projections",
+      "horizon": "2026\u20132027",
+      "status": "Official Portal Linked",
+      "url": "https://www.adb.org/outlook"
+    },
+    {
+      "institution": "OECD Economic Outlook",
+      "scope": "OECD & G20 monetary policy paths, productivity, and labor market forecasts",
+      "horizon": "2026\u20132027",
+      "status": "Official Portal Linked",
+      "url": "https://www.oecd.org/economic-outlook/"
+    }
+  ],
+  "policy_developments": [
+    {
+      "region": "Nepal & South Asia",
+      "authority": "Nepal Rastra Bank (NRB)",
+      "topic": "Monetary Policy & Liquidity Management",
+      "summary": "Monitors policy rate corridor, remittance-driven FX reserves, and banking sector credit quality.",
+      "status": "Active Watch",
+      "url": "https://www.nrb.org.np/"
+    },
+    {
+      "region": "India",
+      "authority": "Reserve Bank of India (RBI)",
+      "topic": "Inflation Targeting & Digital Public Infrastructure",
+      "summary": "Tracks Repo Rate stance, UPI cross-border settlement expansion, and food inflation pass-through.",
+      "status": "Active Watch",
+      "url": "https://www.rbi.org.in/"
+    },
+    {
+      "region": "Global",
+      "authority": "NIST / NSA / CISA",
+      "topic": "Post-Quantum Cryptography (FIPS 203, 204, 205)",
+      "summary": "Accelerated migration away from quantum-vulnerable RSA/ECC toward ML-KEM, ML-DSA, and SLH-DSA across financial infrastructure.",
+      "status": "Mandatory Transition",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+    },
+    {
+      "region": "Global",
+      "authority": "Federal Reserve / ECB / BoJ",
+      "topic": "Global Interest Rate Divergence",
+      "summary": "Monitors sovereign bond yield curves, cross-border capital flows, and emerging-market currency sensitivity.",
+      "status": "Active Watch",
+      "url": "https://data.bis.org/topics/CBPOL"
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-01",
+      "category": "Macro-Fiscal",
+      "title": "Sovereign Debt Refinancing & Interest Service Pressure",
+      "severity": "High",
+      "indicators": [
+        "GC.DOD.TOTL.GD.ZS",
+        "FR.INR.RINR"
+      ],
+      "mitigation": "Track debt-to-GDP alongside real interest rates and tax revenue mobilization."
+    },
+    {
+      "id": "RISK-02",
+      "category": "Energy & Trade",
+      "title": "Geopolitical Supply-Chain & Energy Price Shocks",
+      "severity": "High",
+      "indicators": [
+        "FP.CPI.TOTL.ZG",
+        "NE.IMP.GNFS.ZS"
+      ],
+      "mitigation": "Monitor WTI/Brent crude oil futures, shipping bottlenecks, and current account balances."
+    },
+    {
+      "id": "RISK-03",
+      "category": "AI & Labor",
+      "title": "Uneven AI Productivity & Workforce Displacement",
+      "severity": "Medium",
+      "indicators": [
+        "SL.UEM.1524.ZS",
+        "GB.XPD.RSDV.GD.ZS"
+      ],
+      "mitigation": "Track R&D intensity, digital literacy, and youth unemployment divergence."
+    },
+    {
+      "id": "RISK-04",
+      "category": "Cyber & Quantum",
+      "title": "Harvest-Now-Decrypt-Later & Critical Financial Cyber Risk",
+      "severity": "Medium",
+      "indicators": [
+        "IT.NET.USER.ZS"
+      ],
+      "mitigation": "Enforce crypto-agility, CBOM inventories, and NIST PQC readiness across payment rails."
+    }
+  ]
+}

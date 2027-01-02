@@ -18,7 +18,7 @@ for code, series in data["series"].items():
         rows += len(hist)
 assert (rows, len(data["countries"]), len(data["series"])) == (meta["total_records"], meta["total_countries"], meta["total_indicators"])
 
-for name in ("world", "markets_news", "knowledge_atlas", "provider_register"):
+for name in ("world", "markets_news", "knowledge_atlas", "provider_register", "economics_dictionary"):
     assert json.loads((base / f"{name}.json").read_text()), f"{name}.json empty"
 
 html = Path("docs/index.html").read_text()

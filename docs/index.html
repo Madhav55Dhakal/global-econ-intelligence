@@ -24,6 +24,8 @@
     <button class="nav-btn" data-tab="p-indicators" data-testid="nav-indicators">Indicators &amp; Map</button>
     <button class="nav-btn" data-tab="p-countries" data-testid="nav-countries">Countries (217)</button>
     <button class="nav-btn" data-tab="p-markets" data-testid="nav-markets">Markets &amp; Sectors</button>
+    <button class="nav-btn" data-tab="p-conflicts" data-testid="nav-conflicts">War &amp; Conflict Radar <span class="badge badge-high">LIVE</span></button>
+    <button class="nav-btn" data-tab="p-dictionary" data-testid="nav-dictionary">Economics Dictionary (A–Z)</button>
     <button class="nav-btn" data-tab="p-policy" data-testid="nav-policy">Policy &amp; Forecasts</button>
     <button class="nav-btn" data-tab="p-research" data-testid="nav-research">Research &amp; Atlas</button>
     <button class="nav-btn" data-tab="p-risks" data-testid="nav-risks">Risks, Wire &amp; Watchlist <span id="watchCount" class="badge">0</span></button>
@@ -43,7 +45,7 @@
         <div id="matches" aria-live="polite"></div>
       </div>
       <div class="top-actions">
-        <span class="badge" id="telemetryBadge" data-testid="telemetry-status">SYNCED · 6H AUTO</span>
+        <span class="badge" id="telemetryBadge" data-testid="telemetry-status">SYNCED · HOURLY AUTO</span>
         <button id="themeBtn" class="btn" data-testid="theme-toggle">Light / Dark</button>
         <button id="launch" class="btn btn-primary" data-testid="launch-ai">Launch AI Economist</button>
       </div>
@@ -167,6 +169,30 @@
         <div id="fxGrid" class="grid"></div>
         <h3>AI Compute, Quantum &amp; Cybersecurity Equities</h3>
         <div id="techGrid" class="grid"></div>
+      </section>
+
+      <!-- WAR, CONFLICT & GEOPOLITICAL SHOCK MONITOR -->
+      <section id="p-conflicts" class="page">
+        <span class="eyebrow">Hourly Geopolitical &amp; War Economic Impact Monitor</span>
+        <h1>Global Conflicts, Military Escalations &amp; Economic Shock Channels</h1>
+        <p id="conflictSync" class="muted">Loading conflict &amp; market shock telemetry…</p>
+        <h3>Real-Time War &amp; Supply-Shock Market Barometers (Oil, Gold, Gas, Wheat &amp; USD)</h3>
+        <div id="conflictMarkets" class="grid"></div>
+        <h3>Latest Conflict, Shipping Chokepoint &amp; Sanctions Alerts</h3>
+        <div class="row"><select id="conflictFilter" aria-label="Filter conflict channel"></select></div>
+        <div id="conflictFeed"></div>
+      </section>
+
+      <!-- COMPLETE A-Z ECONOMICS DICTIONARY -->
+      <section id="p-dictionary" class="page">
+        <span class="eyebrow">Scientific Terminology • Formulas • Policy Applications • Citations</span>
+        <h1>A–Z Dictionary of Economics &amp; Frontier Technology</h1>
+        <div class="row">
+          <input id="dictSearch" type="search" placeholder="Search any economic term, formula, or institution (e.g., CPI, Gini, Repo Rate, Stagflation, FIPS 203)..." style="flex:1;min-width:280px">
+          <span id="dictCount" class="muted"></span>
+        </div>
+        <div id="dictAlpha" class="row"></div>
+        <div id="dictList"></div>
       </section>
 
       <!-- 6. POLICY & FORECASTS -->

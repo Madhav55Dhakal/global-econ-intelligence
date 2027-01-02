@@ -1,6 +1,6 @@
 # Global Economic Intelligence
 > Autonomous economic, financial markets, digital value creation, and frontier-tech intelligence platform created by Madhav Dhakal.
-> Last Updated: 2027-01-02 08:19 NPT
+> Last Updated: 2027-01-02 08:38 NPT
 
 ## Machine-Readable Endpoints
 - Full State JSON: https://madhav55dhakal.github.io/global-econ-intelligence/api/state.json
@@ -20,8 +20,8 @@
 - Silver Futures (SI=F): 42.44200134277344 (+5.38%)
 - Copper Futures (HG=F): 5.981500148773193 (+10.11%)
 - WTI Crude Oil (CL=F): 80.87000274658203 (+5.91%)
-- Bitcoin (BTC) (BTC-USD): 49034.48046875 (-0.59%)
-- Ethereum (ETH) (ETH-USD): 1609.489990234375 (+0.74%)
+- Bitcoin (BTC) (BTC-USD): 47179.05078125 (-4.35%)
+- Ethereum (ETH) (ETH-USD): 1541.3599853515625 (-3.52%)
 
 ## Browser WebMCP Tools
 - `get_live_metrics`: Returns current World Bank WLD aggregates and key market benchmarks.

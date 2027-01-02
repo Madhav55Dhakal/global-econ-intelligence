@@ -1,0 +1,47 @@
+name: Hourly Markets, Conflicts & Agent Endpoints Sync
+
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: gei-data-refresh
+
+jobs:
+  hourly-refresh:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh auth setup-git
+          git clone --branch main --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" .
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight dependencies
+        run: pip install requests yfinance feedparser
+
+      - name: Refresh markets, commodities, crypto & war/conflict wire
+        run: python scripts/fetch_markets_and_news.py
+
+      - name: Refresh agent endpoints (llms.txt & api/state.json)
+        run: python scripts/build_agent_endpoints.py
+
+      - name: Commit and push hourly snapshot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Econ-Bot"
+          git add docs/data/markets_news.json docs/data/provider_register.json docs/api/state.json docs/llms.txt
+          git diff --quiet && git diff --staged --quiet || git commit -m "Hourly sync: markets, commodities, crypto & conflict alerts"
+          git push origin main

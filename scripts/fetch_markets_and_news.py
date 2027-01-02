@@ -123,6 +123,38 @@ def fetch_news():
             continue
     return alerts
 
+
+CONFLICT_FEEDS = {
+    "Active Wars & Military Attacks": "https://news.google.com/rss/search?q=war+military+attack+missile+strike+conflict+economy&hl=en-US&gl=US&ceid=US:en",
+    "Shipping & Chokepoint Shocks": "https://news.google.com/rss/search?q=Red+Sea+Hormuz+shipping+disruption+oil+supply+shock&hl=en-US&gl=US&ceid=US:en",
+    "Sanctions & Trade Wars": "https://news.google.com/rss/search?q=sanctions+tariffs+trade+war+export+controls+semiconductors&hl=en-US&gl=US&ceid=US:en"
+}
+
+def fetch_conflicts():
+    alerts, seen = [], set()
+    headers = {"User-Agent": "Mozilla/5.0"}
+    for channel, url in CONFLICT_FEEDS.items():
+        try:
+            resp = requests.get(url, headers=headers, timeout=15)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.text)
+            for entry in feed.entries[:6]:
+                title = entry.get("title", "").strip()
+                if not title or title in seen:
+                    continue
+                seen.add(title)
+                tl = title.lower()
+                impact = "Energy & Oil" if any(k in tl for k in ["oil", "gas", "hormuz", "energy", "pipeline"]) else "Shipping & Trade" if any(k in tl for k in ["ship", "red sea", "tariff", "sanction", "export"]) else "Sovereign & Safe-Haven Risk"
+                alerts.append({
+                    "channel": channel, "impact": impact,
+                    "published": entry.get("published", ""),
+                    "title": title, "link": entry.get("link", ""),
+                    "source": entry.get("source", {}).get("title", "Global Wire") if isinstance(entry.get("source"), dict) else "Global Wire"
+                })
+        except Exception:
+            continue
+    return alerts
+
 def main():
     os.makedirs(os.path.dirname(OUT_MARKETS), exist_ok=True)
     previous = json.loads(open(OUT_MARKETS).read()) if os.path.exists(OUT_MARKETS) else {}
@@ -147,6 +179,8 @@ def main():
         if not any(n["topic"] == topic for n in news):
             news.extend(dict(n, stale=True) for n in previous.get("news", []) if n["topic"] == topic)
     payload["news"] = news
+    conflicts = fetch_conflicts()
+    payload["geopolitics_conflicts"] = conflicts if conflicts else previous.get("geopolitics_conflicts", [])
 
     with open(OUT_MARKETS + ".tmp", "w") as f:
         json.dump(payload, f, allow_nan=False, separators=(",", ":"))

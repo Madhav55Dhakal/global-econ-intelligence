@@ -3,7 +3,7 @@
   "creator": "Madhav Dhakal",
   "url": "https://madhav55dhakal.github.io/global-econ-intelligence/",
   "schema_version": "1.0",
-  "updated_npt": "2027-01-02 08:19 NPT",
+  "updated_npt": "2027-01-02 08:38 NPT",
   "meta": {
     "total_records": 92126,
     "total_countries": 217,
@@ -155,53 +155,53 @@
       {
         "symbol": "BTC-USD",
         "name": "Bitcoin (BTC)",
-        "price": 49034.48046875,
-        "pct_change": -0.585337335000906,
-        "asof": "2027-01-01"
+        "price": 47179.05078125,
+        "pct_change": -4.347117101363329,
+        "asof": "2027-01-02"
       },
       {
         "symbol": "ETH-USD",
         "name": "Ethereum (ETH)",
-        "price": 1609.489990234375,
-        "pct_change": 0.7436495691805138,
-        "asof": "2027-01-01"
+        "price": 1541.3599853515625,
+        "pct_change": -3.5208474943030112,
+        "asof": "2027-01-02"
       },
       {
         "symbol": "SOL-USD",
         "name": "Solana (SOL)",
-        "price": 60.70000076293945,
-        "pct_change": 1.5704664399777608,
-        "asof": "2027-01-01"
+        "price": 57.810001373291016,
+        "pct_change": -3.2654245374250532,
+        "asof": "2027-01-02"
       },
       {
         "symbol": "BNB-USD",
         "name": "BNB",
-        "price": 463.2699890136719,
-        "pct_change": 0.05487043130334049,
-        "asof": "2027-01-01"
+        "price": 448.0,
+        "pct_change": -3.2430698810039953,
+        "asof": "2027-01-02"
       },
       {
         "symbol": "XRP-USD",
         "name": "XRP",
-        "price": 0.7505000233650208,
-        "pct_change": 1.5413169572203618,
-        "asof": "2027-01-01"
+        "price": 0.7202000021934509,
+        "pct_change": -2.5582219605771694,
+        "asof": "2027-01-02"
       }
     ],
     "indices": [
       {
         "symbol": "^NSEI",
         "name": "NIFTY 50",
-        "price": 25309.900390625,
-        "pct_change": 0.9220990619433285,
-        "asof": "2026-12-31"
+        "price": 25275.5,
+        "pct_change": -0.13591673651051664,
+        "asof": "2027-01-01"
       },
       {
         "symbol": "^BSESN",
         "name": "BSE SENSEX",
-        "price": 82249.1875,
-        "pct_change": 0.8617982357058508,
-        "asof": "2026-12-31"
+        "price": 82154.546875,
+        "pct_change": -0.11506572633316287,
+        "asof": "2027-01-01"
       },
       {
         "symbol": "^GSPC",
