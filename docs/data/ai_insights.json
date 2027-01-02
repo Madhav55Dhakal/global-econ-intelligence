@@ -1,0 +1,23 @@
+{
+  "generated_npt": "2027-01-02 07:55 NPT",
+  "mode": "Deterministic Verified Mode (Local)",
+  "executive_brief": "Global macroeconomic aggregates, 217 reporting economies across 50 World Bank indicators, and global market benchmarks are synchronized. Automated Gemini synthesis runs in GitHub Actions whenever GEMINI_API_KEY is configured in repository secrets.",
+  "risk_alerts": [
+    {
+      "level": "High",
+      "topic": "Energy & Monetary Policy",
+      "summary": "Track crude oil, natural gas, and sovereign bond yields alongside central bank policy rate trajectories."
+    },
+    {
+      "level": "Medium",
+      "topic": "Cyber & NIST PQC Transition",
+      "summary": "Monitor enterprise and banking migration toward NIST FIPS 203, 204, and 205 post-quantum standards."
+    },
+    {
+      "level": "Medium",
+      "topic": "South Asia & Digital Value",
+      "summary": "Watch remittance inflows, inflation dynamics, digital public infrastructure, and agricultural productivity in Nepal and India."
+    }
+  ],
+  "south_asia_pulse": "Nepal and India remain focal points for remittance resilience, digital payment adoption, and structural value creation across services and agriculture."
+}

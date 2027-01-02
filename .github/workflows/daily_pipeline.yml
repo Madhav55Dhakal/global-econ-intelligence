@@ -44,7 +44,7 @@ jobs:
         timeout-minutes: 3
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/generate_briefing.py
+        run: python scripts/ai_agent_pipeline.py
 
       - name: Export interactive web portal data
         run: python scripts/export_web_data.py
