@@ -778,16 +778,16 @@
         "first_year": 2015,
         "last_year": 2025,
         "covariance": "country_cluster_robust",
-        "condition_number": 411467.47212175257,
+        "condition_number": 411467.47212171153,
         "r_squared": 0.4042034443782223,
         "inflation_term": {
           "variable": "inflation",
-          "coefficient": -0.00028766443257465923,
-          "standard_error": 8.147507513982908e-06,
-          "p_value_unadjusted": 7.32903318765786e-77,
+          "coefficient": -0.00028766443257444553,
+          "standard_error": 8.147507513371984e-06,
+          "p_value_unadjusted": 7.329033111298915e-77,
           "confidence_interval_95": [
-            -0.000303756510077889,
-            -0.00027157235507142943
+            -0.00030375651007646866,
+            -0.0002715723550724224
           ]
         }
       },
@@ -800,18 +800,18 @@
         "first_year": 2015,
         "last_year": 2025,
         "covariance": "country_cluster_robust",
-        "condition_number": 15243.314575842567,
-        "r_squared": 0.40346067107869976,
+        "condition_number": 15243.314575842522,
+        "r_squared": 0.4034606710786999,
         "inflation_term": {
           "variable": "inflation_asinh",
-          "coefficient": -0.5733109310620058,
-          "standard_error": 0.32450581039350984,
-          "p_value_unadjusted": 0.07920599186706734,
+          "coefficient": -0.5733109310620035,
+          "standard_error": 0.32450581039351095,
+          "p_value_unadjusted": 0.07920599186706954,
           "confidence_interval_95": [
-            -1.2142397847192379,
-            0.06761792259522625
+            -1.2142397847192377,
+            0.0676179225952307
           ],
-          "marginal_effect_at_5_percent": -0.11243552403235445
+          "marginal_effect_at_5_percent": -0.11243552403235399
         }
       },
       {
@@ -823,16 +823,16 @@
         "first_year": 2015,
         "last_year": 2025,
         "covariance": "country_cluster_robust",
-        "condition_number": 15291.366966510715,
-        "r_squared": 0.3964462957551246,
+        "condition_number": 15291.366966510617,
+        "r_squared": 0.39644629575512447,
         "inflation_term": {
           "variable": "inflation",
-          "coefficient": -0.10743892578736464,
-          "standard_error": 0.03625729264507713,
-          "p_value_unadjusted": 0.003518505397153597,
+          "coefficient": -0.10743892578739866,
+          "standard_error": 0.0362572926450778,
+          "p_value_unadjusted": 0.0035185053971440424,
           "confidence_interval_95": [
-            -0.1790539373024176,
-            -0.0358239142723117
+            -0.17905393730245295,
+            -0.035823914272344395
           ]
         }
       }
@@ -924,10 +924,10 @@
   },
   "source_files_sha256": {
     "dataset": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
-    "quality_report": "8bdbfe2534ddef4c309a0637195cfef368db821abbe5b9a9cfb21c0a9c7102cb",
-    "portal_data": "aa4948f4019a749a216c6b9b2759d25190d0f00fd0c2a5f0e980586bd2361dfe",
-    "research_intelligence": "2869c9021a248a0922766087e3704d1870e77365b7fd63331a917524fbb3903c",
-    "econometric_intelligence": "8579e231a489b0fcb7897d2b240f2d5837ad3e9720b28ad1834954fa397e225d"
+    "quality_report": "1d9daeb348fcbffa196f64759e92412ab1efa8b3b8ac8f16d6afdb9f47283150",
+    "portal_data": "c5b200ee32ac50718da82ad5e9f573266a974c470a04d15445b6d09517c39eaa",
+    "research_intelligence": "f1815c022aa278c0e5c0a1e3130d781b39373871f7a6cd4f1dcbaac58273a69a",
+    "econometric_intelligence": "69ff9d299b5efdb4051f9578e328861b39c7259272323140a2bcc4cc333770ac"
   },
   "reader_notice": "Raw statistical estimates remain available for research reproducibility. Flagged results must not be presented as unqualified headlines or causal findings.",
   "paid_api_calls": 0
