@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "edge_snapshots": {
+      "transport": "cloudflare_worker_or_static_cache",
+      "ttl_seconds": 300,
+      "badge_when_fresh": "CACHED",
+      "badge_when_stale": "STALE",
+      "commercial_redistribution": "requires_licensed_feed"
+    },
+    "fred_macro": {
+      "cadence": "daily",
+      "zero_fill_allowed": false,
+      "commercial_redistribution": "verify_series_rights"
+    },
+    "wdi_sovereign": {
+      "cadence": "weekly",
+      "license": "CC-BY-4.0",
+      "attribution_required": true
+    }
+  }
+}
