@@ -1,5 +1,5 @@
 {
-  "generated_npt": "2027-01-02 07:55 NPT",
+  "generated_npt": "2027-01-02 12:32 NPT",
   "mode": "Deterministic Verified Mode (Local)",
   "executive_brief": "Global macroeconomic aggregates, 217 reporting economies across 50 World Bank indicators, and global market benchmarks are synchronized. Automated Gemini synthesis runs in GitHub Actions whenever GEMINI_API_KEY is configured in repository secrets.",
   "risk_alerts": [
