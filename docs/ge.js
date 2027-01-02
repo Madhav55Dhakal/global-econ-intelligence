@@ -1,5 +1,8 @@
 "use strict";
-const AI_PROXY_URL = "";
+let aiWorkerUrl = localStorage.getItem("gei_worker_url") || "";
+let aiRamKey = "";
+let aiController = null;
+const aiSessionLog = [];
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
 const btn = (t, f, cls = "btn") => { const n = el("button", t, cls); n.onclick = f; return n; };
@@ -277,6 +280,14 @@ function init(d) {
   $("viewAllMarketsBtn").onclick = () => switchTab("p-markets");
   $("viewAllEconBtn").onclick = () => switchTab("p-indicators");
 
+  if ($("aiCountryCtx")) {
+    $("aiCountryCtx").replaceChildren(new Option("Context: All 217 Economies", ""), ...Object.entries(d.countries).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([k, c]) => new Option(`${c.name} (${k})`, k)));
+  }
+  if ($("aiIndicatorCtx")) {
+    $("aiIndicatorCtx").replaceChildren(new Option("Context: Nominal GDP", "NY.GDP.MKTP.CD"), ...d.indicators.map(x => new Option(x.name, x.code)));
+  }
+  if ($("aiWorkerUrl") && aiWorkerUrl) $("aiWorkerUrl").value = aiWorkerUrl;
+  updateAiStatusLine();
   populate("NY.GDP.MKTP.CD");
   renderDirectory();
   renderAgents(d.meta);
@@ -513,65 +524,208 @@ function loadHighFreq(d) {
   }
 }
 
-// HYBRID AI ECONOMIST (FIXED — NO CRASH)
-function buildLocalEvidence(q) {
-  const ql = q.toLowerCase(), lines = [];
-  let chartSeries = null, chartUnit = "";
-  const stopIso = new Set(["AND", "ARE", "CAN", "AGO", "ALL", "ARM", "EST", "FIN", "JAM", "PER", "TON"]);
-  const token = t => (" " + ql.replace(/[,?!.:;]/g, " ") + " ").includes(" " + t.toLowerCase() + " ");
-  const ids = data ? Object.entries(data.countries).filter(([k, c]) => q.split(/[ ,?!]+/).includes(k) || (!stopIso.has(k) && token(k)) || token(c.name)).map(([k]) => k).slice(0, 5) : [];
+// HYBRID AI ECONOMIST (DEEP MULTI-LAYER SEARCH + DETERMINISTIC ENGINE + SESSION BRIDGE)
+function updateAiStatusLine() {
+  if (!$("aiStatusLine")) return;
+  const bridge = aiRamKey
+    ? "Live Gemini (Browser RAM Key — not persisted)"
+    : aiWorkerUrl
+      ? `Live Worker Bridge (${aiWorkerUrl})`
+      : "Deterministic Local Engine (no API key required; grounded in WDI, FRED, markets, conflicts & 3,100+ dictionary shards)";
+  $("aiStatusLine").textContent = `Active Engine: ${bridge}`;
+}
 
-  if (ids.length) {
-    lines.push("VERIFIED SOVEREIGN DATA (World Bank WDI):");
+function safeWorkerUrl(raw) {
+  try {
+    const u = new URL((raw || "").trim());
+    if (u.protocol === "https:" && (u.hostname.endsWith(".workers.dev") || u.hostname === "localhost")) return u.toString();
+  } catch {}
+  return "";
+}
+
+async function searchAllLayers(query) {
+  const q = (query || "").trim().toLowerCase();
+  if (!q) return { countries: [], indicators: [], markets: [], conflicts: [], dict: [], atlas: [] };
+  const terms = q.split(/[^a-z0-9.]+/).filter(Boolean);
+
+  const countries = Object.entries(data?.countries || {})
+    .filter(([k, c]) => terms.some(t => k.toLowerCase() === t || c.name.toLowerCase().includes(t)))
+    .slice(0, 6).map(([iso, c]) => ({ iso, ...c }));
+
+  const indicators = (data?.indicators || [])
+    .filter(i => terms.some(t => i.name.toLowerCase().includes(t) || i.code.toLowerCase().includes(t)))
+    .slice(0, 5);
+
+  const marketsFound = assets
+    .filter(a => terms.some(t => a.name.toLowerCase().includes(t) || (a.symbol || "").toLowerCase().includes(t)))
+    .slice(0, 6);
+
+  const conflictsFound = conflictAlerts
+    .filter(c => terms.some(t => (c.title + " " + c.impact + " " + c.channel).toLowerCase().includes(t)))
+    .slice(0, 5);
+
+  // Search loaded index across all 3,100+ dictionary terms and fetch matching letter shard for definitions
+  const idxHits = (typeof dictIndex !== "undefined" ? dictIndex : [])
+    .filter(r => terms.some(t => r[0].toLowerCase().includes(t) || r[1].toLowerCase().includes(t)))
+    .sort((a, b) => (b[4] - a[4]) || a[0].localeCompare(b[0]))
+    .slice(0, 4);
+
+  const dictHits = [];
+  for (const r of idxHits) {
+    const bucket = typeof getLetterBucket === "function" ? await getLetterBucket(r[2]) : [];
+    const entry = bucket[r[3]];
+    if (entry) dictHits.push(entry);
+  }
+
+  const atlasHits = catalog
+    .filter(it => terms.some(t => (it.name + " " + it.desc).toLowerCase().includes(t)))
+    .slice(0, 4);
+
+  return { countries, indicators, markets: marketsFound, conflicts: conflictsFound, dict: dictHits, atlas: atlasHits };
+}
+
+function buildScenarioNote(q) {
+  const ql = q.toLowerCase();
+  if (!ql.includes("oil") && !ql.includes("rate") && !ql.includes("bps") && !ql.includes("shock") && !ql.includes("2050")) return "";
+  if (ql.includes("2050")) {
+    return "2050 SCENARIO FRAMING (CONDITIONAL): Nominal vs. PPP rankings diverge by cost-of-living; compute gigawatts, grid storage, demographic dependency ratios, and PQC migration readiness govern tail risks.";
+  }
+  return "SHOCK TRANSMISSION MODEL: A +50 bps policy rate hike during an oil supply shock tightens credit and can temper second-round demand inflation, but cannot directly expand crude supply—raising short-term stagflation risk (slower growth + sticky headline CPI) and flattening/inverting rate spreads.";
+}
+
+async function buildLocalEvidence(q) {
+  const ctxIso = $("aiCountryCtx")?.value || "";
+  const ctxInd = $("aiIndicatorCtx")?.value || "NY.GDP.MKTP.CD";
+  const hits = await searchAllLayers(q + (ctxIso ? " " + ctxIso : ""));
+  const lines = [];
+  let chartSeries = null, chartUnit = "";
+
+  const ids = [...new Set([...(ctxIso ? [ctxIso] : []), ...hits.countries.map(c => c.iso)])].slice(0, 5);
+  if (ids.length && data) {
+    lines.push("VERIFIED SOVEREIGN OBSERVATIONS (World Bank WDI):");
     for (const iso of ids) {
       const c = data.countries[iso];
-      const stats = [["NY.GDP.MKTP.CD", "GDP"], ["NY.GNP.PCAP.CD", "Per Capita"], ["NY.GDP.MKTP.KD.ZG", "Growth %"], ["FP.CPI.TOTL.ZG", "Inflation %"], ["GC.DOD.TOTL.GD.ZS", "Debt % GDP"], ["IT.NET.USER.ZS", "Internet %"]].map(([cd, lbl]) => {
+      if (!c) continue;
+      const stats = [["NY.GDP.MKTP.CD", "GDP"], ["NY.GNP.PCAP.CD", "GNI/Cap"], ["NY.GDP.MKTP.KD.ZG", "Growth%"], ["FP.CPI.TOTL.ZG", "CPI%"], ["GC.DOD.TOTL.GD.ZS", "Debt%GDP"], ["IT.NET.USER.ZS", "Net%"]].map(([cd, lbl]) => {
         const r = data.series[cd]?.[iso], meta = data.indicators.find(x => x.code === cd);
         return r ? `${lbl}: ${fmt(r.lv, meta?.unit)} (${r.ly})` : null;
       }).filter(Boolean);
-      lines.push(`• ${c.name} (${c.region}): ` + stats.join(" | "));
+      lines.push(`• ${c.name} [${iso}] (${c.region}): ` + stats.join(" | "));
     }
-    chartUnit = "USD"; chartSeries = ids.map(k => ({ name: data.countries[k].name, hist: data.series["NY.GDP.MKTP.CD"]?.[k]?.hist || [] }));
+    const meta = data.indicators.find(x => x.code === ctxInd) || data.indicators[0];
+    chartUnit = meta?.unit || "USD";
+    chartSeries = ids.map(iso => ({ name: data.countries[iso].name, hist: data.series[ctxInd]?.[iso]?.hist || [] }));
   }
-  const hfHits = highFreq.filter(h => ql.includes(h.id.toLowerCase()) || words.some(w => h.name.toLowerCase().includes(w))).slice(0, 4);
+
+  const hfHits = highFreq.filter(h => q.toLowerCase().includes(h.id.toLowerCase()) || q.toLowerCase().split(/\W+/).some(w => w.length > 2 && h.name.toLowerCase().includes(w))).slice(0, 5);
   if (hfHits.length) {
-    lines.push("\nHIGH-FREQUENCY MACRO DATA (FRED — THROUGH LATE 2026):");
-    for (const h of hfHits) lines.push(`• ${h.name} [${h.timing}]: ${fmt(h.latest_val)} ${h.unit} (As of ${h.latest_date}, prev ${fmt(h.prev_val)})`);
+    lines.push("\nHIGH-FREQUENCY MACRO (FRED):");
+    for (const h of hfHits) lines.push(`• ${h.name} [${h.timing}]: ${fmt(h.latest_val)} ${h.unit} (as of ${h.latest_date}, prev ${fmt(h.prev_val)})`);
   }
-  const mHits = assets.filter(a => ql.includes(a.name.toLowerCase().split(" ")[0]) || token(a.symbol)).slice(0, 5);
-  if (mHits.length) {
+
+  if (hits.markets.length) {
     lines.push("\nMARKET SNAPSHOTS (Delayed Daily Feed):");
-    for (const a of mHits) lines.push(`• ${a.name} (${a.symbol}): ${a.price.toLocaleString()} ${a.unit || ""} (${a.pct_change >= 0 ? "+" : ""}${a.pct_change.toFixed(2)}%, as of ${a.asof})`);
+    for (const a of hits.markets) lines.push(`• ${a.name} (${a.symbol}): ${a.price.toLocaleString()} ${a.unit || ""} (${(a.pct_change ?? 0) >= 0 ? "+" : ""}${(a.pct_change ?? 0).toFixed(2)}%, as of ${a.asof || "N/A"})`);
   }
-  const words = ql.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3 && !["what", "explain", "about", "compare", "with", "between", "give", "show"].includes(w));
-  const scored = catalog.map(it => ({ it, s: words.reduce((acc, w) => acc + ((it.name + " " + it.desc).toLowerCase().includes(w) ? (it.name.toLowerCase().includes(w) ? 3 : 1) : 0), 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3);
-  if (scored.length) {
-    lines.push("\nECONOMICS & FRONTIER-TECH REFERENCE:");
-    for (const { it } of scored) lines.push(`• ${it.name}: ${it.desc}` + (it.formula ? ` Formula: ${it.formula}.` : ""));
+
+  if (hits.conflicts.length) {
+    lines.push("\nCONFLICT & SHOCK WIRE:");
+    for (const c of hits.conflicts) lines.push(`• [${c.impact}] ${c.title} (${c.source})`);
   }
-  const dHits = dictTerms.filter(t => ql.includes(t.term.toLowerCase()) || words.some(w => t.term.toLowerCase().includes(w))).slice(0, 3);
-  if (dHits.length) {
-    lines.push("\nECONOMICS DICTIONARY (SCIENTIFIC DEFINITION):");
-    for (const t of dHits) lines.push(`• ${t.term} [${t.cat}]: ${t.def} | Mechanism: ${t.formula} | Application: ${t.app} (Ref: ${t.ref})`);
+
+  if (hits.dict.length) {
+    lines.push("\nDICTIONARY & TERMINOLOGY MATCHES (3,100+ A–Z Corpus):");
+    for (const t of hits.dict) lines.push(`• ${t.term} [${t.cat}${t.jel ? ", JEL " + t.jel : ""}]: ${t.def}${t.formula ? " | Formula: " + t.formula : ""} (Ref: ${t.ref})`);
   }
-  if (["war", "conflict", "attack", "missile", "sanction", "hormuz", "geopolitic"].some(k => ql.includes(k)) && conflictAlerts.length) {
-    lines.push("\nLATEST CONFLICT & GEOPOLITICAL SHOCK ALERTS:");
-    for (const c of conflictAlerts.slice(0, 4)) lines.push(`• [${c.impact}] ${c.title} (${c.source})`);
+
+  if (hits.atlas.length) {
+    lines.push("\nATLAS & POLICY PLAYBOOK:");
+    for (const it of hits.atlas) lines.push(`• ${it.name}: ${it.desc}`);
   }
+
+  const scen = buildScenarioNote(q);
+  if (scen) lines.push("\n" + scen);
+
   if (!lines.length && aiData.executive_brief) {
-    lines.push("EXECUTIVE GLOBAL BRIEF:\n" + aiData.executive_brief + "\n\nSOUTH ASIA PULSE:\n" + (aiData.south_asia_pulse || ""));
+    lines.push("EXECUTIVE BRIEF:\n" + aiData.executive_brief + (aiData.south_asia_pulse ? "\n\nSOUTH ASIA PULSE:\n" + aiData.south_asia_pulse : ""));
   }
-  return { text: lines.join("\n") || "Try naming economies (Nepal, India, USA), markets (Gold, Crude Oil, Bitcoin), or concepts (Microeconomics, CPI, FIPS 203, 2050).", chartSeries, chartUnit };
+  return { text: lines.join("\n") || "No direct record match. Try a country name, ISO3 code, FRED series (CPIAUCSL, UNRATE, T10Y2Y), ticker, or dictionary term.", chartSeries, chartUnit, hits };
 }
 
 function appendWelcome() {
   const t = $("aiThread");
-  if (!t.childElementCount) t.append(el("div", "Hybrid AI Economist ready. Ask about any of the 217 economies, live markets, central bank policy, Digital Value Creation, or Quantum/PQC concepts.", "msg-ai"));
+  if (!t.childElementCount) t.append(el("div", "Hybrid AI Economist ready. Ask any question across 217 economies, 50 WDI indicators, FRED, live markets, war/conflict shocks, or the 3,100+ A–Z Economics Dictionary. Use 'Search All Layers' for instant corpus lookup, or attach a Cloudflare Worker / session RAM key for live generative synthesis.", "msg-ai"));
 }
 appendWelcome();
 
-for (const s of ["Compare Nepal, India, and USA", "Gold, Crude Oil, and Bitcoin", "Explain Microeconomics and GDP", "Explain NIST PQC FIPS 203", "Executive global briefing"]) {
+for (const s of ["Compare Nepal, India, and USA", "50 bps rate hike during oil shock", "Gold, Crude Oil, and Bitcoin", "Explain Stagflation and JEL E31", "2050 scenarios and energy bottlenecks"]) {
   $("aiSamples").append(btn(s, () => { $("aiInput").value = s; runAiQuery(); }));
+}
+
+if ($("aiSaveBridge")) {
+  $("aiSaveBridge").onclick = () => {
+    const rawUrl = $("aiWorkerUrl")?.value || "";
+    const valid = safeWorkerUrl(rawUrl);
+    if (rawUrl.trim() && !valid) {
+      alert("Enter a valid https://*.workers.dev URL (or leave blank for RAM-key / local mode).");
+      return;
+    }
+    aiWorkerUrl = valid;
+    localStorage.setItem("gei_worker_url", aiWorkerUrl);
+    aiRamKey = ($("aiRamKey")?.value || "").trim();
+    updateAiStatusLine();
+  };
+}
+if ($("aiForgetBridge")) {
+  $("aiForgetBridge").onclick = () => {
+    aiRamKey = "";
+    if ($("aiRamKey")) $("aiRamKey").value = "";
+    updateAiStatusLine();
+  };
+}
+if ($("aiRunCorpusSearch")) {
+  $("aiRunCorpusSearch").onclick = async () => {
+    const q = ($("aiCorpusSearch")?.value || $("aiInput")?.value || "").trim();
+    if (!q) return;
+    const h = await searchAllLayers(q);
+    const out = $("aiCorpusHits");
+    out.replaceChildren();
+    const pills = [
+      ...h.countries.map(c => btn(`Economy: ${c.name}`, () => profile(c.iso))),
+      ...h.markets.map(a => btn(`Market: ${a.symbol}`, () => asset(a))),
+      ...h.dict.map(t => btn(`Dict: ${t.term}`, () => { switchTab("p-dictionary"); showDictEntry(t); }))
+    ];
+    if (!pills.length) { out.textContent = `No matches for "${q}".`; return; }
+    out.append(el("span", `Matches (${h.countries.length} economies, ${h.markets.length} markets, ${h.dict.length} dictionary, ${h.conflicts.length} conflicts): `), ...pills);
+  };
+}
+
+async function callGenerativeBridge(question, mode, evidence) {
+  if (aiRamKey) {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
+      method: "POST",
+      signal: aiController.signal,
+      headers: { "Content-Type": "application/json", "x-goog-api-key": aiRamKey },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: `You are the Hybrid AI Economist for Global Economic Intelligence (Madhav Dhakal). Mode: ${mode}. Use the verified evidence below without inventing statistics; explicitly flag any gaps.\n\nEVIDENCE:\n${evidence}\n\nQUESTION:\n${question}` }] }]
+      })
+    });
+    if (!res.ok) throw Error("Gemini HTTP " + res.status);
+    const j = await res.json();
+    return { text: j?.candidates?.[0]?.content?.parts?.[0]?.text || "", engine: "Gemini API (Session RAM Key)" };
+  }
+  if (aiWorkerUrl) {
+    const res = await fetch(aiWorkerUrl, {
+      method: "POST",
+      signal: aiController.signal,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode, evidence })
+    });
+    if (!res.ok) throw Error("Worker HTTP " + res.status);
+    const j = await res.json();
+    return { text: j?.answer || "", engine: "Cloudflare Worker Bridge" };
+  }
+  return null;
 }
 
 async function runAiQuery() {
@@ -579,34 +733,51 @@ async function runAiQuery() {
   $("aiInput").value = "";
   const thread = $("aiThread");
   thread.append(el("div", q, "msg-user"));
-  const ev = buildLocalEvidence(q);
-  const aMsg = el("div", AI_PROXY_URL ? "Generating grounded Gemini analysis…" : "Compiling verified economic evidence…", "msg-ai");
+
+  if (aiController) aiController.abort();
+  aiController = new AbortController();
+
+  const ev = await buildLocalEvidence(q);
+  const mode = $("aiMode").value;
+  const aMsg = el("div", (aiRamKey || aiWorkerUrl) ? "Synthesizing grounded answer & verifying evidence…" : "Compiling deterministic evidence across all layers…", "msg-ai");
   thread.append(aMsg);
   thread.scrollTop = thread.scrollHeight;
 
-  let aiAnswer = "";
-  if (AI_PROXY_URL) {
-    try {
-      const r = await fetch(AI_PROXY_URL, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, mode: $("aiMode").value, evidence: ev.text })
-      });
-      if (r.ok) { const j = await r.json(); aiAnswer = j.answer || ""; }
-    } catch {}
+  let aiAnswer = "", engineLabel = "Deterministic Local Fallback";
+  try {
+    const gen = await callGenerativeBridge(q, mode, ev.text);
+    if (gen && gen.text) { aiAnswer = gen.text; engineLabel = gen.engine; }
+  } catch (err) {
+    if (err.name === "AbortError") { aMsg.textContent = "Generation stopped by user."; return; }
+    aiAnswer = `[Bridge unavailable: ${err.message}. Showing deterministic grounded evidence below.]`;
   }
 
   aMsg.replaceChildren();
-  if (aiAnswer) aMsg.append(el("strong", "Hybrid AI Economist (Gemini Grounded)\n"), el("div", aiAnswer + "\n\n"));
-  aMsg.append(el("strong", "Verified Platform Evidence\n"), el("div", ev.text));
+  aMsg.append(el("strong", `Hybrid AI Economist · ${mode.toUpperCase()} (${engineLabel})\n`));
+  if (aiAnswer) aMsg.append(el("div", aiAnswer + "\n\n"));
+  aMsg.append(el("strong", "Grounded Platform Evidence\n"), el("div", ev.text));
   if (ev.chartSeries) graph(ev.chartSeries, aMsg, ev.chartUnit);
-  aMsg.append(btn("Download Brief (.txt)", () => download("hybrid-ai-brief.txt", `Query: ${q}\n\n${aiAnswer ? aiAnswer + "\n\n" : ""}${ev.text}`, "text/plain")));
+
+  const actions = el("div", null, "row");
+  actions.append(btn("Copy Answer", () => navigator.clipboard?.writeText(`${aiAnswer || ev.text}`)));
+  actions.append(btn("Download Brief (.txt)", () => download("hybrid-ai-brief.txt", `Query: ${q}\nEngine: ${engineLabel}\n\n${aiAnswer ? aiAnswer + "\n\n" : ""}${ev.text}`, "text/plain")));
+  aMsg.append(actions);
+
+  aiSessionLog.push({ q, mode, engineLabel, aiAnswer, evidence: ev.text });
   thread.scrollTop = thread.scrollHeight;
 }
 
 function openAiWith(q = "") { switchTab("p-ai"); if (q) { $("aiInput").value = q; runAiQuery(); } else { $("aiInput").focus(); } }
 $("aiSubmit").onclick = runAiQuery;
+if ($("aiStop")) $("aiStop").onclick = () => { if (aiController) aiController.abort(); };
+if ($("aiExportMd")) {
+  $("aiExportMd").onclick = () => {
+    const md = aiSessionLog.map((x, i) => `## ${i + 1}. ${x.q}\n- Mode: ${x.mode} | Engine: ${x.engineLabel}\n\n${x.aiAnswer || ""}\n\n### Evidence\n${x.evidence}`).join("\n\n---\n\n");
+    download("hybrid-ai-session.md", md || "# Empty Session", "text/markdown");
+  };
+}
 $("aiInput").onkeydown = e => { if (e.key === "Enter") runAiQuery(); };
-$("aiClear").onclick = () => { $("aiThread").replaceChildren(); appendWelcome(); };
+$("aiClear").onclick = () => { $("aiThread").replaceChildren(); aiSessionLog.length = 0; appendWelcome(); };
 $("launch").onclick = () => openAiWith();
 $("askBriefBtn").onclick = () => openAiWith("Executive global briefing");
 
