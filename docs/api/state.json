@@ -3,17 +3,17 @@
   "creator": "Madhav Dhakal",
   "url": "https://madhav55dhakal.github.io/global-econ-intelligence/",
   "schema_version": "1.1",
-  "updated_npt": "2027-01-02 13:47 NPT",
+  "updated_npt": "2027-01-02 14:09 NPT",
   "meta": {
     "total_records": 92126,
     "total_countries": 217,
     "total_indicators": 50,
-    "last_updated_utc": "2027-01-02 06:40:56 UTC",
+    "last_updated_utc": "2027-01-02 08:22:49 UTC",
     "schema_version": "1.2",
-    "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+    "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
     "config_sha256": "3571d6cb18d0d65d9f8acdc59f8ce404b613f57b13c3f0676f944c5c0bfe722d",
-    "briefing_sha256": "13092e8ef0b3a571a1e34718117b22ba1ddce4cfd53100ed0ef4da32adfb04d1",
-    "audit_sha256": "55a8e359b7cf465ca0af34ee4fe3129c6e3c27e601e56042cc02f7b9c33c33ae",
+    "briefing_sha256": "a23d585728913a7e796f94751dde4e693ff3664abde189c4573b9ac322cdbe91",
+    "audit_sha256": "140119803707d5bf1560a706462f9cc0609e56512678881e549d9e3942da02e3",
     "first_year": 2015,
     "last_year": 2025,
     "previous_value_definition": "pv is the prior calendar year's value or null",
@@ -135,7 +135,7 @@
       ],
       "unit": "USD",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T06:53:43.637674+00:00",
+      "retrieved_utc": "2027-01-02T08:23:25.784642+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
       "stale": false,
@@ -149,7 +149,7 @@
       ],
       "unit": "%",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T06:53:44.844513+00:00",
+      "retrieved_utc": "2027-01-02T08:23:26.190665+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
       "stale": false,
@@ -163,7 +163,7 @@
       ],
       "unit": "People",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T06:53:45.672170+00:00",
+      "retrieved_utc": "2027-01-02T08:23:26.578164+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
       "stale": false,
@@ -177,7 +177,7 @@
       ],
       "unit": "% of population",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T06:53:46.939322+00:00",
+      "retrieved_utc": "2027-01-02T08:23:26.983265+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
       "stale": false,
@@ -191,7 +191,7 @@
       ],
       "unit": "per 100 people",
       "edition": "2026-12-16",
-      "retrieved_utc": "2027-01-02T06:53:48.360094+00:00",
+      "retrieved_utc": "2027-01-02T08:23:27.368804+00:00",
       "source": "World Bank WDI — WLD",
       "source_url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2",
       "stale": false,
@@ -337,57 +337,57 @@
       {
         "symbol": "BTC-USD",
         "name": "Bitcoin (BTC)",
-        "price": 47179.05078125,
+        "price": 46892.76953125,
         "asof": "2027-01-02",
         "qualification": "source_reported_unqualified",
         "stale": null,
         "unit": "$",
         "provider": "Yahoo Finance via yfinance",
-        "pct_change": -4.347117101363329
+        "pct_change": -4.927536300751041
       },
       {
         "symbol": "ETH-USD",
         "name": "Ethereum (ETH)",
-        "price": 1541.3599853515625,
+        "price": 1523.5899658203125,
         "asof": "2027-01-02",
         "qualification": "source_reported_unqualified",
         "stale": null,
         "unit": "$",
         "provider": "Yahoo Finance via yfinance",
-        "pct_change": -3.5208474943030112
+        "pct_change": -4.633135629896231
       },
       {
         "symbol": "SOL-USD",
         "name": "Solana (SOL)",
-        "price": 57.810001373291016,
+        "price": 57.45000076293945,
         "asof": "2027-01-02",
         "qualification": "source_reported_unqualified",
         "stale": null,
         "unit": "$",
         "provider": "Yahoo Finance via yfinance",
-        "pct_change": -3.2654245374250532
+        "pct_change": -3.8678204097890285
       },
       {
         "symbol": "BNB-USD",
         "name": "BNB",
-        "price": 448.0,
+        "price": 446.3500061035156,
         "asof": "2027-01-02",
         "qualification": "source_reported_unqualified",
         "stale": null,
         "unit": "$",
         "provider": "Yahoo Finance via yfinance",
-        "pct_change": -3.2430698810039953
+        "pct_change": -3.5994277920283446
       },
       {
         "symbol": "XRP-USD",
         "name": "XRP",
-        "price": 0.7202000021934509,
+        "price": 0.717199981212616,
         "asof": "2027-01-02",
         "qualification": "source_reported_unqualified",
         "stale": null,
         "unit": "$",
         "provider": "Yahoo Finance via yfinance",
-        "pct_change": -2.5582219605771694
+        "pct_change": -2.9641194579915204
       }
     ],
     "indices": [
@@ -580,24 +580,24 @@
       {
         "symbol": "INR=X",
         "name": "USD / INR",
-        "price": 93.55500030517578,
-        "asof": "2027-01-01",
-        "qualification": "source_reported_unqualified",
-        "stale": true,
-        "unit": "Rate",
-        "provider": "Yahoo Finance via yfinance",
-        "pct_change": -0.13481559362146495
-      },
-      {
-        "symbol": "CNY=X",
-        "name": "USD / CNY",
-        "price": 6.654300212860107,
+        "price": 93.55000305175781,
         "asof": "2027-01-02",
         "qualification": "source_reported_unqualified",
         "stale": null,
         "unit": "Rate",
         "provider": "Yahoo Finance via yfinance",
-        "pct_change": -0.7591120469151086
+        "pct_change": -0.1401499064052066
+      },
+      {
+        "symbol": "CNY=X",
+        "name": "USD / CNY",
+        "price": 6.664999961853027,
+        "asof": "2027-01-02",
+        "qualification": "source_reported_unqualified",
+        "stale": null,
+        "unit": "Rate",
+        "provider": "Yahoo Finance via yfinance",
+        "pct_change": -0.5995381537985399
       },
       {
         "symbol": "^TNX",
@@ -716,7 +716,7 @@
   "markets_qualification": {
     "status": "cache_unqualified",
     "independently_verified": false,
-    "source_reported_refresh_time": "2027-01-02 02:52 UTC",
+    "source_reported_refresh_time": "2027-01-02 06:47 UTC",
     "excluded_records": {
       "commodities": 0,
       "crypto": 0,
@@ -729,7 +729,7 @@
   "ai_executive_brief": "Real GDP Growth (Annual %): unweighted median 3.52 % in 2025, among 198 reporting economies (World Bank WDI: NY.GDP.MKTP.KD.ZG). Inflation, Consumer Prices (Annual %): unweighted median 3.17 % in 2025, among 169 reporting economies (World Bank WDI: FP.CPI.TOTL.ZG). Unemployment Rate (% of Labor Force): unweighted median 5.08 % in 2025, among 182 reporting economies (World Bank WDI: SL.UEM.TOTL.ZS).",
   "economist": {
     "mode": "Deterministic Verified Economist",
-    "generated_npt": "2027-01-02 12:31 NPT",
+    "generated_npt": "2027-01-02 14:08 NPT",
     "comparisons": [
       {
         "indicator": "NY.GDP.MKTP.KD.ZG",
@@ -810,33 +810,33 @@
     }
   },
   "provenance": {
-    "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+    "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
     "scientific_inputs_verified": true,
     "public_input_manifest": {
       "portal_data": {
         "path": "data/portal_data.json",
-        "sha256": "d83d86330d442d6e4c8f8428b519e338cb07774d4224f4cede7143b429560df5",
+        "sha256": "6eba0fcbd517888953103d209b2568a1714963fe2371a886b4bab3059bcf042e",
         "bytes": 3880009
       },
       "world": {
         "path": "data/world.json",
-        "sha256": "ff83d026dca8c3ab5d177d1c61ce4be57954eeccf74a440d0b35859113ee9e30",
+        "sha256": "59cbebfd6f9483439f03ac36b972908eb3e41b808baa6bac9a568a8170129385",
         "bytes": 16550
       },
       "markets_news": {
         "path": "data/markets_news.json",
-        "sha256": "1dab1e87ee1ac53362d122e7cddf3a5a32723667b90de214877df9e83cb013db",
-        "bytes": 421000
+        "sha256": "09e2bc935f2e2b4ff8bc2e0da7bd061a8cfdbd8b1aa37c28592c0e2ad74131ec",
+        "bytes": 420703
       },
       "ai_insights": {
         "path": "data/ai_insights.json",
-        "sha256": "3ba7b417fa720201932730523ea3e9c5caeab27b66267a14127ca98d51d149b8",
+        "sha256": "f7662262e63382841b5a11e7af9b099bd1e986db6fe6beaba531f7da974ae6d0",
         "bytes": 4176
       },
       "provider_register": {
         "path": "data/provider_register.json",
-        "sha256": "3a71518d37a9ec6d8d1b404298ba819f264da8cc7f0a8bcb0f3885897c97cdae",
-        "bytes": 11905
+        "sha256": "7b2fa3be04abcbc2bfe805e54fddbb2be8bce473190677d0dc9346d71a86821f",
+        "bytes": 11904
       },
       "knowledge_atlas": {
         "path": "data/knowledge_atlas.json",
@@ -850,17 +850,17 @@
       },
       "research_intelligence": {
         "path": "data/research_intelligence.json",
-        "sha256": "a809cb819e5d117b30ce29612471fc1182b4bc3b7dc2a31da729be794dcd5278",
+        "sha256": "48bcab2b350bc5df4eae6b200060a71735c0f469ec0f61ad47e2a3fed5cd49fc",
         "bytes": 1231659
       },
       "econometric_intelligence": {
         "path": "data/econometric_intelligence.json",
-        "sha256": "e0e60c55ba8366cbb01c1e950438633230c55544336ebcfb687088044f9348ee",
+        "sha256": "e5af430b66c94fc39c8e6c2dbf5e4d6dfe8c1090a650c0461955ca2659e739bb",
         "bytes": 10504
       },
       "scientific_quality": {
         "path": "data/scientific_quality.json",
-        "sha256": "7e577c7713da8ec388bb3d09649595ac73f1dc72c372d069f0d4ba78df287941",
+        "sha256": "19853a7e67654bc7d818264b33de6fe586dfe7ac353bbf3c9524e0d056dedb99",
         "bytes": 28803
       },
       "supplementary_wdi": {

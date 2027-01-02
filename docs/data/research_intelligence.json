@@ -48864,8 +48864,8 @@
     }
   },
   "provenance": {
-    "portal_sha256": "d83d86330d442d6e4c8f8428b519e338cb07774d4224f4cede7143b429560df5",
-    "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
+    "portal_sha256": "6eba0fcbd517888953103d209b2568a1714963fe2371a886b4bab3059bcf042e",
+    "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
     "classification_reference": "https://www.aeaweb.org/econlit/jelCodes.php",
     "data_source": "World Bank WDI",
     "classification_method": "Platform-authored principal-category mapping",

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_utc": "2027-01-02 07:00 UTC",
+  "updated_utc": "2027-01-02 08:23 UTC",
   "providers": [
     {
       "id": "WDI",
@@ -18,9 +18,9 @@
         "indicators": 50,
         "first_year": 2015,
         "last_year": 2025,
-        "dataset_sha256": "e9a61d24c14877df94a14e54a17e70117410b30bd61cf61b3df0f4822a920c25",
-        "retrieved_utc": "2027-01-02 06:40:56 UTC",
-        "retrieval_age_hours": 0.33,
+        "dataset_sha256": "5383d3ff34a2b33336b29482624511bba0776d9906249ada38d237f8d92c8d17",
+        "retrieved_utc": "2027-01-02 08:22:49 UTC",
+        "retrieval_age_hours": 0.01,
         "observation_status": "source_reported_observation"
       }
     },
@@ -42,7 +42,7 @@
           "unclassified_weo": 81
         },
         "retrieved_utc": "2027-01-02T06:29:26.104812+00:00",
-        "retrieval_age_hours": 0.52,
+        "retrieval_age_hours": 1.9,
         "last_attempt_status": "success",
         "last_http_status": 200,
         "last_attempt_utc": "2027-01-02T06:29:26.104812+00:00",
@@ -63,7 +63,7 @@
       "observations": 47,
       "evidence": {
         "quotes": 47,
-        "stale_flagged": 4,
+        "stale_flagged": 3,
         "latest_reported_asof": "2027-01-02",
         "cache_state": "present"
       }
