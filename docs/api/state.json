@@ -3,7 +3,7 @@
   "creator": "Madhav Dhakal",
   "url": "https://madhav55dhakal.github.io/global-econ-intelligence/",
   "schema_version": "1.1",
-  "updated_npt": "2027-01-02 18:16 NPT",
+  "updated_npt": "2027-01-02 18:22 NPT",
   "meta": {
     "total_records": 92126,
     "total_countries": 217,
@@ -12,7 +12,7 @@
     "schema_version": "1.2",
     "dataset_sha256": "6e8284b45f79433e959fcdaa4a6991af136d7251538627b81e0cf96ad9563a6a",
     "config_sha256": "3571d6cb18d0d65d9f8acdc59f8ce404b613f57b13c3f0676f944c5c0bfe722d",
-    "briefing_sha256": "9d075bb6cb78057f693c4e4c92548be78237fbd27fff91f1f56502e500f0bf76",
+    "briefing_sha256": "8acac8511030688372ec502818d10837b89fd0bf373d12abbf1f1f25486d6db0",
     "audit_sha256": "b43c52783daac1c2cbec1c09f04f68b05ed737d11a92094deb68db2c456944a8",
     "first_year": 2015,
     "last_year": 2025,
@@ -729,7 +729,7 @@
   "ai_executive_brief": "Real GDP Growth (Annual %): unweighted median 3.52 % in 2025, among 198 reporting economies (World Bank WDI: NY.GDP.MKTP.KD.ZG). Inflation, Consumer Prices (Annual %): unweighted median 3.17 % in 2025, among 169 reporting economies (World Bank WDI: FP.CPI.TOTL.ZG). Unemployment Rate (% of Labor Force): unweighted median 5.08 % in 2025, among 182 reporting economies (World Bank WDI: SL.UEM.TOTL.ZS).",
   "economist": {
     "mode": "Deterministic Verified Economist",
-    "generated_npt": "2027-01-02 18:16 NPT",
+    "generated_npt": "2027-01-02 18:21 NPT",
     "comparisons": [
       {
         "indicator": "NY.GDP.MKTP.KD.ZG",
@@ -814,7 +814,7 @@
     "public_input_manifest": {
       "portal_data": {
         "path": "data/portal_data.json",
-        "sha256": "c5b200ee32ac50718da82ad5e9f573266a974c470a04d15445b6d09517c39eaa",
+        "sha256": "7909d28c2fa78cef81b9056ed721e721a2ace5a3d61165c81434245481cc7862",
         "bytes": 3880009
       },
       "world": {
@@ -829,12 +829,12 @@
       },
       "ai_insights": {
         "path": "data/ai_insights.json",
-        "sha256": "997cfccf0f4bf1164f17b6cce02c36adf57ee3fbd260df00f9161c852deda438",
+        "sha256": "2ea2f2ceb7ce934f0672623b542e16a37d8c18b85195addb18088eb4f449d9c9",
         "bytes": 4176
       },
       "provider_register": {
         "path": "data/provider_register.json",
-        "sha256": "0d86e87f4f771d76938220f238be184a563d058dc6cfd38400b05dca9d557565",
+        "sha256": "22299a7f7a0564a702a90b1a97635e8bccbe24b34fcac14bf16f96ad1bbaeb1e",
         "bytes": 11711
       },
       "knowledge_atlas": {
@@ -849,18 +849,18 @@
       },
       "research_intelligence": {
         "path": "data/research_intelligence.json",
-        "sha256": "f1815c022aa278c0e5c0a1e3130d781b39373871f7a6cd4f1dcbaac58273a69a",
+        "sha256": "89e3756ac5730efa188618570a12cd0082069926ee96f690ab6042ec9dabe841",
         "bytes": 1231659
       },
       "econometric_intelligence": {
         "path": "data/econometric_intelligence.json",
-        "sha256": "69ff9d299b5efdb4051f9578e328861b39c7259272323140a2bcc4cc333770ac",
-        "bytes": 10519
+        "sha256": "e6199171576303d7d9d2bbac2721555f6e921aa2119de0a18a1c7f8546512d28",
+        "bytes": 10513
       },
       "scientific_quality": {
         "path": "data/scientific_quality.json",
-        "sha256": "12ba4a627a3997ef290be91a44551b8a17041b37e896998e9b4d37eb3c33c6f9",
-        "bytes": 28811
+        "sha256": "2b942f941234c08163c52bcb47e5891759c88c80d6c510e19149b50f4a510224",
+        "bytes": 28807
       },
       "supplementary_wdi": {
         "path": "data/wdi_extended.json",
