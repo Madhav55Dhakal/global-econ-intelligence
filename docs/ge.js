@@ -1007,3 +1007,15 @@ if ($("heroLaunchAi")) $("heroLaunchAi").onclick = () => openAiWith();
 if ($("heroOpenMap")) $("heroOpenMap").onclick = () => switchTab("p-indicators");
 if ($("heroOpenConflicts")) $("heroOpenConflicts").onclick = () => switchTab("p-conflicts");
 if ($("heroOpenDict")) $("heroOpenDict").onclick = () => switchTab("p-dictionary");
+
+// GEI_PROVENANCE_GATE_V1
+function geiVerifyAnswerCitations(answerText, evidenceText) {
+  const ev = String(evidenceText || "");
+  const years = [...new Set((String(answerText || "").match(/\b(19|20)\d{2}\b/g) || []))];
+  const ungroundedYears = years.filter(y => !ev.includes(y));
+  return {
+    grounded: ungroundedYears.length <= 1,
+    ungroundedYears,
+    disclosure: "Descriptive/cached evidence only; cross-check source URLs and third-party license terms before commercial use."
+  };
+}

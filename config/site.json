@@ -1,0 +1,14 @@
+{
+  "brand_name": "Global Economic Intelligence",
+  "maintainer": "Madhav Dhakal",
+  "timezone": "Asia/Kathmandu",
+  "base_url": "https://madhav55dhakal.github.io/global-econ-intelligence",
+  "code_license": "MIT",
+  "cadence": {
+    "wdi_core": "weekly",
+    "wdi_extended": "monthly",
+    "world_aggregates": "weekly",
+    "fred_highfreq": "daily",
+    "markets_news": "cached_snapshot_only"
+  }
+}
