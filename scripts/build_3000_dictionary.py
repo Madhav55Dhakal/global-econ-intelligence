@@ -42,6 +42,24 @@ FRONTIER_AND_CORE_PACK = [
   {"term": "Zero Marginal Cost Economy", "jel": "D24", "cat": "Digital Economy", "def": "Economic sector where digital goods—software, AI queries, media, translations—can be replicated for additional users at near-zero incremental cost after upfront R&D/compute investment.", "plain": "When copying software or AI services for one more customer costs almost nothing, pushing economic value toward energy, land, and human trust.", "formula": "MC → 0  ⇒  High Fixed Cost / Near-Zero Variable Cost Pricing", "app": "Explains freemium business models, digital natural monopolies, and 2050 scarcity shifts.", "ref": "Digital Economics Literature"}
 ]
 
+
+def build_explanation_and_app(name, cat, note, org):
+    # Extract the first clean sentence for a concise plain-language summary
+    first_sent = re.split(r"(?<=[.!?])\s+", note)[0].strip()
+    if len(first_sent) > 220:
+        first_sent = first_sent[:217].rsplit(" ", 1)[0] + "..."
+    plain = (
+        f"In practical terms, {name} tracks a measurable dimension of {cat.lower()}. "
+        f"{first_sent} Economists compare changes over time and across countries to separate "
+        f"structural trends from short-term shocks."
+    )
+    app = (
+        f"Used by policymakers, central banks, development agencies, and investors to benchmark "
+        f"national performance in {cat}, evaluate fiscal or regulatory reforms, and ground "
+        f"cross-country econometric comparisons (Source: {org[:120]})."
+    )
+    return plain, app
+
 def clean_term_name(raw_name):
     # Clean indicator titles into crisp dictionary headwords while preserving clarity
     name = re.sub(r"\s+", " ", raw_name).strip()
@@ -70,10 +88,13 @@ def fetch_worldbank_dictionary_terms(existing_keys, needed):
             if key in existing_keys:
                 continue
             existing_keys.add(key)
+            plain, app = build_explanation_and_app(name, cat, note, org)
             terms.append({
                 "term": name,
                 "cat": cat,
                 "def": note,
+                "plain": plain,
+                "app": app,
                 "ind": ind_id,
                 "ref": org[:180],
                 "reviewed": REVIEW_DATE,
