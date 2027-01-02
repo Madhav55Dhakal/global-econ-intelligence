@@ -56,9 +56,18 @@
     <main class="workspace">
       <!-- 1. COMMAND CENTER (BENTO GRID) -->
       <section id="p-overview" class="page active">
-        <span class="eyebrow">Economic Data • Financial Markets • Monetary Policy • Digital Value Creation • AI</span>
-        <h1>Global Economy, Markets &amp; Digital Value Creation</h1>
-        <p class="muted" id="status" aria-live="polite">Loading verified global datasets…</p>
+        <div class="hero-bento">
+          <span class="eyebrow">Economic Data • Financial Markets • Monetary Policy • Digital Value Creation • Frontier AI</span>
+          <h1>Global Economy, Markets &amp; Digital Value Creation</h1>
+          <p class="muted" style="max-width:780px;margin:0 0 10px">Explore worldwide economic indicators across 217 economies, live global markets, central bank policy, digital transformation, agriculture, geopolitical shock signals, and an institutional A–Z Economics Dictionary in one integrated platform.</p>
+          <p class="muted" id="status" aria-live="polite" style="font-size:12.5px;margin:0 0 14px">Loading verified global datasets…</p>
+          <div class="row" style="margin:0">
+            <button class="btn btn-primary" id="heroLaunchAi">Launch AI Economist</button>
+            <button class="btn" id="heroOpenMap">Interactive World Map</button>
+            <button class="btn" id="heroOpenConflicts">War &amp; Conflict Radar</button>
+            <button class="btn" id="heroOpenDict">Economics Dictionary (A–Z)</button>
+          </div>
+        </div>
 
         <div id="world" class="grid" data-testid="world-aggregates"></div>
 
@@ -274,6 +283,10 @@
           </div>
         </div>
       </section>
+      <footer class="site-footer">
+        <div><strong>Global Economic Intelligence</strong> · Independent Research Platform by <strong>Madhav Dhakal</strong></div>
+        <div>Verified Public Data: World Bank WDI · FRED · Global Markets · <a href="llms.txt" target="_blank">llms.txt</a> · <a href="api/state.json" target="_blank">api/state.json</a></div>
+      </footer>
     </main>
   </div>
 </div>

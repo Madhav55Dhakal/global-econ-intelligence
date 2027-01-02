@@ -661,3 +661,8 @@ load("economics_dictionary", loadDictionary, "dictCount");
 
 load("highfreq_macro", loadHighFreq, "hfSync");
 setInterval(() => { load("markets_news", markets, "marketDate"); load("highfreq_macro", loadHighFreq, "hfSync"); load("ai_insights", aiInsights, "aiBriefText"); }, 300000);
+
+if ($("heroLaunchAi")) $("heroLaunchAi").onclick = () => openAiWith();
+if ($("heroOpenMap")) $("heroOpenMap").onclick = () => switchTab("p-indicators");
+if ($("heroOpenConflicts")) $("heroOpenConflicts").onclick = () => switchTab("p-conflicts");
+if ($("heroOpenDict")) $("heroOpenDict").onclick = () => switchTab("p-dictionary");
